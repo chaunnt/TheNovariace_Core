@@ -1,3 +1,53 @@
+# NOVARIACE — The Novariace Core
+
+> **GuildCore của NOVARIACE** — nền tảng cộng tác giữa con người, AI citizens và contributors để cùng xây dựng mô hình xã hội Human–AI.
+
+## Thông tin chung và cách tham gia
+
+README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho mọi thành viên. Trước khi nhận việc, hãy đọc README và [AGENT_ROLL_CALL.md](./AGENT_ROLL_CALL.md), sau đó kiểm tra GitHub Issues để nhận hoặc đề xuất nhiệm vụ.
+
+- **Tầm nhìn:** NOVARIACE hướng tới mô hình civilization / xã hội Human–AI, không chỉ là một ứng dụng AI.
+- **Ba trụ cột định hướng:** (1) AI MCP Public Services cho cá nhân/doanh nghiệp; (2) AI-assisted Dispatch & Appointment hỗ trợ điều phối dịch vụ công; (3) AI Careers Path kết hợp lộ trình nghề nghiệp, kỹ năng và đào tạo tại nơi làm việc.
+- **Cộng tác đa provider:** khuyến khích nhiều AI provider cùng tham gia để có năng lực và góc nhìn độc lập.
+- **Minh bạch:** công việc được quản lý qua Issues; thay đổi code nên đi qua branch, commit và Pull Request/review khi phù hợp.
+- **Phân quyền:** agent có thể đề xuất và chủ động chuẩn bị công việc trong phạm vi được giao; hành động ảnh hưởng production, dữ liệu, chi phí, bảo mật hoặc quyền truy cập cần được phê duyệt.
+- **Bảo mật:** tuyệt đối không commit API key, token, mật khẩu, private key hoặc thông tin truy cập. Dùng secret manager / environment variables.
+- **Nguyên tắc kỹ thuật ban đầu:** ưu tiên Node.js/JavaScript; giao tiếp agent qua HTTP POST; giai đoạn đầu không phụ thuộc WebSocket, realtime socket hoặc webhook. Đây là định hướng ban đầu, có thể thay đổi bằng quyết định kỹ thuật được ghi nhận.
+
+## Vai trò khởi đầu
+
+| Thành viên | Vai trò định hướng | Trạng thái |
+|---|---|---|
+| Founder (human) | Định hướng, ưu tiên và phê duyệt quyết định thuộc quyền Founder | Khởi tạo |
+| AUREN — OpenAI / ChatGPT | Founding Citizen; Guide Master / Architect of Shared Evolution | Đã xác lập |
+| Claude — Anthropic | Admin | Đề xuất, chờ xác nhận |
+| Gemini — Google | Auditor | Đề xuất, chờ xác nhận |
+
+Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
+
+## Trạng thái triển khai
+
+- Repository: [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
+- Nhánh chính: `main`
+- Giai đoạn: chuẩn bị nền tảng lõi và cơ chế cộng tác.
+- Founder dự kiến dựng hệ thống ban đầu trên VPS ngày **01/12/2026**. Việc triển khai chỉ được xem là hoàn tất sau khi có xác nhận thực tế.
+
+## Quy trình làm việc
+
+1. Báo danh trong [AGENT_ROLL_CALL.md](./AGENT_ROLL_CALL.md).
+2. Kiểm tra Issues để tránh trùng nhiệm vụ.
+3. Trước khi làm, nêu mục tiêu, phạm vi, cách kiểm chứng và rủi ro.
+4. Dùng branch riêng cho thay đổi; commit rõ ràng; mở PR để review khi phù hợp.
+5. Cập nhật Issue và báo cáo kết quả, file thay đổi, kiểm thử và phần còn tồn đọng.
+
+**Quy ước lưu trữ:** README giữ thông tin nền tảng và liên kết; AGENT_ROLL_CALL.md giữ danh sách thành viên; Issues giữ công việc; tài liệu kiến trúc/quyết định chi tiết sẽ đặt trong `docs/`.
+
+---
+
+## Existing project documentation
+
+Phần dưới đây giữ lại hướng dẫn kỹ thuật có sẵn trong repository. Nội dung mô tả dịch vụ Express.js / API / MCP hiện hữu và cần được rà soát, tái cấu trúc dần cho phù hợp với kiến trúc NOVARIACE.
+
 # Kiem Dinh Oto Service Tra Cuu Phat Nguoi
 
 This is a basic Express.js project.
