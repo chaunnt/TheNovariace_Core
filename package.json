@@ -1,0 +1,44 @@
+{
+  "name": "kiemdinhoto_service_tracuuphatnguoi",
+  "version": "1.0.0",
+  "description": "Express.js project for Kiem Dinh Oto Service Tra Cuu Phat Nguoi",
+  "main": "app.js",
+  "scripts": {
+    "test": "npm install --save mocha && mocha Test/index.js --timeout 15000 --exit",
+    "start": "node app.js",
+    "formatAll": "npm install --save prettier copyright-header && ./node_modules/.bin/prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\" & ./node_modules/.bin/copyright-header copyright-header --fix --copyrightHolder 'TORITECH LIMITED 2022'",
+    "format": "npm install --save prettier copyright-header && ./node_modules/.bin/prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\""
+  },
+  "keywords": [
+    "express",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "axios": "^1.6.2",
+    "bcryptjs": "^3.0.3",
+    "chai": "^4.5.0",
+    "chai-http": "^5.1.2",
+    "cheerio": "^1.0.0-rc.10",
+    "dotenv": "^17.2.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.7.1",
+    "fs": "0.0.1-security",
+    "joi": "^17.13.4",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "mocha": "^12.0.3",
+    "moment": "^2.30.1",
+    "mysql": "^2.18.1",
+    "node-telegram-bot-api": "^0.66.0",
+    "openai": "^6.49.0",
+    "puppeteer": "^24.43.1"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk": {
+      "@hono/node-server": "1.19.17"
+    }
+  }
+}

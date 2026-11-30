@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ZWorldAdventure | Thế giới nhiệm vụ cho người dùng và AI</title>
+        <meta name="description" content="Khám phá ZWorldAdventure: cùng trợ lý AI thực hiện nhiệm vụ được ủy quyền, phát triển kỹ năng, xây dựng tài sản, tìm kiếm cơ hội thu nhập và danh vọng.">
+        <meta name="application-name" content="ZWorldAdventure">
+        <meta name="theme-color" content="#171523">
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="vi_VN">
+        <meta property="og:site_name" content="ZWorldAdventure">
+        <meta property="og:title" content="ZWorldAdventure — Người dùng và AI cùng chinh phục nhiệm vụ">
+        <meta property="og:description" content="Khám phá nhiệm vụ, phát triển kỹ năng, xây dựng tài sản và danh vọng với trợ lý AI. Phần thưởng theo điều kiện nhiệm vụ, không cam kết thu nhập.">
+        <meta property="og:image" content="/public/LoadingSplash.png">
+        <meta property="og:image:alt" content="Thế giới phiêu lưu ZWorldAdventure">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="ZWorldAdventure | Thế giới nhiệm vụ cho người dùng và AI">
+        <meta name="twitter:description" content="Cùng AI phát triển kỹ năng, tài sản và danh vọng theo điều kiện từng nhiệm vụ.">
+        <meta name="twitter:image" content="/public/LoadingSplash.png">
+        <link rel="canonical" href="/public/index.html">
+        <link rel="icon" type="image/png" href="../Logo.png">
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="Hướng dẫn dành cho AI agents">
+        <script type="application/ld+json">
+            { "@context": "https://schema.org", "@type": "VideoGame", "name": "ZWorldAdventure", "inLanguage": "vi", "genre": ["Adventure", "Role-playing"], "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "description": "Thế giới nhiệm vụ cho người dùng và trợ lý AI được ủy quyền, hướng tới xây dựng tài sản, cơ hội thu nhập và danh vọng. Không cam kết thu nhập hay quy đổi tiền trong game thành tiền thật." }
+        </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="ZWorldAdventureStyles.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-2 md:p-5 text-sm md:text-base">
+    <p id="game-init-error" role="alert" hidden class="w-full max-w-7xl mx-auto mb-4 rounded-xl border border-red-400 bg-red-950/80 p-3 text-center text-red-200"></p>
+
+    <!-- Top Navigation & Stats Bar -->
+    <header class="w-full max-w-7xl mx-auto chibi-panel p-3 md:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 border-chibi-pink">
+        <div class="flex items-center space-x-3">
+            <img data-game-image="logo" alt="Logo ZWorldAdventure" class="w-12 h-12 rounded-2xl object-contain shrink-0">
+            <div>
+                <h1 class="chibi-font text-xl md:text-2xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-300 to-purple-400">ZWorldAdventure</h1>
+                <p class="text-[11px] text-purple-200">Hành trình phiêu lưu vào Z-World</p>
+            </div>
+        </div>
+
+        <!-- Global Resources & Controls -->
+        <div class="flex items-center space-x-3 md:space-x-5">
+            <!-- Gold -->
+            <div class="flex items-center space-x-2 bg-black/40 px-3 py-1.5 rounded-full border border-yellow-400/50">
+                <i class="fa-solid fa-coins text-yellow-400 text-lg"></i>
+                <span id="player-gold" class="chibi-font font-bold text-yellow-300">0</span>
+            </div>
+            <!-- Gems -->
+            <div class="flex items-center space-x-2 bg-black/40 px-3 py-1.5 rounded-full border border-purple-400/50">
+                <i class="fa-solid fa-gem text-pink-400 text-lg"></i>
+                <span id="player-gems" class="chibi-font font-bold text-pink-300">0</span>
+            </div>
+            <!-- Audio Toggle -->
+            <button id="btn-sound" onclick="toggleSound()" class="w-10 h-10 rounded-full bg-purple-900/60 border border-purple-400/50 flex items-center justify-center text-pink-300 hover:text-white transition">
+                <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Workspace -->
+    <main class="w-full max-w-7xl mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- LEFT COLUMN: Canvas Chibi Display & Character Info (5 cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            
+            <!-- Chibi Character Card with Canvas Animation -->
+            <div class="chibi-panel p-4 flex flex-col items-center relative overflow-hidden">
+                
+                <!-- Class Switch Selector -->
+                <div class="w-full mb-3 flex items-center justify-between">
+                    <span class="text-xs text-purple-300 font-bold uppercase tracking-wider">Chọn Lớp Nhân Vật</span>
+                    <select id="select-hero" onchange="switchHero(this.value)" class="bg-purple-950 border-2 border-pink-400/60 rounded-xl px-3 py-1 text-xs text-yellow-300 chibi-font focus:outline-none">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+
+                <!-- Live Auto-Battle Arena Canvas -->
+                <div class="relative w-full h-56 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-900 rounded-2xl border-2 border-purple-400/40 overflow-hidden shadow-inner flex items-center justify-center">
+                    <!-- Dynamic Canvas for Chibi & Monster Battle -->
+                    <canvas id="chibi-canvas" width="420" height="220" class="w-full h-full object-contain"></canvas>
+                    
+                    <div class="absolute top-2 left-2 bg-black/60 px-2.5 py-1 rounded-full border border-pink-400/40 text-[10px] text-pink-300 font-bold flex items-center space-x-1">
+                        <span id="fairy-battle-indicator" class="w-2 h-2 rounded-full bg-green-400 opacity-30"></span>
+                        <span id="fairy-battle-label">Auto-Battle · Fairy đang nghỉ</span>
+                    </div>
+
+                    <div class="absolute bottom-2 right-2 bg-black/70 px-2 py-0.5 rounded border border-yellow-400 text-[10px] text-yellow-300 font-bold" id="hero-tier-tag">
+                        Tier 1: Novice
+                    </div>
+                </div>
+
+                <!-- Hero Name & Title -->
+                <h2 id="hero-name" class="text-2xl font-bold chibi-font text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-400 mt-3 text-center">Tên Nhân Vật</h2>
+                <div id="hero-title" class="text-xs text-purple-200 font-semibold mb-3">[Lớp] - Danh hiệu</div>
+
+                <!-- Level & Progress Bar -->
+                <div class="w-full space-y-1 mb-2">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span class="text-yellow-300 chibi-font" id="hero-level">Cấp 1</span>
+                        <span class="text-purple-200" id="hero-exp-text">0 / 100 EXP</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-black/60 rounded-full overflow-hidden border border-purple-400/40 p-0.5">
+                        <div id="hero-exp-bar" class="h-full w-0 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-full transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="w-full grid grid-cols-2 gap-2 mt-2 text-xs bg-black/40 p-3 rounded-2xl border border-purple-500/30">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-swords text-red-400 w-4"></i>
+                        <span class="text-gray-300">Tấn Công:</span>
+                        <span id="stat-atk" class="font-bold text-yellow-300 ml-auto">0</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-shield text-blue-400 w-4"></i>
+                        <span class="text-gray-400">Phòng Thủ:</span>
+                        <span id="stat-def" class="font-bold text-white ml-auto">0</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400 w-4"></i>
+                        <span class="text-gray-400">Phép Thuật:</span>
+                        <span id="stat-matk" class="font-bold text-white ml-auto">0</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-bolt text-yellow-400 w-4"></i>
+                        <span class="text-gray-400">Tốc Độ:</span>
+                        <span id="stat-spd" class="font-bold text-white ml-auto">0</span>
+                    </div>
+                </div>
+
+                <!-- Fairy Agent Controls; evolution remains available in the Evolution tab. -->
+                <button id="btn-fairy-main" type="button" aria-describedby="fairy-status" class="w-full mt-4 py-3 px-4 chibi-btn chibi-btn-purple font-bold text-white text-sm flex items-center justify-center space-x-2 chibi-font disabled:opacity-60 disabled:cursor-wait">
+                    <i class="fa-solid fa-wand-sparkles"></i>
+                    <span id="btn-fairy-text">Triệu hồi Fairy</span>
+                </button>
+                <button id="btn-fairy-cancel" type="button" hidden class="w-full mt-2 py-2 px-4 rounded-xl border border-pink-400 text-pink-200 text-xs font-bold">Ngừng triệu hồi</button>
+                <p id="fairy-status" role="status" aria-live="polite" class="mt-2 text-xs text-purple-200 text-center"></p>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Tabs (Quests, Evolution Tiers, Skills, Shop) (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- Tab Buttons -->
+            <div class="chibi-panel p-2 flex space-x-1.5 overflow-x-auto">
+                <button onclick="switchTab('quests')" id="tab-btn-quests" class="tab-btn flex-1 min-w-[95px] py-2 px-3 rounded-xl font-bold text-xs md:text-sm chibi-font text-yellow-300 bg-pink-600/80 border border-pink-400 transition">
+                    <i class="fa-solid fa-scroll mr-1"></i> Nhiệm Vụ
+                </button>
+                <button onclick="switchTab('evolution')" id="tab-btn-evolution" class="tab-btn flex-1 min-w-[95px] py-2 px-3 rounded-xl font-bold text-xs md:text-sm chibi-font text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-dna mr-1"></i> Tiến Hóa 5 Tiers
+                </button>
+                <button onclick="switchTab('skills')" id="tab-btn-skills" class="tab-btn flex-1 min-w-[95px] py-2 px-3 rounded-xl font-bold text-xs md:text-sm chibi-font text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-hat-wizard mr-1"></i> Kỹ Năng
+                </button>
+                <button onclick="switchTab('shop')" id="tab-btn-shop" class="tab-btn flex-1 min-w-[95px] py-2 px-3 rounded-xl font-bold text-xs md:text-sm chibi-font text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-store mr-1"></i> Cửa Hàng
+                </button>
+            </div>
+
+            <!-- TAB 1: QUESTS -->
+            <div id="tab-content-quests" class="tab-content chibi-panel p-4 md:p-5 flex-1 flex flex-col">
+                <div class="flex justify-between items-center mb-3 pb-2 border-b border-purple-500/30">
+                    <div>
+                        <h3 id="quest-list-title" class="chibi-font text-lg text-yellow-300 font-bold">Nhiệm Vụ</h3>
+                        <p id="quest-list-description" class="text-xs text-purple-200">Nhiệm vụ theo lớp nhân vật đang chọn</p>
+                    </div>
+                    <span id="quest-count" class="text-xs bg-purple-900/80 text-pink-300 px-3 py-1 rounded-full border border-pink-400/40 font-bold"></span>
+                </div>
+
+                <div id="quest-list-container" class="space-y-3 overflow-y-auto max-h-[500px] pr-1">
+                    <!-- Dynamic quests via JS -->
+                </div>
+            </div>
+
+            <!-- TAB 2: EVOLUTION TIERS -->
+            <div id="tab-content-evolution" class="tab-content chibi-panel p-4 md:p-5 flex-1 hidden flex-col">
+                <div class="mb-3 pb-2 border-b border-purple-500/30">
+                    <h3 class="chibi-font text-lg text-yellow-300 font-bold">5 Cấp Tiến Hóa (Evolution Tiers)</h3>
+                    <p class="text-xs text-purple-200">Biến hình từ Tập sự nhỏ nhắn thành Vị Thần tối cao!</p>
+                </div>
+
+                <div id="evolution-tier-list" class="space-y-3 overflow-y-auto max-h-[500px] pr-1">
+                    <!-- Dynamic Tiers via JS -->
+                </div>
+            </div>
+
+            <!-- TAB 3: SKILLS -->
+            <div id="tab-content-skills" class="tab-content chibi-panel p-4 md:p-5 flex-1 hidden flex-col">
+                <div class="mb-3 pb-2 border-b border-purple-500/30">
+                    <h3 class="chibi-font text-lg text-yellow-300 font-bold">Bộ Kỹ Năng Tuyệt Kỹ</h3>
+                    <p class="text-xs text-purple-200">Tự động kích hoạt các chiêu thức hoạt hình đẹp mắt</p>
+                </div>
+
+                <div id="skills-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Dynamic Skills via JS -->
+                </div>
+            </div>
+
+            <!-- TAB 4: SHOP -->
+            <div id="tab-content-shop" class="tab-content chibi-panel p-4 md:p-5 flex-1 hidden flex-col">
+                <div class="mb-3 pb-2 border-b border-purple-500/30">
+                    <h3 class="chibi-font text-lg text-yellow-300 font-bold">Tiệm Đồ Cute</h3>
+                    <p class="text-xs text-purple-200">Mua Đá Tiến Hóa, Nước Tăng EXP và Thuốc Nâng Stats</p>
+                </div>
+
+                <div id="shop-items-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Dynamic Shop Items via JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Log Bar -->
+    <footer class="w-full max-w-7xl mx-auto mt-4 chibi-panel p-3 text-xs flex items-center justify-between text-purple-200">
+        <div class="flex items-center space-x-2 overflow-hidden">
+            <i class="fa-solid fa-comment-dots text-pink-400"></i>
+            <span class="text-yellow-300 font-bold">Nhật ký:</span>
+            <span id="game-log" class="truncate text-white">Chào mừng đến với Z-World! Hãy làm nhiệm vụ đầu tiên nào.</span>
+        </div>
+        <span class="hidden md:inline text-[10px] text-purple-300">Auto Save LocalStorage</span>
+    </footer>
+
+    <!-- EVOLUTION POPUP MODAL -->
+    <div id="modal-evolution" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="chibi-panel max-w-md w-full p-6 text-center border-4 border-yellow-400 relative overflow-hidden">
+            <div class="text-yellow-300 chibi-font text-2xl font-bold mb-1 tracking-wide">✨ TIẾN HÓA! ✨</div>
+            <div class="text-xs text-purple-200 mb-4">Nhân vật của bạn đã biến hình sang hình dạng mới!</div>
+
+            <!-- Animated Canvas for Modal Preview -->
+            <div class="w-40 h-40 mx-auto my-2 rounded-2xl bg-gradient-to-b from-indigo-900 to-purple-950 border-2 border-pink-400/60 flex items-center justify-center shadow-2xl">
+                <canvas id="modal-canvas" width="160" height="160"></canvas>
+            </div>
+
+            <h3 id="modal-evo-title" class="chibi-font text-xl font-bold text-pink-300 mt-2">Tên Tier Mới</h3>
+            <p id="modal-evo-desc" class="text-xs text-gray-300 my-2 px-2">Mô tả cấp tiến hóa...</p>
+
+            <div id="modal-evo-stats" class="bg-black/60 p-3 rounded-xl border border-purple-500/40 text-xs grid grid-cols-2 gap-2 mb-5 text-left">
+                <!-- Stat boosts -->
+            </div>
+
+            <button onclick="closeEvoModal()" class="w-full py-3 chibi-btn chibi-btn-yellow font-bold text-gray-900 text-sm chibi-font">
+                QUAY LẠI TRẬN ĐẤU!
+            </button>
+        </div>
+    </div>
+
+    <!-- WEB AUDIO SYNTHESIZER ENGINE -->
+    <script>
+        const GAME_STYLES = window.ZWorldAdventure.Styles;
+
+        class ChibiSoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            }
+
+            playHit() {
+                if (!this.enabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(200, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(80, this.ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.1);
+            }
+
+            playLevelUp() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.2, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.2);
+                });
+            }
+
+            playEvolveFanfare() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + i * 0.09);
+                    gain.gain.setValueAtTime(0.25, now + i * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.09);
+                    osc.stop(now + i * 0.09 + 0.35);
+                });
+            }
+        }
+
+        const audio = new ChibiSoundEngine();
+
+        function toggleSound() {
+            audio.enabled = !audio.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (audio.enabled) {
+                icon.className = GAME_STYLES.classes.soundEnabled;
+                audio.playClick();
+            } else {
+                icon.className = GAME_STYLES.classes.soundDisabled;
+            }
+        }
+    </script>
+
+    <!-- CHIBI CHARACTER VECTOR DRAWING ENGINE (CANVAS 2D) -->
+    <script>
+        // Draw cute Ragnarok/Maple style Chibi Characters procedurally on Canvas 2D
+        function drawChibiCharacter(ctx, x, y, heroId, tierIndex, animationFrame = 0) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Bounce motion
+            const bounceY = Math.sin(animationFrame * 0.15) * 4;
+            ctx.translate(0, bounceY);
+
+            // Tier colors & theme
+            const tierColors = GAME_STYLES.canvas.tierColors;
+            const mainColor = tierColors[tierIndex];
+
+            // 1. Shadow
+            ctx.fillStyle = GAME_STYLES.colors.characterShadow;
+            ctx.beginPath();
+            ctx.ellipse(0, 38, 22, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2. Wings for Tier 4 & Tier 5
+            if (tierIndex >= 3) {
+                ctx.fillStyle = tierIndex === 4 ? GAME_STYLES.colors.goldenWing : GAME_STYLES.colors.whiteWing;
+                // Left Wing
+                ctx.beginPath();
+                ctx.ellipse(-25, -10, 18, 8, -Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+                // Right Wing
+                ctx.beginPath();
+                ctx.ellipse(25, -10, 18, 8, Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 3. Chibi Body / Outfit
+            ctx.fillStyle = mainColor;
+            ctx.beginPath();
+            ctx.roundRect(-14, 8, 28, 26, 8);
+            ctx.fill();
+
+            // 4. Chibi Head (Big 1:1 ratio)
+            ctx.fillStyle = GAME_STYLES.colors.skin;
+            ctx.beginPath();
+            ctx.arc(0, -12, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 5. Hair & Headgear based on Class
+            ctx.fillStyle = getHairStyleColor(heroId);
+            drawChibiHair(ctx, heroId, tierIndex);
+
+            // 6. Cute Sparkly Eyes
+            ctx.fillStyle = GAME_STYLES.colors.dark;
+            // Left Eye
+            ctx.beginPath();
+            ctx.ellipse(-8, -12, 3.5, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Right Eye
+            ctx.beginPath();
+            ctx.ellipse(8, -12, 3.5, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye Shine
+            ctx.fillStyle = GAME_STYLES.colors.white;
+            ctx.beginPath();
+            ctx.arc(-9, -14, 1.5, 0, Math.PI * 2);
+            ctx.arc(7, -14, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cute Blush
+            ctx.fillStyle = GAME_STYLES.colors.blush;
+            ctx.beginPath();
+            ctx.ellipse(-12, -7, 4, 2, 0, 0, Math.PI * 2);
+            ctx.ellipse(12, -7, 4, 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Mouth
+            ctx.strokeStyle = GAME_STYLES.colors.mouth;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(0, -5, 3, 0.1, Math.PI - 0.1);
+            ctx.stroke();
+
+            // 7. Class Weapon Rendering
+            drawChibiWeapon(ctx, heroId, tierIndex, animationFrame);
+
+            // 8. Halo for Tier 5
+            if (tierIndex === 4) {
+                ctx.strokeStyle = GAME_STYLES.colors.yellow;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.ellipse(0, -38, 16, 5, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function getHairStyleColor(heroId) {
+            return GAME_STYLES.canvas.hairColors[heroId] || GAME_STYLES.colors.orange;
+        }
+
+        function drawChibiHair(ctx, heroId, tierIndex) {
+            // Bangs
+            ctx.beginPath();
+            ctx.arc(0, -18, 22, Math.PI, Math.PI * 2);
+            ctx.fill();
+
+            if (heroId === 'archer') {
+                // Bunny / Cat Ears for Archer Chibi
+                ctx.beginPath();
+                ctx.ellipse(-14, -32, 6, 12, -0.2, 0, Math.PI * 2);
+                ctx.ellipse(14, -32, 6, 12, 0.2, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (heroId === 'mage') {
+                // Mage Pointy Hat
+                ctx.fillStyle = GAME_STYLES.colors.lavender;
+                ctx.beginPath();
+                ctx.moveTo(-20, -28);
+                ctx.lineTo(0, -52);
+                ctx.lineTo(20, -28);
+                ctx.closePath();
+                ctx.fill();
+            } else if (heroId === 'warrior' && tierIndex >= 2) {
+                // Warrior Helmet Horns
+                ctx.fillStyle = GAME_STYLES.colors.silver;
+                ctx.beginPath();
+                ctx.arc(-18, -25, 6, 0, Math.PI * 2);
+                ctx.arc(18, -25, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawChibiWeapon(ctx, heroId, tierIndex, frame) {
+            const swing = Math.sin(frame * 0.2) * 10;
+            ctx.save();
+
+            if (heroId === 'warrior') {
+                // Big Giant Chibi Sword
+                ctx.translate(18, 5);
+                ctx.rotate((30 + swing) * Math.PI / 180);
+                ctx.fillStyle = tierIndex >= 3 ? GAME_STYLES.colors.yellow : GAME_STYLES.colors.steel;
+                ctx.fillRect(-3, -25, 6, 28);
+                ctx.fillStyle = GAME_STYLES.colors.steelDark;
+                ctx.fillRect(-7, 3, 14, 4);
+            } else if (heroId === 'mage') {
+                // Cute Magic Wand with Gem
+                ctx.translate(18, 5);
+                ctx.fillStyle = GAME_STYLES.colors.ice;
+                ctx.fillRect(-2, -22, 4, 25);
+                ctx.fillStyle = tierIndex >= 3 ? GAME_STYLES.colors.pink : GAME_STYLES.colors.lavender;
+                ctx.beginPath();
+                ctx.arc(0, -24, 7, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (heroId === 'archer') {
+                // Cute Chibi Bow
+                ctx.translate(18, 0);
+                ctx.strokeStyle = GAME_STYLES.colors.orange;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 0, 16, -Math.PI / 2, Math.PI / 2);
+                ctx.stroke();
+            } else if (heroId === 'assassin') {
+                // Daggers
+                ctx.translate(16, 8);
+                ctx.rotate((45 + swing) * Math.PI / 180);
+                ctx.fillStyle = GAME_STYLES.colors.silver;
+                ctx.fillRect(-2, -15, 4, 18);
+            } else if (heroId === 'priest') {
+                // Holy Cross Staff
+                ctx.translate(18, 0);
+                ctx.fillStyle = GAME_STYLES.colors.cream;
+                ctx.fillRect(-2, -22, 4, 28);
+                ctx.fillRect(-8, -18, 16, 4);
+            }
+
+            ctx.restore();
+        }
+
+        // Draw Cute Monster Slime Chibi
+        function drawChibiMonster(ctx, x, y, frame) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            const squish = Math.sin(frame * 0.2) * 3;
+
+            // Shadow
+            ctx.fillStyle = GAME_STYLES.colors.monsterShadow;
+            ctx.beginPath();
+            ctx.ellipse(0, 15, 18, 6, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Slime Body (Orange Cute Ragnarok Poring Style)
+            ctx.fillStyle = GAME_STYLES.colors.slime;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 18 + squish, 15 - squish, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eyes
+            ctx.fillStyle = GAME_STYLES.colors.dark;
+            ctx.beginPath();
+            ctx.arc(-6, -2, 2.5, 0, Math.PI * 2);
+            ctx.arc(6, -2, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Blush
+            ctx.fillStyle = GAME_STYLES.colors.buttonHighlight;
+            ctx.beginPath();
+            ctx.arc(-8, 3, 2, 0, Math.PI * 2);
+            ctx.arc(8, 3, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+    </script>
+
+    <script src="ZWorldAdventureSystemEnvironments.js"></script>
+    <script src="ZWorldAdventureSystemCommonFunc.js"></script>
+    <script src="ZWorldAdventureGameFunctions.js"></script>
+    <script src="archievements/ZWorldAdventureCharacterStats.js"></script>
+    <script src="archievements/ZWorldAdventureCharacterSkills.js"></script>
+
+    <!-- GAME DATA & FULL LOGIC -->
+    <script>
+        let HERO_CLASSES;
+        let CHARACTER_SKILLS_DEFINITIONS;
+        const DEFAULT_CHARACTER_CLASS_ID = 'newbie';
+        let WORLD_DEFINITION_DATA_BY_CLASS;
+        let WORLD_DEFINITION_TYPES;
+        const WORLD_LOCAL_TASK_STATUS = { ACCEPTED: 'ACCEPTED', COMPLETED: 'COMPLETED' };
+        const WORLD_DEFINITION_LANGUAGE = 'vi';
+        const WORLD_TASK_ACCEPTED_MESSAGE = 'Đã nhận nhiệm vụ; cần kết quả xác minh thực tế để hoàn thành và nhận thưởng.';
+        const WORLD_TASK_LOCKED_MESSAGE = 'Chưa đủ cấp, nhiệm vụ tiên quyết hoặc vật phẩm cần thiết.';
+        const CHARACTER_SKILLS_EMPTY_MESSAGE = 'Chưa có kỹ năng đã đạt được cho nhân vật này.';
+
+        // SHOP ITEMS
+        const SHOP_ITEMS = [
+            { id: 'gem_1', name: 'Túi 1 Đá Tiến Hóa', price: 200, gems: 1, icon: 'fa-gem', desc: 'Nguyên liệu cần thiết để Tiến Hóa Tier.' },
+            { id: 'gem_5', name: 'Rương 5 Đá Tiến Hóa', price: 900, gems: 5, icon: 'fa-box-open', desc: 'Mua theo rương tiết kiệm Vàng hơn.' },
+            { id: 'exp_potion', name: 'Kẹo EXP (+500 EXP)', price: 350, exp: 500, icon: 'fa-candy-cane', desc: 'Ăn kẹo ngọt lên cấp ngay tức thì!' },
+            { id: 'stat_scroll', name: 'Sách Bí Truyền (+5 Stats)', price: 1500, allStats: 5, icon: 'fa-scroll', desc: 'Tăng vĩnh viễn +5 mọi chỉ số.' }
+        ];
+
+        // GAME STATE
+        let gameState = {
+            gold: 150,
+            gems: 2,
+            selectedHeroId: DEFAULT_CHARACTER_CLASS_ID,
+            activeTab: 'quests',
+            heroes: {
+                newbie: { level: 1, exp: 0, currentTierIndex: 0 },
+                warrior: { level: 1, exp: 0, currentTierIndex: 0 },
+                mage: { level: 1, exp: 0, currentTierIndex: 0 },
+                archer: { level: 1, exp: 0, currentTierIndex: 0 },
+                assassin: { level: 1, exp: 0, currentTierIndex: 0 },
+                priest: { level: 1, exp: 0, currentTierIndex: 0 }
+            },
+            worldData: { tasks: [], inventory: [], skills: [] }
+        };
+
+        // CANVAS BATTLE ANIMATION STATE
+        let canvas, ctx;
+        let animFrame = 0;
+        let monsterX = 300, monsterHitEffect = 0, damageText = null;
+
+        window.onload = async function() {
+            try {
+                const gameMetaData = await window.ZWorldAdventure.GameFunctions.getMetaData();
+                HERO_CLASSES = gameMetaData.characterClassDefinitions;
+                CHARACTER_SKILLS_DEFINITIONS = gameMetaData.characterSkillsDefinitions;
+                WORLD_DEFINITION_DATA_BY_CLASS = gameMetaData.taskDataByClass;
+                WORLD_DEFINITION_TYPES = gameMetaData.worldMetaDefinitions.WORLD_TASK_DEFINITION_TYPE;
+                window.ZWorldAdventure.WorldMetaDefinitions = gameMetaData.worldMetaDefinitions;
+                window.ZWorldAdventure.InventoryItemDefinitions = gameMetaData.inventoryItemDefinitions;
+            } catch (error) {
+                console.error('Không thể khởi tạo dữ liệu trò chơi.', error);
+                const errorMessage = document.getElementById('game-init-error');
+                errorMessage.textContent = 'Không thể tải dữ liệu trò chơi. Vui lòng tải lại trang hoặc thử lại sau.';
+                errorMessage.hidden = false;
+                return;
+            }
+
+            loadGame();
+            initHeroDropdown();
+            initCanvas();
+            renderAll();
+            window.ZWorldAdventure.CharacterStats.initializeFairyControls();
+            saveGame();
+            setInterval(saveGame, 10000);
+        };
+
+        window.addEventListener(window.ZWorldAdventure.CharacterStats.CHARACTER_STATS_UPDATED_EVENT, function () {
+            loadGame();
+            renderAll();
+        });
+
+        function saveGame(syncToServer = true) {
+            window.ZWorldAdventure.CharacterStats.saveGameState(gameState, syncToServer);
+        }
+
+        function loadGame() {
+            const saved = localStorage.getItem('CHIBI_RPG_SAVE');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    gameState.gold = parsed.gold ?? 150;
+                    gameState.gems = parsed.gems ?? 2;
+                    gameState.selectedHeroId = Object.hasOwn(HERO_CLASSES, parsed.selectedHeroId)
+                        ? parsed.selectedHeroId : DEFAULT_CHARACTER_CLASS_ID;
+                    if (parsed.worldData) {
+                        if (Array.isArray(parsed.worldData.tasks)) gameState.worldData.tasks = parsed.worldData.tasks;
+                        if (Array.isArray(parsed.worldData.inventory)) gameState.worldData.inventory = parsed.worldData.inventory;
+                        gameState.worldData.skills = window.ZWorldAdventure.CharacterSkills.getUserSkills();
+                    }
+                    if (parsed.heroes) {
+                        for (let k in parsed.heroes) {
+                            if (gameState.heroes[k]) gameState.heroes[k] = parsed.heroes[k];
+                        }
+                    }
+                } catch(e) {}
+            }
+        }
+
+        // CANVAS AUTO-BATTLE ANIMATION LOOP
+        function initCanvas() {
+            canvas = document.getElementById('chibi-canvas');
+            ctx = canvas.getContext('2d');
+            requestAnimationFrame(gameLoop);
+        }
+
+        function gameLoop() {
+            animFrame++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Background Forest Grass
+            ctx.fillStyle = GAME_STYLES.colors.dark;
+            ctx.fillRect(0, 170, canvas.width, 50);
+
+            const { heroState } = getCurrentHero();
+
+            // Draw Chibi Character
+            drawChibiCharacter(ctx, 100, 130, gameState.selectedHeroId, heroState.currentTierIndex, animFrame);
+
+            // Draw Monster Slime
+            drawChibiMonster(ctx, monsterX, 150, animFrame);
+
+            // Auto Attack Logic
+            if (window.ZWorldAdventure.CharacterStats.isFairyEnabled() && animFrame % 60 === 0) {
+                monsterHitEffect = 10;
+                audio.playHit();
+                const { currentTier } = getCurrentHero();
+                damageText = { text: `-${currentTier.atk + heroState.level * 5}`, x: monsterX, y: 120, opacity: 1 };
+            }
+
+            // Damage text popup
+            if (damageText) {
+                ctx.save();
+                ctx.globalAlpha = damageText.opacity;
+                ctx.fillStyle = GAME_STYLES.canvas.damageColor;
+                ctx.font = GAME_STYLES.canvas.damageFont;
+                ctx.fillText(damageText.text, damageText.x, damageText.y);
+                ctx.restore();
+                damageText.y -= 1;
+                damageText.opacity -= 0.03;
+                if (damageText.opacity <= 0) damageText = null;
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // RENDER FUNCTIONS
+        function renderAll() {
+            renderHeader();
+            renderHeroCard();
+            renderQuestsTab();
+            renderEvolutionTab();
+            renderSkillsTab();
+            renderShopTab();
+        }
+
+        function renderHeader() {
+            document.getElementById('player-gold').innerText = gameState.gold.toLocaleString();
+            document.getElementById('player-gems').innerText = gameState.gems;
+        }
+
+        function initHeroDropdown() {
+            const select = document.getElementById('select-hero');
+            select.innerHTML = '';
+            Object.keys(HERO_CLASSES).forEach(k => {
+                const h = HERO_CLASSES[k];
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.innerText = h.className;
+                if (k === gameState.selectedHeroId) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        function getCurrentHero() {
+            const classData = HERO_CLASSES[gameState.selectedHeroId];
+            const heroState = gameState.heroes[gameState.selectedHeroId];
+            const currentTier = classData.tiers[heroState.currentTierIndex];
+            return { classData, heroState, currentTier };
+        }
+
+        function getCurrentWorldDefinitionData() {
+            return WORLD_DEFINITION_DATA_BY_CLASS[gameState.selectedHeroId] || WORLD_DEFINITION_DATA_BY_CLASS[DEFAULT_CHARACTER_CLASS_ID];
+        }
+
+        function getReqExp(lvl) {
+            return Math.floor(100 * Math.pow(1.3, lvl - 1));
+        }
+
+        function renderHeroCard() {
+            const { classData, heroState, currentTier } = getCurrentHero();
+            const reqExp = getReqExp(heroState.level);
+
+            document.getElementById('hero-tier-tag').innerText = `Tier ${currentTier.tier}: ${currentTier.name}`;
+            document.getElementById('hero-name').innerText = currentTier.name;
+            document.getElementById('hero-title').innerText = `[${classData.className}] - ${currentTier.title}`;
+            document.getElementById('hero-level').innerText = `Cấp ${heroState.level}`;
+            document.getElementById('hero-exp-text').innerText = `${heroState.exp} / ${reqExp} EXP`;
+
+            const expPct = Math.min(100, Math.floor((heroState.exp / reqExp) * 100));
+            GAME_STYLES.setExperienceProgress(document.getElementById('hero-exp-bar'), expPct);
+
+            // Scaling Stats
+            const scale = 1 + (heroState.level - 1) * 0.12;
+            document.getElementById('stat-atk').innerText = Math.floor(currentTier.atk * scale);
+            document.getElementById('stat-def').innerText = Math.floor(currentTier.def * scale);
+            document.getElementById('stat-matk').innerText = Math.floor(currentTier.matk * scale);
+            document.getElementById('stat-spd').innerText = Math.floor(currentTier.spd * scale);
+
+        }
+
+        function switchHero(heroId) {
+            audio.playClick();
+            gameState.selectedHeroId = heroId;
+            saveGame();
+            renderAll();
+            addLog(`Đã chọn lớp: ${HERO_CLASSES[heroId].className}`);
+        }
+
+        function copyWorldDefinition(type, key) {
+            const worldDefinitionData = getCurrentWorldDefinitionData();
+            let definition;
+            if (type === WORLD_DEFINITION_TYPES.WORLD_TASK) {
+                definition = worldDefinitionData.tasks.find(record => record.key === key && record.type === type);
+            } else if (type === WORLD_DEFINITION_TYPES.INVENTORY_ITEM) {
+                definition = worldDefinitionData.inventoryDefinitions.find(record => record.key === key && record.type === type);
+            } else if (type === WORLD_DEFINITION_TYPES.CHARACTER_SKILL) {
+                definition = worldDefinitionData.skillDefinitions.find(record => record.key === key && record.type === type);
+            }
+            if (!definition) return null;
+            return JSON.parse(JSON.stringify(definition));
+        }
+
+        function canAcceptClassTask(task) {
+            const { heroState } = getCurrentHero();
+            if (heroState.level < task.data.requiredLevel) return false;
+            const prerequisitesCompleted = task.data.prerequisiteTaskCodes.every(taskCode =>
+                gameState.worldData.tasks.some(record => record && record.type === WORLD_DEFINITION_TYPES.WORLD_TASK &&
+                    record.key === taskCode && record.progress && record.progress.status === WORLD_LOCAL_TASK_STATUS.COMPLETED)
+            );
+            const hasRequiredItems = task.data.requiredItemCodes.every(itemCode =>
+                gameState.worldData.inventory.some(record => record && record.type === WORLD_DEFINITION_TYPES.INVENTORY_ITEM && record.key === itemCode)
+            );
+            return prerequisitesCompleted && hasRequiredItems;
+        }
+
+        async function startClassTask(taskKey) {
+            const worldDefinitionData = getCurrentWorldDefinitionData();
+            const task = worldDefinitionData.tasks.find(record => record.key === taskKey);
+            if (!task || gameState.worldData.tasks.some(record => record && record.type === task.type && record.key === task.key)) return;
+            if (!canAcceptClassTask(task)) {
+                addLog(WORLD_TASK_LOCKED_MESSAGE);
+                return;
+            }
+            const localTask = copyWorldDefinition(task.type, task.key);
+            localTask.progress = { status: WORLD_LOCAL_TASK_STATUS.ACCEPTED, acceptedAt: new Date().toISOString(), evidence: [] };
+            try {
+                gameState.worldData.tasks = await window.ZWorldAdventure.CharacterStats.acceptWorldTask(localTask);
+            } catch (error) {
+                addLog(error.message);
+                return;
+            }
+            renderQuestsTab();
+            addLog(WORLD_TASK_ACCEPTED_MESSAGE);
+        }
+
+        function renderClassTasks() {
+            const worldDefinitionData = getCurrentWorldDefinitionData();
+            const container = document.getElementById('quest-list-container');
+            document.getElementById('quest-list-title').textContent = worldDefinitionData.display.name[WORLD_DEFINITION_LANGUAGE];
+            document.getElementById('quest-list-description').textContent = worldDefinitionData.display.description[WORLD_DEFINITION_LANGUAGE];
+            document.getElementById('quest-count').textContent = `${worldDefinitionData.tasks.length} nhiệm vụ`;
+            container.replaceChildren();
+            worldDefinitionData.tasks.forEach(function (task) {
+                const localTask = gameState.worldData.tasks.find(record => record && record.type === task.type && record.key === task.key);
+                const completed = !!(localTask && localTask.progress && localTask.progress.status === WORLD_LOCAL_TASK_STATUS.COMPLETED);
+                const available = canAcceptClassTask(task);
+                const card = document.createElement('article');
+                card.className = GAME_STYLES.classes.questCard;
+                card.innerHTML = '<h4 class="font-bold text-white text-sm"></h4><p class="text-xs text-purple-200"></p><p class="text-xs text-pink-300"></p><p class="text-[11px] text-yellow-300"></p><details class="text-xs text-purple-200"><summary>Hướng dẫn và điều kiện hoàn thành</summary><p class="whitespace-pre-line mt-2"></p></details><button class="chibi-btn py-1.5 px-3 text-xs font-bold text-white disabled:opacity-50"></button>';
+                card.querySelector('h4').textContent = task.display.name[WORLD_DEFINITION_LANGUAGE];
+                const paragraphs = card.querySelectorAll('p');
+                paragraphs[0].textContent = task.display.description[WORLD_DEFINITION_LANGUAGE];
+                const rewards = task.data.experienceRewards.map(reward => `+${reward.amount} ${reward.experienceType}`);
+                task.data.itemRewards.forEach(function (reward) {
+                    const item = worldDefinitionData.inventoryDefinitions.find(record => record.itemCode === reward.itemCode);
+                    if (item) rewards.push(`${reward.quantity} × ${item.display.name[WORLD_DEFINITION_LANGUAGE]}`);
+                });
+                task.data.skillRewards.forEach(function (reward) {
+                    const skill = worldDefinitionData.skillDefinitions.find(record => record.skillCode === reward.skillCode);
+                    if (skill) rewards.push(skill.display.name[WORLD_DEFINITION_LANGUAGE]);
+                });
+                paragraphs[1].textContent = rewards.join(' · ');
+                paragraphs[2].textContent = `Cấp ${task.data.requiredLevel} · ${task.data.difficulty}`;
+                paragraphs[3].textContent = [task.guidelineForAIAgent.normalDescription].concat(
+                    task.guidelineForAIAgent.steps, task.guidelineForAIAgent.completionConditions
+                ).join('\n');
+                const button = card.querySelector('button');
+                button.textContent = completed ? 'Đã hoàn thành' : localTask ? 'Đã nhận — chờ xác minh' : available ? 'Nhận nhiệm vụ' : WORLD_TASK_LOCKED_MESSAGE;
+                button.disabled = !!localTask || !available;
+                button.addEventListener('click', function () { startClassTask(task.key); });
+                container.appendChild(card);
+            });
+        }
+
+        // QUEST SYSTEM
+        function renderQuestsTab() {
+            renderClassTasks();
+        }
+
+        function addHeroExp(amount) {
+            const { heroState } = getCurrentHero();
+            heroState.exp += amount;
+            let req = getReqExp(heroState.level);
+
+            while (heroState.exp >= req) {
+                heroState.exp -= req;
+                heroState.level += 1;
+                req = getReqExp(heroState.level);
+                confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } });
+            }
+        }
+
+        // EVOLUTION TAB
+        function openEvolveTab() { switchTab('evolution'); }
+
+        function renderEvolutionTab() {
+            const { classData, heroState } = getCurrentHero();
+            const container = document.getElementById('evolution-tier-list');
+            container.innerHTML = '';
+
+            classData.tiers.forEach((t, idx) => {
+                const isCurrent = idx === heroState.currentTierIndex;
+                const isUnlocked = idx <= heroState.currentTierIndex;
+                const isNext = idx === heroState.currentTierIndex + 1;
+
+                const card = document.createElement('div');
+                card.className = `${GAME_STYLES.classes.evolutionCard} ${
+                    isCurrent ? GAME_STYLES.classes.evolutionCurrent : isUnlocked ? GAME_STYLES.classes.evolutionUnlocked : GAME_STYLES.classes.evolutionLocked
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-xl bg-purple-950 border border-yellow-400/50 flex items-center justify-center chibi-font font-bold text-yellow-300 text-sm">
+                            T${t.tier}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm chibi-font">${t.name}</h4>
+                            <p class="text-xs text-pink-300">${t.title}</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5">${t.desc}</p>
+                        </div>
+                    </div>
+                    <div>
+                        ${isUnlocked ? `<span class="text-xs text-green-400 font-bold">${isCurrent ? 'Đang Dùng' : 'Đã Mở'}</span>` : `
+                            ${isNext ? `
+                                <button onclick="evolveHero()" ${heroState.level >= t.reqLevel && gameState.gems >= t.reqGems ? '' : 'disabled'}
+                                    class="chibi-btn chibi-btn-yellow py-1.5 px-3 rounded-xl text-xs font-bold text-gray-900 chibi-font">
+                                    Tiến Hóa
+                                </button>
+                            ` : `<span class="text-xs text-gray-500">Khóa</span>`}
+                        `}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function evolveHero() {
+            const { classData, heroState } = getCurrentHero();
+            if (heroState.currentTierIndex >= classData.tiers.length - 1) return;
+
+            const nextTierIndex = heroState.currentTierIndex + 1;
+            const nextTier = classData.tiers[nextTierIndex];
+
+            if (heroState.level < nextTier.reqLevel || gameState.gems < nextTier.reqGems) {
+                alert("Chưa đủ Cấp độ hoặc Đá Tiến Hóa!");
+                return;
+            }
+
+            gameState.gems -= nextTier.reqGems;
+            heroState.currentTierIndex = nextTierIndex;
+
+            audio.playEvolveFanfare();
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+
+            showEvoModal(nextTier);
+            saveGame();
+            renderAll();
+            addLog(`✨ TIẾN HÓA THÀNH CÔNG! Đạt Tier ${nextTier.tier}: ${nextTier.name}!`);
+        }
+
+        function showEvoModal(tier) {
+            document.getElementById('modal-evo-title').innerText = tier.name;
+            document.getElementById('modal-evo-desc').innerText = tier.desc;
+
+            const statsContainer = document.getElementById('modal-evo-stats');
+            statsContainer.innerHTML = `
+                <div><span class="text-gray-400">Tấn Công:</span> <b class="text-yellow-300">+${tier.atk}</b></div>
+                <div><span class="text-gray-400">Phòng Thủ:</span> <b class="text-blue-300">+${tier.def}</b></div>
+                <div><span class="text-gray-400">Phép Thuật:</span> <b class="text-purple-300">+${tier.matk}</b></div>
+                <div><span class="text-gray-400">Tốc Độ:</span> <b class="text-green-300">+${tier.spd}</b></div>
+            `;
+
+            // Draw Modal Chibi Canvas Preview
+            const modalCanvas = document.getElementById('modal-canvas');
+            const mCtx = modalCanvas.getContext('2d');
+            mCtx.clearRect(0,0,160,160);
+            drawChibiCharacter(mCtx, 80, 95, gameState.selectedHeroId, tier.tier - 1, 0);
+
+            document.getElementById('modal-evolution').classList.remove('hidden');
+        }
+
+        function closeEvoModal() {
+            audio.playClick();
+            document.getElementById('modal-evolution').classList.add('hidden');
+        }
+
+        // SKILLS & SHOP TABS
+        function renderSkillsTab() {
+            const { heroState } = getCurrentHero();
+            const classSkills = CHARACTER_SKILLS_DEFINITIONS[gameState.selectedHeroId];
+            const userSkills = window.ZWorldAdventure.CharacterSkills.getUserSkills();
+            const container = document.getElementById('skills-list-container');
+            container.innerHTML = '';
+
+            classSkills.filter(s => s.unlockedAt !== undefined).forEach(s => {
+                const isUnlocked = heroState.currentTierIndex + 1 >= s.unlockedAt;
+                const card = document.createElement('div');
+                card.className = `${GAME_STYLES.classes.skillCard} ${isUnlocked ? GAME_STYLES.classes.skillUnlocked : GAME_STYLES.classes.skillLocked}`;
+                card.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-pink-950 border border-pink-400/40 flex items-center justify-center text-lg text-yellow-300 shrink-0">
+                        <i class="fa-solid fa-wand-magic"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h4 class="font-bold text-white text-xs chibi-font">${s.name}</h4>
+                            <span class="${GAME_STYLES.classes.skillBadge} ${isUnlocked ? GAME_STYLES.classes.skillBadgeUnlocked : GAME_STYLES.classes.skillBadgeLocked}">
+                                ${isUnlocked ? 'Đã Mở' : `Tier ${s.unlockedAt}`}
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-gray-300 mt-0.5">${s.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            classSkills.filter(definition => definition.type === WORLD_DEFINITION_TYPES.CHARACTER_SKILL).forEach(function (definition) {
+                const ownedSkill = userSkills.find(record => record.type === definition.type && record.key === definition.key);
+                if (!ownedSkill) return;
+                const card = document.createElement('div');
+                card.className = GAME_STYLES.classes.ownedSkillCard;
+                card.innerHTML = '<h4 class="font-bold text-white text-xs"></h4><p class="text-[11px] text-gray-300"></p><span class="text-[10px] text-pink-300"></span>';
+                card.querySelector('h4').textContent = definition.display.name[WORLD_DEFINITION_LANGUAGE];
+                card.querySelector('p').textContent = definition.display.description[WORLD_DEFINITION_LANGUAGE];
+                card.querySelector('span').textContent = `Đã học — Cấp ${ownedSkill.data.level}`;
+                container.appendChild(card);
+            });
+
+            if (!container.childElementCount) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = GAME_STYLES.classes.emptySkills;
+                emptyMessage.textContent = CHARACTER_SKILLS_EMPTY_MESSAGE;
+                container.appendChild(emptyMessage);
+            }
+        }
+
+        function renderShopTab() {
+            const container = document.getElementById('shop-items-container');
+            container.innerHTML = '';
+
+            SHOP_ITEMS.forEach(item => {
+                const card = document.createElement('div');
+                card.className = GAME_STYLES.classes.shopCard;
+                card.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-purple-950 border border-yellow-400/40 flex items-center justify-center text-lg text-yellow-300 shrink-0">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-xs chibi-font">${item.name}</h4>
+                            <p class="text-[11px] text-purple-200 mt-0.5">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-500/20">
+                        <span class="font-bold text-yellow-300 text-xs">${item.price} Gold</span>
+                        <button onclick="buyShopItem('${item.id}')" class="chibi-btn py-1 px-3 rounded-xl text-xs font-bold text-white chibi-font">
+                            Mua
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function buyShopItem(itemId) {
+            audio.playClick();
+            const item = SHOP_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            if (gameState.gold < item.price) {
+                addLog("Bạn không đủ Vàng!");
+                return;
+            }
+
+            gameState.gold -= item.price;
+            if (item.gems) gameState.gems += item.gems;
+            if (item.exp) addHeroExp(item.exp);
+
+            saveGame();
+            renderHeader();
+            renderHeroCard();
+            addLog(`Đã mua "${item.name}"!`);
+        }
+
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            audio.playClick();
+            gameState.activeTab = tabId;
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = GAME_STYLES.classes.tabInactive;
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = GAME_STYLES.classes.tabActive;
+            }
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById(`tab-content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            renderAll();
+        }
+
+        function addLog(msg) {
+            const log = document.getElementById('game-log');
+            if (log) log.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        }
+    </script>
+</body>
+</html>

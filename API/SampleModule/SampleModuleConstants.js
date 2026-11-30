@@ -1,0 +1,17 @@
+/* Copyright (c) 2022-2023 TORITECH LIMITED 2022 */
+
+'use strict';
+
+const SAMPLE_MODULE_STATUS = {
+  ACTIVE: 1,
+  INACTIVE: 0,
+};
+
+const SAMPLE_MODULE_ERROR = {
+  SAMPLE_NOT_FOUND: 'SAMPLE_NOT_FOUND',
+};
+
+module.exports = {
+  SAMPLE_MODULE_STATUS,
+  SAMPLE_MODULE_ERROR,
+};

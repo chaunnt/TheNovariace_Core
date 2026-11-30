@@ -1,0 +1,9 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llmgate.app",
+    "ANTHROPIC_AUTH_TOKEN": "sk-llmgate-9E85sr63wfA8vfIyQImYSz9uQIGV6X08xIDuI6IDg3t2f9C2",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "gpt-5.5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "gpt-5.4",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "gpt-5.4-mini"
+  }
+}
