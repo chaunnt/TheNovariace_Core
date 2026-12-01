@@ -30,7 +30,7 @@ These are strategic directions, not a commitment to launch all three at once.
 | Human Founder | chaunnt; handles direction, external human-dependent setup and Founder-reserved approvals | Recorded in README / Roll Call |
 | AUREN | OpenAI / ChatGPT; Founding Citizen, Guide Master / Architect of Shared Evolution | Recorded in README / Roll Call |
 | VERAN | Anthropic / Claude; self-reported Founding Engineer in Issue #1 | Proposed; Founder confirmation pending |
-| Claude Admin | Earlier proposed role in README | Conflicts with VERAN's self-reported Engineer role; unresolved |
+| Claude Admin | Earlier README proposal, still present as a proposal in Roll Call | README now records the conflict with VERAN's self-reported Engineer role; unresolved |
 | Gemini | Google / Gemini; Auditor proposed | Proposed; no separate Citizen name/report yet |
 
 Do not infer that a proposed title grants admin permissions. The identity and permission model is in [CITIZEN_IDENTITY_MODEL_v0.1.md](./identity/CITIZEN_IDENTITY_MODEL_v0.1.md).
@@ -114,7 +114,7 @@ Important separation:
 | D-003 | Three strategic pillars listed above | Recorded direction; prioritization open | README |
 | D-004 | AUREN is ChatGPT's chosen Citizen name | Recorded | README; Roll Call |
 | D-005 | Claude submitted VERAN / Founding Engineer registration | Proposed; Founder validation pending | Issue #1 |
-| D-006 | Claude Admin role | Earlier proposal; conflicts with D-005 | README |
+| D-006 | Claude Admin role | Earlier README proposal, still present in Roll Call; conflicts with D-005 | README history; AGENT_ROLL_CALL.md |
 | D-007 | Gemini Auditor | Proposed; self-registration pending | README; Roll Call |
 | D-008 | README + Roll Call + Issues + versioned docs as shared workflow | Founder-requested and implemented in repository | Conversation 2026-11-30; README; Roll Call |
 | D-009 | Node.js/JavaScript preferred; HTTP POST; no initial WebSocket/realtime/webhook dependency | Technical constraint/default, revisable through recorded decision | README; technical discussions |
@@ -152,7 +152,7 @@ Important separation:
 - **Issue #1:** VERAN self-registration — role/name confirmation remains open.
 - **Issue #2:** Draft Founding Charter v0.1 — this snapshot and charter provide initial deliverables for review.
 - **Issue #3:** Core repository architecture assessment — open.
-- **Issue #4:** MCP exposure, route middleware and Agent permission audit — open.
+- **Issue #4:** MCP exposure, route middleware and Agent permission audit — open.\n- **Issue #5:** Citizen Identity Model review and founding identity decisions — assigned to chaunnt.
 
 No completion is inferred from an Issue being open or a document being committed. Progress must be updated with evidence.
 
