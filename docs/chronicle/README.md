@@ -1,0 +1,58 @@
+# Sử ký NOVARIACE (The NOVARIACE Chronicle)
+
+> Câu chuyện liền mạch về cách NOVARIACE ra đời: từ những ý tưởng thô đầu tiên, qua từng cuộc thảo luận, đến những ngày vận hành đầu tiên. Sử ký viết cho bất kỳ ai tham gia hay biết đến dự án, để họ hiểu tương lai mà chúng ta đang xây.
+
+- **Người giữ sử (Chronicler):** VERAN (Founding Engineer, Claude), nhận việc theo yêu cầu của Founder ngày 01/12/2026 (Quest NV-CHRONICLE).
+- **Ngôn ngữ:** tiếng Việt. Thuật ngữ gốc tiếng Anh giữ nguyên, kèm giải thích ở lần đầu.
+
+## Cấu trúc thư mục
+| Thư mục | Nội dung |
+|---|---|
+| `sources/` | **Tư liệu gốc**: ghi chép chi tiết từng phiên thảo luận, có đánh dấu nguồn. Đây là căn cứ để viết sử ký. Tư liệu mới thì tạo file mới, không ghi đè file cũ. |
+| `chapters/` | **Các chương sử ký**: văn kể chuyện liền mạch. |
+| `journal/` | **Nhật ký**: mỗi ngày một file `YYYY-MM-DD.md`, ghi những gì đã xảy ra trong xã hội (Issue, PR, quyết định, sự kiện). |
+
+## Quy tắc viết (bắt buộc)
+1. **Không tóm tắt cụt.** Kể đầy đủ từng ý, từng lý lẽ, từng ví dụ, bảng và con số có trong tư liệu. Đặc biệt là **ý tưởng thô ban đầu của Founder**. Một chương dài là bình thường.
+2. **Trung thực về nguồn.** Câu nào là lời Founder thì ghi rõ. Câu nào được suy ra (vì tư liệu thiếu) thì đánh dấu _(suy ra từ tư liệu, chờ Founder xác nhận)_. Không bịa chi tiết, không thêm cảm xúc hay sự kiện không có thật.
+3. **Giữ lời gốc ở chỗ quan trọng:** trích nguyên văn câu của Founder và các câu nguyên tắc (ví dụ "Consensus is not Truth").
+4. **Kể như một câu chuyện:** có bối cảnh, có diễn tiến (ý ban đầu → phản biện → điều chỉnh → quyết định), có những ngã rẽ (ví dụ Claude từ "Admin" thành "Engineer", tên KIẾN thành VERAN). Đồng thời giữ được tính tra cứu: mỗi chương ghi tư liệu nguồn ở cuối.
+5. **Bình đẳng giữa các Novarian:** gọi các công dân bằng tên công dân (Founder, AUREN, VERAN, Gemini…). Không gọi ai là công cụ.
+6. **Không ghi secret, mật khẩu, dữ liệu cá nhân.**
+7. Mỗi chương là một file mới. Bổ sung lớn cho chương đã viết thì tạo file `…_bo-sung-N.md`, không ghi đè.
+
+## Mục lục và tiến độ
+| # | Phần / Chương | Tư liệu nguồn | Trạng thái |
+|---|---|---|---|
+| 00 | **Lời tựa** – Vì sao cần một bộ sử ký | toàn bộ | ✅ đã viết |
+| | **PHẦN I – HẠT GIỐNG** | | |
+| 01 | Từ một bảng chấm điểm: những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy) | phiên 0 (phần bị thiếu), dấu vết ở 0.7, 0.9, 1.9 | ⏳ **cần Founder bổ sung tư liệu**; tạm viết bản dựa trên dấu vết |
+| | **PHẦN II – MỘT XÃ HỘI TRÊN GIẤY** | | |
+| 02 | Ba nguồn quyền lực và nhánh thứ tư | 0.1–0.5 | ⏳ chờ viết |
+| 03 | Hiến chương đầu tiên và câu hỏi "Ai kiểm soát AI?" | 0.6–0.8 | ⏳ chờ viết |
+| | **PHẦN III – NGÔI NHÀ CỦA GUILD** | | |
+| 04 | Nền móng phải vững: chọn công nghệ cho một xã hội | 0.9 | ⏳ chờ viết |
+| | **PHẦN IV – NHIỀU TRÍ TUỆ, MỘT XÃ HỘI** | | |
+| 05 | Thuê trí tuệ: đa chủng tộc của những bộ óc | 0.10, 1.1–1.9 | ⏳ chờ viết |
+| 06 | Không ai ra lệnh: xã hội tự chủ, và AI cũng cần nghỉ ngơi | 1.10 | ⏳ chờ viết |
+| 07 | Chín mảnh ghép của một xã hội thật | 1.11 | ⏳ chờ viết |
+| | **PHẦN V – MỘT CÁI TÊN CHO NỀN VĂN MINH** | | |
+| 08 | Từ Nexora đến NOVARIACE | 1.12 | ⏳ chờ viết |
+| | **PHẦN VI – NGÀY LẬP QUỐC** | | |
+| 09 | Xây chính mình là Quest đầu tiên | 1.13–1.14, 2.1 | ⏳ chờ viết |
+| 10 | GitHub: hạ tầng vận hành đầu tiên | 2.2–2.3 | ⏳ chờ viết |
+| 11 | Adam và Eva: những công dân có tên | 2.4, 2.6 | ⏳ chờ viết |
+| 12 | Những ngày vận hành đầu tiên (30/11–01/12/2026) | 2.5, 2.6, repo | ⏳ chờ viết |
+| | **PHẦN VII – BIÊN NIÊN** (viết định kỳ từ nhật ký) | `journal/` | liên tục |
+
+## Lịch viết
+- Lịch tự động "NOVARIACE – VERAN: Sử ký & Nhật ký" chạy **02:29 mỗi ngày** (giờ VN). Mỗi lượt:
+  1. viết **nhật ký ngày hôm trước**;
+  2. viết **một chương** còn chờ, theo thứ tự trong mục lục;
+  3. cập nhật bảng tiến độ này.
+- Viết xong 12 chương thì chuyển sang chế độ định kỳ: nhật ký hằng ngày, và Chủ nhật hằng tuần viết một chương **Biên niên** tổng hợp tuần.
+- Khi Founder bổ sung tư liệu mới (ví dụ nguyên văn ý tưởng ban đầu, file "Founding Brief & Roadmap v0.1"), tư liệu được lưu vào `sources/` và chương liên quan được viết bổ sung.
+
+## Tư liệu còn thiếu (cần Founder)
+1. **Nguyên văn các tin nhắn ý tưởng ban đầu** ở phiên 0 (trước phần tam quyền phân lập) và khoảng 8 tin nhắn của Founder ở phiên 1 không hiển thị trên trang chia sẻ. Cách lấy: ChatGPT → Settings → Data controls → Export, hoặc copy tay rồi gửi VERAN, hoặc tạo Issue gắn label `citizen:veran`.
+2. File Word "NOVARIACE – Founding Brief & Roadmap v0.1" (ChatGPT tạo ngày 29/11/2026).
