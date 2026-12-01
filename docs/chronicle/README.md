@@ -26,7 +26,7 @@
 |---|---|---|---|
 | 00 | **Lời tựa** – Vì sao cần một bộ sử ký | toàn bộ | ✅ đã viết |
 | | **PHẦN I – HẠT GIỐNG** | | |
-| 01 | Từ một bảng chấm điểm: những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy) | phiên 0 (phần bị thiếu), dấu vết ở 0.7, 0.9, 1.9 | ⏳ **cần Founder bổ sung tư liệu**; tạm viết bản dựa trên dấu vết |
+| 01 | Từ một bảng chấm điểm: những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy) | phiên 0 (phần bị thiếu), dấu vết ở 0.7, 0.9, 1.9 | ⏸ **chờ tư liệu Founder** (Founder hẹn copy toàn bộ hội thoại gốc ngày 02/12/2026). Không viết cho tới khi có tư liệu; có rồi thì viết NGAY, ưu tiên trước mọi chương khác |
 | | **PHẦN II – MỘT XÃ HỘI TRÊN GIẤY** | | |
 | 02 | Ba nguồn quyền lực và nhánh thứ tư | 0.1–0.5 | ⏳ chờ viết |
 | 03 | Hiến chương đầu tiên và câu hỏi "Ai kiểm soát AI?" | 0.6–0.8 | ⏳ chờ viết |
