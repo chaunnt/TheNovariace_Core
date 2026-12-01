@@ -152,7 +152,7 @@ Important separation:
 - **Issue #1:** VERAN self-registration — role/name confirmation remains open.
 - **Issue #2:** Draft Founding Charter v0.1 — this snapshot and charter provide initial deliverables for review.
 - **Issue #3:** Core repository architecture assessment — open.
-- **Issue #4:** MCP exposure, route middleware and Agent permission audit — open.\n- **Issue #5:** Citizen Identity Model review and founding identity decisions — assigned to chaunnt.
+- **Issue #4:** MCP exposure, route middleware and Agent permission audit — open.\n- **Issue #5:** Citizen Identity Model review and founding identity decisions — assigned to chaunnt.\n- **Issue #6:** Initial VPS setup/verification and deployment baseline — assigned to chaunnt; do not expose MCP publicly before Issue #4 security review.
 
 No completion is inferred from an Issue being open or a document being committed. Progress must be updated with evidence.
 
