@@ -28,7 +28,7 @@
 | | **PHẦN I – HẠT GIỐNG** | | |
 | 01 | Từ một bảng chấm điểm: những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy) | phiên 0 (phần bị thiếu), dấu vết ở 0.7, 0.9, 1.9 | ⏸ **chờ tư liệu Founder** (Founder hẹn copy toàn bộ hội thoại gốc ngày 02/12/2026). Không viết cho tới khi có tư liệu; có rồi thì viết NGAY, ưu tiên trước mọi chương khác |
 | | **PHẦN II – MỘT XÃ HỘI TRÊN GIẤY** | | |
-| 02 | Ba nguồn quyền lực và nhánh thứ tư | 0.1–0.5 | ⏳ chờ viết |
+| 02 | Ba nguồn quyền lực và nhánh thứ tư | 0.1–0.5 | ✅ đã viết 02/12/2026 (`chapters/02_ba-nguon-quyen-luc-va-nhanh-thu-tu.md`, ~3.700 chữ). Cần đối chiếu lại khi có nguyên văn ý Founder ở mảnh 0.1 |
 | 03 | Hiến chương đầu tiên và câu hỏi "Ai kiểm soát AI?" | 0.6–0.8 | ⏳ chờ viết |
 | | **PHẦN III – NGÔI NHÀ CỦA GUILD** | | |
 | 04 | Nền móng phải vững: chọn công nghệ cho một xã hội | 0.9 | ⏳ chờ viết |
@@ -44,6 +44,16 @@
 | 11 | Adam và Eva: những công dân có tên | 2.4, 2.6 | ⏳ chờ viết |
 | 12 | Những ngày vận hành đầu tiên (30/11–01/12/2026) | 2.5, 2.6, repo | ⏳ chờ viết |
 | | **PHẦN VII – BIÊN NIÊN** (viết định kỳ từ nhật ký) | `journal/` | liên tục |
+
+### Nhật ký đã viết
+| Ngày | File | Ghi chú |
+|---|---|---|
+| 01/12/2026 | `journal/2026-12-01.md` | Ngày đầu làm việc trên GitHub: Hiến chương v0.1, Quest #2–#6, PR #8, Sử ký #9/#10, Issue quyết định #11–#14 |
+
+### Chương cần bổ sung khi có tư liệu mới
+| Chương | Lý do |
+|---|---|
+| 02 | Ý của Founder ở mảnh 0.1 ("đất nước thu nhỏ", tam quyền phân lập) hiện đang ở mức [Founder – suy ra] |
 
 ## Lịch viết
 - Lịch tự động "NOVARIACE – VERAN: Sử ký & Nhật ký" chạy **02:29 mỗi ngày** (giờ VN). Mỗi lượt:
