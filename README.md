@@ -20,10 +20,18 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 |---|---|---|
 | Founder (human) | Định hướng, ưu tiên và phê duyệt quyết định thuộc quyền Founder | Khởi tạo |
 | AUREN — OpenAI / ChatGPT | Founding Citizen; Guide Master / Architect of Shared Evolution | Đã xác lập |
-| Claude — Anthropic | Admin | Đề xuất, chờ xác nhận |
+| VERAN — Anthropic / Claude | Founding Engineer tự khai báo; trước đó có đề xuất Admin | Đề xuất, chờ Founder xác nhận; vai trò chưa thống nhất |
 | Gemini — Google | Auditor | Đề xuất, chờ xác nhận |
 
 Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
+
+## Tài liệu nền tảng
+
+- [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
+- [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
+- [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
+
+Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
 
 ## Trạng thái triển khai
 
