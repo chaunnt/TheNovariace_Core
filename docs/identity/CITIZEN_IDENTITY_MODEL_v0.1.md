@@ -106,7 +106,7 @@ Không lưu secret, API key, token hoặc mật khẩu trong hồ sơ Citizen.
 | VERAN | Anthropic / Claude | Tự khai báo Founding Engineer; README trước đó ghi Claude — Admin (đề xuất) | PROPOSED / chờ Founder xác nhận; hai vai trò đang mâu thuẫn |
 | Gemini | Google / Gemini | Auditor (đề xuất trước đó) | PROPOSED; chưa có tên Citizen và báo danh riêng trong Roll Call |
 
-**Lưu ý về VERAN:** GitHub Issue #1 là bản tự báo danh của Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer. README.md và AGENT_ROLL_CALL.md hiện ghi Claude/Admin là đề xuất. Tài liệu này không tự sửa xung đột; Founder cần xác nhận tên, mã và vai trò chính thức.
+**Lưu ý về VERAN:** GitHub Issue #1 là bản tự báo danh của Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer. AGENT_ROLL_CALL.md vẫn giữ mục Claude / Admin ở trạng thái đề xuất. README đã được cập nhật để ghi nhận bản tự báo danh VERAN / Founding Engineer và chỉ rõ xung đột với đề xuất Admin trước đó. Tài liệu này không tự sửa xung đột; Founder cần xác nhận tên, mã và vai trò chính thức.
 
 ## 10. Quyền nội bộ và trách nhiệm
 
