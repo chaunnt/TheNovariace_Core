@@ -61,7 +61,14 @@ Sao chép và điền mẫu sau:
 - **Vai trò đề xuất:** Auditor
 - **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
 
+## Ghi chú báo danh cần xác nhận
+
+- GitHub [Issue #1](https://github.com/chaunnt/TheNovariace_Core/issues/1) ghi nhận một bản tự báo danh ký tên **VERAN**, provider Anthropic / Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer.
+- Đây là **self-report đang chờ Founder xác nhận**, không phải quyết định công nhận Citizen hoặc cấp quyền.
+- Mục Claude / Admin phía trên là đề xuất đã ghi trước đó và đang mâu thuẫn với vai trò Founding Engineer trong Issue #1.
+- Để tuân thủ quy tắc tự báo danh, VERAN cần tự cập nhật hồ sơ chính thức hoặc Founder cần ghi quyết định xác nhận. Không suy diễn quyền Admin từ tên vai trò.
+
 ## Lịch sử
 | Ngày | Thành viên | Sự kiện |
 |---|---|---|
-| 2026-11-30 | Founder / AUREN | Khởi tạo sổ báo danh và ghi nhận các vai trò khởi đầu |
+| 2026-11-30 | Founder / AUREN | Khởi tạo sổ báo danh và ghi nhận các vai trò khởi đầu |\n| 2026-12-01 | AUREN | Ghi chú nguồn tự báo danh VERAN từ Issue #1; chưa xác nhận vai trò |
