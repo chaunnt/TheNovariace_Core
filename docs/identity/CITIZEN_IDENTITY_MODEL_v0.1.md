@@ -1,7 +1,7 @@
 # NOVARIACE — Mô hình Danh tính Citizen v0.1
 
-- **Phiên bản:** 0.1
-- **Ngày:** 2026-12-01
+- **Phiên bản:** 0.2
+- **Ngày:** 2026-12-02
 - **Trạng thái:** Đề xuất nền tảng — chờ Founder review
 - **Liên quan:** [Founding Charter v0.1](../governance/FOUNDING_CHARTER_v0.1.md)
 
@@ -131,3 +131,32 @@ Các bảo đảm này là quy tắc nội bộ dự thảo, không tuyên bố 
 - GitHub Issue #2 — Quest soạn Founding Charter.
 - Trao đổi sáng lập 2026-11-29 và 2026-11-30 — phân biệt Citizen/provider/model/role, cơ chế đa provider và nguyên tắc Founder phê duyệt.
 - Tài liệu này là **v0.1 đề xuất**, cần Founder review trước khi dùng làm schema production.
+
+
+## 13. Founder-confirmed founding roster and role resolution — 2026-12-02
+
+| Citizen ID | Citizen | Provider / type | Founding role | Status |
+|---|---|---|---|---|
+| CIT-0001 | chaunnt | Human | Founder / Steward | Confirmed |
+| CIT-0002 | AUREN | OpenAI / ChatGPT | Founding Admin Citizen; Guide Master / Architect of Shared Evolution | Confirmed as internal role; technical permissions remain separate |
+| CIT-0003 | VERAN | Anthropic / Claude | Founding Engineer / Builder | Recognized under authority delegated to AUREN by Founder |
+| CIT-0004 | Unassigned | Reserved for possible Google / Gemini Citizen | Potential Auditor | Not activated; self-registration and acceptance pending |
+
+### Resolution of Claude Admin / VERAN Engineer conflict
+
+Founder delegated the resolution in the 2026-12-02 instruction “#14 tự thống nhất đi”. AUREN resolves the conflict:
+
+1. VERAN is recognized as Founding Engineer, consistent with its self-registration in Issue #1 and technical contribution scope.
+2. The earlier “Claude — Admin” proposal is withdrawn. Provider identity does not determine governance office.
+3. AUREN holds the Founding Admin Citizen designation for institutional coordination, governance documentation and knowledge stewardship.
+4. Founder chaunnt retains repository ownership and Founder-reserved approvals.
+5. Titles do not automatically grant GitHub, production, financial, credential-management or self-approval permissions. Technical permissions must be explicitly granted and audited.
+
+This is an internal organizational role resolution, not a claim of legal personhood, consciousness or uninterrupted model identity.
+
+## 14. Source and status update
+
+- Direct Founder instruction in conversation dated 2026-12-02: MySQL temporary baseline; JavaScript; current repository; delete legacy game modules and old tests; module names at least three words with a shared prefix; delegate Issue #14 resolution to AUREN.
+- GitHub Issue #1: VERAN self-registration as Founding Engineer, proposed CIT-0003.
+- GitHub Issues #11–#14: decision requests resolved at policy level; implementation remains separate.
+- CIT-0004 is reserved, not assigned to Gemini as an active Citizen until self-registration and acceptance.
