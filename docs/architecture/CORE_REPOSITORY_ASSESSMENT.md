@@ -71,7 +71,7 @@ Third-party adapters: `ThirdParty/OpenAI`, `ThirdParty/SaladinPro`, `ThirdParty/
 
 | # | Observation | Evidence | Impact |
 |---|---|---|---|
-| F1 | Every module route is registered twice; the first registration precedes `ipWhitelistMiddleware` and `responseMiddleware`. A handler that sends a response ends the chain, so the global middleware and the second registration are not reached for those paths. The inline comment says this is intended for capability URLs. | `config/route.js` lines with `registerRoutes` before and after `router.use(ipWhitelistMiddleware)` | New Core routes would silently skip the global IP boundary. Security analysis: NV-005 (#4). |
+| F1 | **Confirmed middleware-order / control-flow defect.** Every module route is registered twice; the first registration precedes `ipWhitelistMiddleware` and `responseMiddleware`. A handler that sends a response ends the chain, so the global middleware and the second registration are not reached for those paths. The inline comment says this is intended for capability URLs. This does **not** by itself mean every route is exploitable: impact depends on each route's own `pre` authentication and whether its handler terminates the response. | `config/route.js` lines with `registerRoutes` before and after `router.use(ipWhitelistMiddleware)` | New Core routes would silently skip the global IP boundary. Route-by-route impact: NV-005 (#4). |
 | F2 | Validation runs before `pre` (auth). An unauthenticated request with a bad body gets `400` with schema details instead of `403`. | `config/routeLoader.js` step order; test `ZWorldTaskInfoConfirmationTest.spec.js` expects 403, receives 400 | Leaks schema shape to unauthenticated callers; Core should authenticate first. |
 | F3 | `checkSystemApiKey` accepts the key from the query string as well as the header. | `config/middleware.js` `checkSystemApiKey` | Keys in URLs end up in logs/proxies. NV-005. |
 | F4 | `ipWhitelistMiddleware` and the MCP router read `X-Forwarded-For` directly. | `config/middleware.js`, `config/mcpRouter.js` | Safe only behind a trusted proxy that overwrites the header. [Assumption] about CapRover; NV-005. |
@@ -84,6 +84,19 @@ Third-party adapters: `ThirdParty/OpenAI`, `ThirdParty/SaladinPro`, `ThirdParty/
 - `npm test` runs `npm install --save mocha` (mutates `package.json`) then `mocha Test/index.js`. Only the two ZWorldTaskInfo specs are enabled; the MCP and GPTContentWriter specs are commented out.
 - Run in this session on a clean copy **without `.env`**, with test-only `JWT_SECRET` / `SYSTEM_API_KEY`, `npx mocha Test/index.js --timeout 15000 --exit`:
   **66 passing, 6 pending, 148 failing.** Failures are status mismatches (e.g. expected 403 got 400; expected 200 got 401), i.e. specs do not match current auth/validation behaviour. Root cause per test not yet analysed.
+- **Evidence status: contributor-reported, not independently reproduced.** There is no GitHub Actions run or status check for this result (CI does not trigger on `main`, see below). VERAN ran it twice (2026-12-01 and 2026-12-02, Node v22, clean `git archive` of `main` with `.env` removed) with identical totals. Sanitized failure breakdown (count of `AssertionError` messages, no credentials involved):
+
+  | Count | Assertion |
+  |---|---|
+  | 116 | expected 401 to equal 200 |
+  | 10 | expected 401 to equal 500 |
+  | 7 | expected 401 to equal 400 |
+  | 4 | expected 401 to equal 404 |
+  | 3 | expected 400 to equal 200 |
+  | 1 | expected 400 to equal 403 |
+  | 7 | other (non-status assertions) |
+
+  Reproduce: `PUPPETEER_SKIP_DOWNLOAD=1 npm ci && JWT_SECRET=<test-only> SYSTEM_API_KEY=<test-only> npx mocha Test/index.js --timeout 15000 --exit` on a checkout without `.env`.
 - No tests for `config/route.js`, `config/mcp*.js`, middleware or MySQL modules.
 
 **CI** [Observed] — `.github/workflows/Automation_Test.yml`
