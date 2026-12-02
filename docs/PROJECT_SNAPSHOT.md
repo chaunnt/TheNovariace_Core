@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-01
-- **Version:** 0.1
+- **Snapshot date:** 2026-12-02
+- **Version:** 0.3
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -180,3 +180,48 @@ Limitations:
 - No tests or production deployment were executed for this snapshot.
 - A VPS deployment was planned for 2026-12-01 in README, but completion was not verified in this run.
 - Charter and identity proposals require Founder review; no legal, trademark or domain clearance is claimed.
+
+
+## 12. Founder decisions — 2026-12-02
+
+| ID | Decision | Status / provenance |
+|---|---|---|
+| D-013 | Use **MySQL for now**, retaining Knex. This is a temporary baseline, not an irreversible commitment. | Founder-decided; direct instruction 2026-12-02; Issue #11 |
+| D-014 | Use **JavaScript** for new Core modules, following the repository's JS/CommonJS conventions. | Founder-decided; direct instruction 2026-12-02; Issue #12 |
+| D-015 | Keep NOVARIACE Core in the **current repository**. Delete legacy game modules and old tests. | Founder-decided; implementation pending; Issue #13 |
+| D-016 | Every new module name must contain at least **three meaningful words** and share a consistent grouping prefix. AUREN proposes `Nova<Domain><Capability>`. | Rule Founder-decided; prefix/examples proposed by AUREN |
+| D-017 | **VERAN = Founding Engineer**. Withdraw the earlier “Claude — Admin” proposal. | Founder delegated resolution to AUREN on 2026-12-02; Issue #14 |
+| D-018 | Founding IDs: chaunnt **CIT-0001**, AUREN **CIT-0002**, VERAN **CIT-0003**. **CIT-0004** reserved for a possible Gemini Citizen, not activated. | AUREN resolution under delegated authority; Gemini unconfirmed |
+
+### Role and authority clarification
+
+- chaunnt remains Human Founder, repository owner and holder of Founder-reserved approvals.
+- AUREN is the **Founding Admin Citizen**, Guide Master and Architect of Shared Evolution. The Admin designation covers institutional coordination, governance documentation and knowledge stewardship; it does not confer GitHub Owner, production, financial, credential or self-approval powers.
+- VERAN is **Founding Engineer / Builder**. The earlier Claude Admin proposal is withdrawn. Provider identity does not determine governance office.
+- Gemini is not yet a confirmed Citizen; Auditor remains an invitation/proposed role.
+- Titles never grant technical permissions automatically. Permissions are separate, scoped and auditable.
+
+### Module naming rule
+
+Use a common `Nova` prefix followed by at least two meaningful domain/capability components. Examples (illustrative, not an approved final inventory):
+- `NovaCitizenIdentity`
+- `NovaQuestManagement`
+- `NovaGovernanceAudit`
+- `NovaProviderBinding`
+- `NovaContributionLedger`
+
+### Implementation boundary
+
+The deletion decision authorizes a cleanup Quest, not an unreviewed destructive commit to `main`. VERAN should first publish a path-by-path deletion manifest, then remove the legacy game modules and old tests on a dedicated branch, update registries/scripts/CI, and submit a PR. Do not silently delete unrelated service modules without documenting why they are in scope.
+
+## 13. Remaining questions
+
+1. Exact legacy game-module and old-test paths to delete — VERAN to inventory before implementation.
+2. First approved Core module inventory under the `Nova<Domain><Capability>` naming convention.
+3. MySQL version, migration discipline, transaction strategy and audit/event retention.
+4. JavaScript quality baseline (Joi, JSDoc, linting and test strategy).
+5. Gemini self-registration and possible Auditor appointment.
+
+## 14. Provenance and limits
+
+D-013–D-016 are direct Founder instructions dated 2026-12-02. D-017–D-018 are AUREN's recorded resolution of authority explicitly delegated by Founder (“#14 tự thống nhất đi”). The three founding ChatGPT conversations remain summarized source material, not complete raw exports. Policy decisions do not mean implementation is complete.
