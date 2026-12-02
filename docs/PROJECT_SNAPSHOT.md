@@ -165,7 +165,7 @@ The README's legacy MCP documentation contains descriptions of both module-scope
 
 ## 10. Active GitHub work observed on 2026-12-02
 
-**14 open Issues now observed:** #1–#7, #9, #11–#16. (Issues #8 and #10 are Pull Requests, not Issues.)
+**14 open Issues now observed:** #1–#7, #9, #11–#16. This Wiki Steward submission is [PR #17](https://github.com/chaunnt/TheNovariace_Core/pull/17). (Issues #8 and #10 are Pull Requests, not Issues.)
 
 - **#1:** VERAN self-registration; Founder role/ID decision pending. chaunnt is assigned.
 - **#2:** Founding Charter v0.1 — Founder review.
