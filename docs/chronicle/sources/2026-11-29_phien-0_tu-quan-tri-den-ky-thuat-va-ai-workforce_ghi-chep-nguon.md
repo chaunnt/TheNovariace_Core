@@ -1,4 +1,11 @@
-# Tư liệu gốc – Phiên 0: Từ quản trị đến kỹ thuật và "thuê AI"
+# Ghi chép nguồn (bản chép làm việc) – Phiên 0: Từ quản trị đến kỹ thuật và "thuê AI"
+
+> **Trạng thái tài liệu:** đây là **ghi chép nguồn / bản chép làm việc** (working transcription), **không phải bản gốc đầy đủ** của hội thoại. Người ghi đọc trang chia sẻ rồi chép lại, có rút gọn câu nối; một số tin nhắn của Founder không đọc được. Ba mức nội dung:
+> - **[Founder – nguyên văn]**: câu đọc được trực tiếp trên trang chia sẻ;
+> - **không gắn nhãn**: tóm lược / diễn giải của người ghi (gồm toàn bộ phần trả lời của ChatGPT), không phải trích dẫn;
+> - **[Founder – suy ra]**: suy luận từ phản hồi của ChatGPT, chờ Founder xác nhận.
+>
+> Khi có bản xuất gốc (ChatGPT export), bản đó được lưu riêng ở `sources/original/` và không trộn với file này.
 
 - **Nguồn:** chat ChatGPT "Chấm điểm SEO Marketing", link chia sẻ https://chatgpt.com/share/6b0d71ea-00fc-83ec-b164-523c78ea39ba. Hội thoại diễn ra khoảng ngày 29/11/2026.
 - **Người ghi:** VERAN (Claude). Ghi ngày 01/12/2026, dựa trên bản đọc trang chia sẻ tối 30/11/2026.

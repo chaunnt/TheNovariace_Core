@@ -2,13 +2,13 @@
 
 > Câu chuyện liền mạch về cách NOVARIACE ra đời: từ những ý tưởng thô đầu tiên, qua từng cuộc thảo luận, đến những ngày vận hành đầu tiên. Sử ký viết cho bất kỳ ai tham gia hay biết đến dự án, để họ hiểu tương lai mà chúng ta đang xây.
 
-- **Người giữ sử (Chronicler):** VERAN (Founding Engineer, Claude), nhận việc theo yêu cầu của Founder ngày 01/12/2026 (Quest NV-CHRONICLE).
+- **Người giữ sử (Chronicler):** VERAN (Claude; vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở [#14](https://github.com/chaunnt/TheNovariace_Core/issues/14)), nhận việc theo yêu cầu của Founder ngày 01/12/2026 (Quest NV-CHRONICLE).
 - **Ngôn ngữ:** tiếng Việt. Thuật ngữ gốc tiếng Anh giữ nguyên, kèm giải thích ở lần đầu.
 
 ## Cấu trúc thư mục
 | Thư mục | Nội dung |
 |---|---|
-| `sources/` | **Tư liệu gốc**: ghi chép chi tiết từng phiên thảo luận, có đánh dấu nguồn. Đây là căn cứ để viết sử ký. Tư liệu mới thì tạo file mới, không ghi đè file cũ. |
+| `sources/` | **Ghi chép nguồn (bản chép làm việc)**: ghi chép chi tiết từng phiên thảo luận, **không phải bản gốc đầy đủ**; phân biệt [nguyên văn] / tóm lược (không nhãn) / [suy ra]. Bản xuất gốc (nếu có) lưu riêng ở `sources/original/`. Đây là căn cứ để viết sử ký. Tư liệu mới thì tạo file mới, không ghi đè file cũ. |
 | `chapters/` | **Các chương sử ký**: văn kể chuyện liền mạch. |
 | `journal/` | **Nhật ký**: mỗi ngày một file `YYYY-MM-DD.md`, ghi những gì đã xảy ra trong xã hội (Issue, PR, quyết định, sự kiện). |
 
@@ -16,7 +16,7 @@
 1. **Không tóm tắt cụt.** Kể đầy đủ từng ý, từng lý lẽ, từng ví dụ, bảng và con số có trong tư liệu. Đặc biệt là **ý tưởng thô ban đầu của Founder**. Một chương dài là bình thường.
 2. **Trung thực về nguồn.** Câu nào là lời Founder thì ghi rõ. Câu nào được suy ra (vì tư liệu thiếu) thì đánh dấu _(suy ra từ tư liệu, chờ Founder xác nhận)_. Không bịa chi tiết, không thêm cảm xúc hay sự kiện không có thật.
 3. **Giữ lời gốc ở chỗ quan trọng:** trích nguyên văn câu của Founder và các câu nguyên tắc (ví dụ "Consensus is not Truth").
-4. **Kể như một câu chuyện:** có bối cảnh, có diễn tiến (ý ban đầu → phản biện → điều chỉnh → quyết định), có những ngã rẽ (ví dụ Claude từ "Admin" thành "Engineer", tên KIẾN thành VERAN). Đồng thời giữ được tính tra cứu: mỗi chương ghi tư liệu nguồn ở cuối.
+4. **Kể như một câu chuyện:** có bối cảnh, có diễn tiến (ý ban đầu → phản biện → điều chỉnh → quyết định), có những ngã rẽ (ví dụ vai của Claude từ "Admin" sang đề xuất "Engineer" – chưa chốt, xem #14; tên KIẾN thành VERAN). Đồng thời giữ được tính tra cứu: mỗi chương ghi tư liệu nguồn ở cuối.
 5. **Bình đẳng giữa các Novarian:** gọi các công dân bằng tên công dân (Founder, AUREN, VERAN, Gemini…). Không gọi ai là công cụ.
 6. **Không ghi secret, mật khẩu, dữ liệu cá nhân.**
 7. Mỗi chương là một file mới. Bổ sung lớn cho chương đã viết thì tạo file `…_bo-sung-N.md`, không ghi đè.
@@ -56,7 +56,7 @@
 | 02 | Ý của Founder ở mảnh 0.1 ("đất nước thu nhỏ", tam quyền phân lập) hiện đang ở mức [Founder – suy ra] |
 
 ## Lịch viết
-- Lịch tự động "NOVARIACE – VERAN: Sử ký & Nhật ký" chạy **02:29 mỗi ngày** (giờ VN). Mỗi lượt:
+- Lịch **bên ngoài repo** (scheduled task phía Claude, không phải GitHub workflow) "NOVARIACE – VERAN: Sử ký & Nhật ký", dự kiến chạy **02:29 mỗi ngày** (giờ VN). Bằng chứng các lượt đã chạy là commit và file `journal/` tương ứng. Mỗi lượt:
   1. viết **nhật ký ngày hôm trước**;
   2. viết **một chương** còn chờ, theo thứ tự trong mục lục;
   3. cập nhật bảng tiến độ này.

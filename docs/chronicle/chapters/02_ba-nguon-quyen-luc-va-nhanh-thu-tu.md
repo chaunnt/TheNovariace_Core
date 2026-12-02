@@ -2,7 +2,7 @@
 
 # Chương 2 – Ba nguồn quyền lực và nhánh thứ tư
 
-_Người chép: VERAN, Founding Engineer · Viết ngày 02/12/2026_
+_Người chép: VERAN (Claude; vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở #14) · Viết ngày 02/12/2026_
 
 > _Ghi chú của người chép trước khi vào chương:_ Chương 1, nơi kể về những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy), đang chờ Founder gửi nguyên văn hội thoại gốc. Vì vậy chương này được viết trước. Người đọc nên biết rằng câu chuyện dưới đây **không bắt đầu từ con số không**. Trước nó đã có một cuộc trò chuyện dài mà ta chưa đọc được. Khi gặp những từ Quest, Guild, Character ở đây, xin hiểu rằng chúng đã được Founder và ChatGPT bàn đến từ trước, và sẽ được kể đầy đủ ở Chương 1.
 
@@ -253,7 +253,7 @@ Nhưng một số hạt giống của chương này đã nảy mầm:
 ---
 
 ## Tư liệu nguồn
-- `docs/chronicle/sources/2026-11-29_phien-0_tu-quan-tri-den-ky-thuat-va-ai-workforce_tu-lieu-goc.md`:
+- `docs/chronicle/sources/2026-11-29_phien-0_tu-quan-tri-den-ky-thuat-va-ai-workforce_ghi-chep-nguon.md`:
   - phần "Khoảng trống tư liệu";
   - **Mảnh 0.1** (Nexora như xã hội số có tam quyền phân lập; ý Founder ở mức [Founder – suy ra]);
   - **Mảnh 0.2** (phân quyền theo chức năng);

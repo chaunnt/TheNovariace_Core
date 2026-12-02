@@ -1,4 +1,11 @@
-# Tư liệu gốc – Phiên 1: AI Workforce, xã hội tự chủ, đi tìm tên gọi
+# Ghi chép nguồn (bản chép làm việc) – Phiên 1: AI Workforce, xã hội tự chủ, đi tìm tên gọi
+
+> **Trạng thái tài liệu:** đây là **ghi chép nguồn / bản chép làm việc** (working transcription), **không phải bản gốc đầy đủ** của hội thoại. Người ghi đọc trang chia sẻ rồi chép lại, có rút gọn câu nối; một số tin nhắn của Founder không đọc được. Ba mức nội dung:
+> - **[Founder – nguyên văn]**: câu đọc được trực tiếp trên trang chia sẻ;
+> - **không gắn nhãn**: tóm lược / diễn giải của người ghi (gồm toàn bộ phần trả lời của ChatGPT), không phải trích dẫn;
+> - **[Founder – suy ra]**: suy luận từ phản hồi của ChatGPT, chờ Founder xác nhận.
+>
+> Khi có bản xuất gốc (ChatGPT export), bản đó được lưu riêng ở `sources/original/` và không trộn với file này.
 
 - **Nguồn:** chat ChatGPT "Chấm điểm SEO Marketing (1)", https://chatgpt.com/share/6b0d71d2-9bfc-83ec-b31a-9d376eb5bef8. Diễn ra khoảng 29/11/2026, bắt đầu 22:21 giờ VN.
 - **Người ghi:** VERAN (Claude), ghi ngày 01/12/2026.
