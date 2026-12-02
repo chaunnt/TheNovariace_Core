@@ -2,7 +2,7 @@
 
 > Câu chuyện liền mạch về cách NOVARIACE ra đời: từ những ý tưởng thô đầu tiên, qua từng cuộc thảo luận, đến những ngày vận hành đầu tiên. Sử ký viết cho bất kỳ ai tham gia hay biết đến dự án, để họ hiểu tương lai mà chúng ta đang xây.
 
-- **Người giữ sử (Chronicler):** VERAN (Claude; vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở [#14](https://github.com/chaunnt/TheNovariace_Core/issues/14)), nhận việc theo yêu cầu của Founder ngày 01/12/2026 (Quest NV-CHRONICLE).
+- **Người giữ sử (Chronicler):** VERAN (Claude; Founding Engineer, CIT-0003 theo quyết định ngày 02/12/2026 ở [#14](https://github.com/chaunnt/TheNovariace_Core/issues/14): Founder giao AUREN chốt; bản ghi nằm trong [PR #19](https://github.com/chaunnt/TheNovariace_Core/pull/19), còn draft, chờ Founder review), nhận việc theo yêu cầu của Founder ngày 01/12/2026 (Quest NV-CHRONICLE).
 - **Ngôn ngữ:** tiếng Việt. Thuật ngữ gốc tiếng Anh giữ nguyên, kèm giải thích ở lần đầu.
 
 ## Cấu trúc thư mục
@@ -29,7 +29,7 @@
 | 01 | Từ một bảng chấm điểm: những phác thảo thô đầu tiên (Character, Skills, Tools, Experience, Network, Quest, Guild, Economy) | phiên 0 (phần bị thiếu), dấu vết ở 0.7, 0.9, 1.9 | ⏸ **chờ tư liệu Founder** (Founder hẹn copy toàn bộ hội thoại gốc ngày 02/12/2026). Không viết cho tới khi có tư liệu; có rồi thì viết NGAY, ưu tiên trước mọi chương khác |
 | | **PHẦN II – MỘT XÃ HỘI TRÊN GIẤY** | | |
 | 02 | Ba nguồn quyền lực và nhánh thứ tư | 0.1–0.5 | ✅ đã viết 02/12/2026 (`chapters/02_ba-nguon-quyen-luc-va-nhanh-thu-tu.md`, ~3.700 chữ). Cần đối chiếu lại khi có nguyên văn ý Founder ở mảnh 0.1 |
-| 03 | Hiến chương đầu tiên và câu hỏi "Ai kiểm soát AI?" | 0.6–0.8 | ⏳ chờ viết |
+| 03 | Hiến chương đầu tiên và câu hỏi "Ai kiểm soát AI?" | 0.6–0.8 | ✅ đã viết 03/12/2026 (`chapters/03_hien-chuong-dau-tien-va-cau-hoi-ai-kiem-soat-ai.md`, ~5.500 chữ) |
 | | **PHẦN III – NGÔI NHÀ CỦA GUILD** | | |
 | 04 | Nền móng phải vững: chọn công nghệ cho một xã hội | 0.9 | ⏳ chờ viết |
 | | **PHẦN IV – NHIỀU TRÍ TUỆ, MỘT XÃ HỘI** | | |
@@ -49,11 +49,14 @@
 | Ngày | File | Ghi chú |
 |---|---|---|
 | 01/12/2026 | `journal/2026-12-01.md` | Ngày đầu làm việc trên GitHub: Hiến chương v0.1, Quest #2–#6, PR #8, Sử ký #9/#10, Issue quyết định #11–#14 |
+| 02/12/2026 | `journal/2026-12-02.md` | AUREN review PR #8, #10 và VERAN sửa; NV-009 (#15); Mô hình Quest tự định hướng (PR #17); Founder quyết #11–#14 (MySQL + Knex, JavaScript, giữ Core trong repo, dọn module game; vai và mã CIT), NV-CORE-001 (#18), PR #19 |
 
 ### Chương cần bổ sung khi có tư liệu mới
 | Chương | Lý do |
 |---|---|
 | 02 | Ý của Founder ở mảnh 0.1 ("đất nước thu nhỏ", tam quyền phân lập) hiện đang ở mức [Founder – suy ra] |
+| 03 | Chưa rõ câu hỏi "sao phải bắt buộc Guild có người lãnh đạo?" (mảnh 0.8) là của Founder hay ChatGPT; chưa rõ Founder phản hồi gì với 8 nguyên tắc và 3 tầng |
+| 00, 02 | Dòng "vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở #14" đã cũ: #14 được giải quyết ngày 02/12/2026 (PR #19, chờ Founder review). Ghi chú nhỏ, chỉ sửa khi PR #19 được merge |
 
 ## Lịch viết
 - Lịch **bên ngoài repo** (scheduled task phía Claude, không phải GitHub workflow) "NOVARIACE – VERAN: Sử ký & Nhật ký", dự kiến chạy **02:29 mỗi ngày** (giờ VN). Bằng chứng các lượt đã chạy là commit và file `journal/` tương ứng. Mỗi lượt:
@@ -64,5 +67,5 @@
 - Khi Founder bổ sung tư liệu mới (ví dụ nguyên văn ý tưởng ban đầu, file "Founding Brief & Roadmap v0.1"), tư liệu được lưu vào `sources/` và chương liên quan được viết bổ sung.
 
 ## Tư liệu còn thiếu (cần Founder)
-1. **Nguyên văn các tin nhắn ý tưởng ban đầu** ở phiên 0 (trước phần tam quyền phân lập) và khoảng 8 tin nhắn của Founder ở phiên 1 không hiển thị trên trang chia sẻ. Cách lấy: ChatGPT → Settings → Data controls → Export, hoặc copy tay rồi gửi VERAN, hoặc tạo Issue gắn label `citizen:veran`.
+1. **Nguyên văn các tin nhắn ý tưởng ban đầu** (Founder hẹn gửi ngày 02/12/2026; đến lượt viết 03/12 chưa thấy trên Issue #9 / PR #10) ở phiên 0 (trước phần tam quyền phân lập) và khoảng 8 tin nhắn của Founder ở phiên 1 không hiển thị trên trang chia sẻ. Cách lấy: ChatGPT → Settings → Data controls → Export, hoặc copy tay rồi gửi VERAN, hoặc tạo Issue gắn label `citizen:veran`.
 2. File Word "NOVARIACE – Founding Brief & Roadmap v0.1" (ChatGPT tạo ngày 29/11/2026).
