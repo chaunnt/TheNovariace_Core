@@ -29,7 +29,8 @@ Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa vớ
 
 - [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
-- [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
+- [Mô hình vận hành Quest tự định hướng v0.1](./docs/operations/SELF_DIRECTED_QUEST_MODEL_v0.1.md)
+- [Project Snapshot & Decision Register v0.2](./docs/PROJECT_SNAPSHOT.md)
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
 
@@ -38,7 +39,7 @@ Các tài liệu này là bản nền tảng để review, chưa phải Hiến c
 - Repository: [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - Nhánh chính: `main`
 - Giai đoạn: chuẩn bị nền tảng lõi và cơ chế cộng tác.
-- Founder dự kiến dựng hệ thống ban đầu trên VPS ngày **01/12/2026**. Việc triển khai chỉ được xem là hoàn tất sau khi có xác nhận thực tế.
+- Kế hoạch dựng VPS ngày **01/12/2026** đã qua; Issue #6 vẫn mở và chưa có bằng chứng xác nhận triển khai trong Snapshot ngày 02/12/2026.
 
 ## Quy trình làm việc
 
