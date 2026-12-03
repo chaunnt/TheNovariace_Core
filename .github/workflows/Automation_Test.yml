@@ -34,8 +34,8 @@ jobs:
       uses: ivanmilov/telegram_notify_action@v1
       with:
         # Telegram API key
-        api_key: "5665305274:AAFlhbcpNijafxo9sCNqO2CBuojoRNP5ZFc" # token secret
+        api_key: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         # Chat id to send message to
-        chat_id: -689564142 # user id or channel name secret
+        chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
         # Text message to send
         message: TTDK API AUTOMATION TEST ${{ job.status }} ( ${{ github.ref_name }} - ${{ github.event.head_commit.message }})
