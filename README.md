@@ -27,9 +27,9 @@ Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa vớ
 
 ## Tài liệu nền tảng
 
-- [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
+- [Hiến chương Sáng lập v0.2 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.2.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
-- [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
+- [Project Snapshot & Decision Register v0.4](./docs/PROJECT_SNAPSHOT.md)
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
 
