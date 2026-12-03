@@ -137,3 +137,18 @@ ThirdParty/SaladinPro/SaladinProAPI.js
 ThirdParty/SaladinPro/SaladinProConstant.js
 ThirdParty/SaladinPro/SaladinProFunctions.js
 ```
+
+## Phụ lục B — Quyết định Founder & phạm vi đã thực hiện (03/12/2026)
+Founder (anh Châu, trả lời trực tiếp VERAN ngày 03/12/2026):
+- PR #22 **chỉ xoá module**; **không sửa cấu trúc MCP và các phần khác** (cấu trúc dự án đã tạm ổn).
+- #23: **xoá** `API/BaoHiemPhiNhanTho` + `ThirdParty/SaladinPro`.
+- #24: **không cần** tag lưu trữ / phương án dừng dịch vụ.
+
+Do đó §4 (nhóm C) và §5.3 thu hẹp lại như sau:
+- **Đã xoá:** toàn bộ nhóm A, nhóm B, nhóm §5.1.
+- **Đã sửa (tối thiểu, bắt buộc để app khởi động được):**
+  - `config/moduleRegistry.js`: bỏ entry `ZWorldUser`, `ZWorldMeta`, `WorldTaskInfo`, `BaoHiemPhiNhanTho`.
+  - `config/middleware.js`: bỏ `verifyAppUserUUID`, `withAppUserUUIDPayload` và các `require` tới `API/ZWorldUser` (chỉ module game dùng); bỏ import `joi` không còn dùng.
+  - `Test/index.js`: bỏ 2 spec game, trỏ tới `API/SampleModule/test/SampleModuleFunctions.spec.js` (unit test thuần, không cần DB).
+- **Không sửa (theo Founder):** `config/mcp.js`, `config/mcpFunctions.js` (còn chữ/ví dụ ZWorld trong mô tả), `public/index.html`, `public/loading*.js`, `public/llms.txt` (còn trỏ tới client game đã xoá), `package.json`, CI workflow, `.github/tasks/Task1–5.MD`.
+- **Giữ:** `API/GPTContentWriter` (module), `API/Common/test/*`, `API/SampleModule/test/*`.

@@ -2,15 +2,6 @@
 const { isNotEmptyStringValue } = require('../API/ApiUtils/utilFunctions');
 const { reportToTelegram } = require('../ThirdParty/TelegramBot/TelegramBotFunctions');
 const jwt = require('jsonwebtoken'); // nếu dùng JWT, cần cài
-const Joi = require('joi');
-const ZWorldUserManager = require('../API/ZWorldUser/manager/ZWorldUserManager');
-const {
-  ZWORLD_USER_NOT_REGISTERED_ERROR,
-  ZWORLD_USER_NOT_REGISTERED_GUIDELINE,
-  ZWORLD_USER_APP_USER_UUID_HEADER_NAME,
-  ZWORLD_USER_APP_USER_UUID_QUERY_NAME,
-  ZWORLD_USER_LOG_PREFIX,
-} = require('../API/ZWorldUser/ZWorldUserConstants');
 require('dotenv').config();
 
 // --- Hàm hiện có ---
@@ -36,69 +27,6 @@ function checkSystemApiKey(req, res, next) {
     return res.status(403).json({ success: false, error: 'Invalid system-api-key' });
   }
   next();
-}
-
-// Xác thực người chơi ZWorld: AppUserUUID (header hoặc query) phải có hồ sơ đã đăng ký.
-/**
- * Tên field AppUserUUID khi gửi trong body (payload).
- * Agent gọi qua MCP chỉ truyền được arguments (= payload), KHÔNG set được header hay query,
- * nên các API /user phải chấp nhận AppUserUUID trong payload.
- */
-const ZWORLD_USER_APP_USER_UUID_PAYLOAD_NAME = 'AppUserUUID';
-
-/**
- * Bổ sung field AppUserUUID (optional) vào Joi payload schema của route /user.
- * - Bắt buộc dùng cho mọi route có `pre: [CommonMiddlewares.verifyAppUserUUID]`,
- *   nếu không Joi sẽ trả 400 vì field lạ khi agent gửi AppUserUUID trong payload.
- * - Đồng thời giúp MCP/tài liệu API hiển thị field này cho agent biết cần truyền.
- * - Không truyền schema (route không có payload riêng) => tạo object chỉ chứa AppUserUUID.
- * @param {Joi.ObjectSchema} [payloadSchema] Joi object schema gốc của payload
- * @returns {Joi.ObjectSchema}
- */
-function withAppUserUUIDPayload(payloadSchema = Joi.object()) {
-  return payloadSchema.keys({
-    [ZWORLD_USER_APP_USER_UUID_PAYLOAD_NAME]: Joi.string()
-      .guid()
-      .optional()
-      .description('AppUserUUID; dành cho Agent/MCP không gửi được header hoặc query'),
-  });
-}
-
-/**
- * Xác thực người chơi theo AppUserUUID.
- * Thứ tự ưu tiên lấy AppUserUUID: header `appuseruuid` > query `AppUserUUID` > payload `AppUserUUID`.
- * Sau khi xác thực, AppUserUUID được gắn vào `req.AppUserUUID` và bị xoá khỏi `req.body`
- * để handler/manager không vô tình lưu field xác thực vào dữ liệu nghiệp vụ.
- */
-async function verifyAppUserUUID(req, res, next) {
-  const appUserUUID =
-    req.headers[ZWORLD_USER_APP_USER_UUID_HEADER_NAME] ||
-    req.query[ZWORLD_USER_APP_USER_UUID_QUERY_NAME] ||
-    (req.body && req.body[ZWORLD_USER_APP_USER_UUID_PAYLOAD_NAME]);
-  // Loại AppUserUUID khỏi body ngay, kể cả khi xác thực thất bại
-  if (req.body && typeof req.body === 'object') {
-    delete req.body[ZWORLD_USER_APP_USER_UUID_PAYLOAD_NAME];
-  }
-  const notRegisteredResponse = {
-    success: false,
-    error: ZWORLD_USER_NOT_REGISTERED_ERROR,
-    guideline: ZWORLD_USER_NOT_REGISTERED_GUIDELINE,
-  };
-  if (Joi.string().guid().required().validate(appUserUUID).error) {
-    return res.status(401).json(notRegisteredResponse);
-  }
-  try {
-    const userProfile = await ZWorldUserManager.getUserDetailByAppUserUUID(appUserUUID);
-    if (!userProfile) {
-      return res.status(401).json(notRegisteredResponse);
-    }
-    req.zworldUser = userProfile;
-    req.AppUserUUID = userProfile.AppUserUUID;
-    return next();
-  } catch (error) {
-    console.error(ZWORLD_USER_LOG_PREFIX, error);
-    return res.status(401).json(notRegisteredResponse);
-  }
 }
 
 function ipWhitelistMiddleware(req, res, next) {
@@ -195,8 +123,6 @@ module.exports = {
   ipWhitelistMiddleware,
   responseMiddleware,
   checkSystemApiKey,
-  verifyAppUserUUID,
-  withAppUserUUIDPayload,
   verifyToken,
   verifyStaffToken,
   verifyApiKeyOrAdvanceUserToken
