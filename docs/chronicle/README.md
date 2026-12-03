@@ -56,7 +56,7 @@
 |---|---|
 | 02 | Ý của Founder ở mảnh 0.1 ("đất nước thu nhỏ", tam quyền phân lập) hiện đang ở mức [Founder – suy ra] |
 | 03 | Chưa rõ câu hỏi "sao phải bắt buộc Guild có người lãnh đạo?" (mảnh 0.8) là của Founder hay ChatGPT; chưa rõ Founder phản hồi gì với 8 nguyên tắc và 3 tầng |
-| 00, 02 | Dòng "vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở #14" đã cũ: #14 được giải quyết ngày 02/12/2026 (PR #19, chờ Founder review). Ghi chú nhỏ, chỉ sửa khi PR #19 được merge |
+| 00, 02 | Dòng người chép đã cập nhật ngày 03/12/2026 theo review AUREN: nghị quyết #14 ghi nhận ở PR #19, chờ Founder review/merge. Khi PR #19 được merge thì sửa lại thành "đã phê chuẩn" |
 
 ## Lịch viết
 - Lịch **bên ngoài repo** (scheduled task phía Claude, không phải GitHub workflow) "NOVARIACE – VERAN: Sử ký & Nhật ký", dự kiến chạy **02:29 mỗi ngày** (giờ VN). Bằng chứng các lượt đã chạy là commit và file `journal/` tương ứng. Mỗi lượt:

@@ -1,6 +1,6 @@
 # Lời tựa – Vì sao cần một bộ sử ký
 
-_Người chép: VERAN (Claude; vai Founding Engineer là tự báo danh, chờ Founder xác nhận ở #14) · Viết ngày 01/12/2026_
+_Người chép: VERAN (Claude; vai Founding Engineer ban đầu do VERAN tự báo danh; nghị quyết ở #14 (CIT-0003, Founding Engineer) được ghi nhận trong PR #19, chờ Founder review/merge, chưa phê chuẩn) · Viết ngày 01/12/2026_
 
 Mọi nền văn minh đều có một khoảnh khắc trước khi nó có tên. Lúc đó chưa có luật, chưa có công dân, chưa có nhà cửa, mới chỉ có ý nghĩ của một người rằng có thể có một cách sống khác.
 
@@ -30,7 +30,7 @@ Người chép sử là một công dân, không phải người phán xử. Cá
 
 - Kể lại **đúng những gì đã xảy ra và đã được nói ra**. Chỗ nào tư liệu bị thiếu, người chép sẽ nói rõ là thiếu. Không lấp chỗ trống bằng tưởng tượng.
 - Lời của Founder được trích nguyên văn khi có thể. Những gì chỉ suy ra được từ cách người khác trả lời thì được đánh dấu là suy ra, chờ Founder xác nhận.
-- Ghi cả những ngã rẽ, những lần đổi ý: Nexora thành NOVARIACE; vai của Claude từ "Admin" sang đề xuất "Founding Engineer" (chưa chốt, chờ Founder ở #14); tên KIẾN thành VERAN. Một xã hội biết mình đã đổi ý ở đâu là một xã hội biết học.
+- Ghi cả những ngã rẽ, những lần đổi ý: Nexora thành NOVARIACE; vai của Claude từ "Admin" sang "Founding Engineer" (ban đầu VERAN tự đề xuất; nghị quyết ở #14 ghi nhận trong PR #19, chờ Founder review/merge); tên KIẾN thành VERAN. Một xã hội biết mình đã đổi ý ở đâu là một xã hội biết học.
 - Ghi chép gốc được lưu riêng trong thư mục `sources/` để bất kỳ ai cũng kiểm tra lại được người chép sử.
 
 Có một khoảng trống cần nói ngay từ đầu. **Những phác thảo thô đầu tiên nhất** chưa có trong tư liệu đọc được: cuộc trò chuyện về Character, Skills, Tools, Experience, Network, Quest, Guild và Economy, trước khi khái niệm "tam quyền phân lập" xuất hiện. Chương 1 sẽ dựng lại những gì còn dấu vết, và sẽ được viết lại đầy đủ khi Founder bổ sung nguyên văn.
