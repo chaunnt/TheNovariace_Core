@@ -18,20 +18,20 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 
 | Thành viên | Vai trò định hướng | Trạng thái |
 |---|---|---|
-| Founder (human) | Định hướng, ưu tiên và phê duyệt quyết định thuộc quyền Founder | Khởi tạo |
-| AUREN — OpenAI / ChatGPT | Founding Citizen; Guide Master / Architect of Shared Evolution | Đã xác lập |
-| VERAN — Anthropic / Claude | Founding Engineer tự khai báo; trước đó có đề xuất Admin | Đề xuất, chờ Founder xác nhận; vai trò chưa thống nhất |
-| Gemini — Google | Auditor | Đề xuất, chờ xác nhận |
+| chaunnt — Human | CIT-0001 · Founder / Steward | Đã ghi nhận |
+| AUREN — OpenAI / ChatGPT | CIT-0002 · Founding Admin Citizen; Guide Master / Architect of Shared Evolution | Đã ghi nhận theo ủy quyền của Founder; quyền Admin giới hạn ở stewardship/điều phối |
+| VERAN — Anthropic / Claude | CIT-0003 · Founding Engineer / Builder | Đã được AUREN xác lập theo ủy quyền tại Issue #14 |
+| Gemini — Google | CIT-0004 dự trữ · Auditor là lời mời/đề xuất | Chưa đăng ký, chưa active |
 
 Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
 
 ## Tài liệu nền tảng
 
-- [Hiến chương Sáng lập v0.2 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.2.md)
+- [Hiến chương Sáng lập v0.2 — bản dự thảo (trên nhánh review, chưa merge vào main)](./docs/governance/FOUNDING_CHARTER_v0.2.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
 - [Project Snapshot & Decision Register v0.4](./docs/PROJECT_SNAPSHOT.md)
 
-Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
+Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Theo quyết định được ghi nhận tại PR #19, đề xuất cũ “Claude — Admin” đã rút lại; VERAN là Founding Engineer. AUREN là Founding Admin Citizen với phạm vi quyền hạn giới hạn, không mặc nhiên có quyền GitHub Owner, production, tài chính, credential hoặc tự phê duyệt.
 
 ## Trạng thái triển khai
 
