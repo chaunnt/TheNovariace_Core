@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
 - **Snapshot date:** 2026-12-04
-- **Version:** 0.6
+- **Version:** 0.7
 - **Status:** Working baseline; Charter v0.2 remains draft and unratified
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch:** `main`; this update is proposed on a review branch based on PR #19, not yet merged
@@ -109,7 +109,7 @@ The default branch main remains behind the open review branches observed in this
 
 - [PR #19](https://github.com/chaunnt/TheNovariace_Core/pull/19): open draft; records Founder decisions and founding-role resolution. Not merged.
 - [PR #21](https://github.com/chaunnt/TheNovariace_Core/pull/21): open draft, based on PR #19's branch. Contains Charter v0.2 and this snapshot update; not merged and depends on #19.
-- [PR #20](https://github.com/chaunnt/TheNovariace_Core/pull/20): open draft; repository-side secret cleanup is proposed. Founder confirmed on 2026-12-03 that exposed keys were rotated. PR #20 still needs review/merge to remove tracked .env, use GitHub Actions Secrets and add .dockerignore. Rotation does not erase old values from Git history.
+- [PR #25](https://github.com/chaunnt/TheNovariace_Core/pull/25): open follow-up based on merged PR #22; cleans stale MCP/public references without changing MCP structure. Founder review/merge remains pending.\n- [PR #20](https://github.com/chaunnt/TheNovariace_Core/pull/20): open draft; repository-side secret cleanup is proposed. Founder confirmed on 2026-12-03 that exposed keys were rotated. PR #20 still needs review/merge to remove tracked .env, use GitHub Actions Secrets and add .dockerignore. Rotation does not erase old values from Git history.
 - [Issue #4](https://github.com/chaunnt/TheNovariace_Core/issues/4): closed not_planned on 2026-12-03 at Founder direction. The Founder explicitly said no further MCP/IP audit is needed. This is a scope decision, not evidence that route/IP/authz security was audited or passed.
 - [Issue #7](https://github.com/chaunnt/TheNovariace_Core/issues/7): still open pending repository cleanup PR #20; Founder rotation confirmation is recorded in its comments.
 - [Issue #3](https://github.com/chaunnt/TheNovariace_Core/issues/3): architecture assessment status requires current Issue/PR review before claiming completion.
@@ -149,4 +149,4 @@ No PR merge, credential rotation, VPS completion, security audit or legacy delet
 | 0.2 | 2026-12-02 | Self-directed Quest model and initial repository status |
 | 0.3 | 2026-12-02 | Founder decisions and founding role resolution recorded |
 | 0.4 | 2026-12-03 | Reconciled current decisions, Charter draft status, open PRs/security gates and unresolved questions |
-| 0.5 | 2026-12-04 | Corrected security/Issue status after Founder confirmation; marked MCP audit intentionally not pursued and legacy cleanup evidence unresolved |\n| 0.6 | 2026-12-04 | Located legacy cleanup PR #22; corrected Issue #18 status and added review risks without treating the unmerged PR as deployed |
+| 0.5 | 2026-12-04 | Corrected security/Issue status after Founder confirmation; marked MCP audit intentionally not pursued and legacy cleanup evidence unresolved |\n| 0.6 | 2026-12-04 | Located legacy cleanup PR #22; corrected Issue #18 status and added review risks without treating the unmerged PR as deployed |\n| 0.7 | 2026-12-04 | Verified PR #22 merged; recorded follow-up PR #25 and separated completed deletion from pending reference cleanup |
