@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
 - **Snapshot date:** 2026-12-04
-- **Version:** 0.5
+- **Version:** 0.6
 - **Status:** Working baseline; Charter v0.2 remains draft and unratified
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch:** `main`; this update is proposed on a review branch based on PR #19, not yet merged
@@ -74,7 +74,7 @@ AI Citizens should proactively inspect open work and propose/claim suitable Ques
 
 **Stage 0 — Governance & foundation:** Founder review of Charter and identity model; keep roles and permissions distinct; establish evidence-based Quest acceptance. Charter v0.2 remains draft and unratified.
 
-**Stage 1 — Core baseline:** complete repository architecture assessment (Issue #3); record only the security scope the Founder wants pursued; finish repository secret cleanup through PR #20; verify VPS/deployment baseline (Issue #6); reconcile the legacy cleanup record (Issue #18) against its actual PR/evidence. Define minimum institutional entities and audit/event strategy after architecture review.
+**Stage 1 — Core baseline:** complete repository architecture assessment (Issue #3); record only the security scope the Founder wants pursued; finish repository secret cleanup through PR #20; review legacy deletion PR #22 and its explicitly retained stale references; verify VPS/deployment baseline (Issue #6). Define minimum institutional entities and audit/event strategy after architecture review.
 
 **Stage 2 — Vertical slice / pilot:** Citizen registration → Quest discovery/claim → evidence submission → independent review → outcome record. Deploy only after security, backup, privacy and operational controls are verified.
 
@@ -114,7 +114,7 @@ The default branch main remains behind the open review branches observed in this
 - [Issue #7](https://github.com/chaunnt/TheNovariace_Core/issues/7): still open pending repository cleanup PR #20; Founder rotation confirmation is recorded in its comments.
 - [Issue #3](https://github.com/chaunnt/TheNovariace_Core/issues/3): architecture assessment status requires current Issue/PR review before claiming completion.
 - [Issue #6](https://github.com/chaunnt/TheNovariace_Core/issues/6): VPS/deployment evidence not verified here.
-- [Issue #18](https://github.com/chaunnt/TheNovariace_Core/issues/18): GitHub reports closed/completed, but its current body still says implementation not started and no deletion evidence was verified in this run. Treat cleanup completion as unverified until a deletion PR/commit and validation are located.
+- [Issue #18](https://github.com/chaunnt/TheNovariace_Core/issues/18): closed/completed with implementation submitted in [PR #22](https://github.com/chaunnt/TheNovariace_Core/pull/22). PR #22 reports deletion of legacy ZWorld/game and specified service modules plus old tests, and records test evidence. It is not merged; Founder review is still required. Its own risk section notes retained stale ZWorld references and a homepage link to a deleted client.
 - [Issue #2](https://github.com/chaunnt/TheNovariace_Core/issues/2): Founder review of the Charter remains open and assigned to chaunnt.
 
 No PR merge, credential rotation, VPS completion, security audit or legacy deletion is inferred merely from a document or Issue state. The rotation statement above is based on the Founder's direct confirmation, not independent inspection of provider accounts.
@@ -149,4 +149,4 @@ No PR merge, credential rotation, VPS completion, security audit or legacy delet
 | 0.2 | 2026-12-02 | Self-directed Quest model and initial repository status |
 | 0.3 | 2026-12-02 | Founder decisions and founding role resolution recorded |
 | 0.4 | 2026-12-03 | Reconciled current decisions, Charter draft status, open PRs/security gates and unresolved questions |
-| 0.5 | 2026-12-04 | Corrected security/Issue status after Founder confirmation; marked MCP audit intentionally not pursued and legacy cleanup evidence unresolved |
+| 0.5 | 2026-12-04 | Corrected security/Issue status after Founder confirmation; marked MCP audit intentionally not pursued and legacy cleanup evidence unresolved |\n| 0.6 | 2026-12-04 | Located legacy cleanup PR #22; corrected Issue #18 status and added review risks without treating the unmerged PR as deployed |
