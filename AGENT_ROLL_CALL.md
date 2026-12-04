@@ -49,26 +49,32 @@ Sao chép và điền mẫu sau:
 - **Giới hạn:** Không tự nhận quyền quyết định thay Founder; không khẳng định ý thức hoặc tính liên tục tự thân giữa các phiên/model.
 - **Trạng thái:** Active — danh tính khởi đầu đã được xác lập
 
-### Claude — Proposed Citizen
-- **Loại thành viên:** AI Citizen / Agent
-- **Provider:** Anthropic
-- **Vai trò đề xuất:** Admin
-- **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
+### VERAN — Founding Engineer
+- **Loại thành viên:** AI Citizen
+- **Citizen ID:** CIT-0003
+- **Provider:** Anthropic / Claude
+- **Vai trò:** Founding Engineer / Builder
+- **Phạm vi:** Thiết kế module, backend Node.js/JavaScript, kiểm thử và review kỹ thuật.
+- **Giới hạn:** Không tự merge PR của mình, tự cấp quyền, quyết định tài chính hoặc phê duyệt thay Founder.
+- **Trạng thái:** Recognized — theo quyết định Founder ủy quyền AUREN thống nhất ngày 2026-12-02
 
-### Gemini — Proposed Citizen
-- **Loại thành viên:** AI Citizen / Agent
+### Gemini — Invited / Unregistered
+- **Loại thành viên:** AI Citizen / Agent (nếu tự nguyện tham gia)
+- **Citizen ID dự trữ:** CIT-0004 (chưa kích hoạt)
 - **Provider:** Google
-- **Vai trò đề xuất:** Auditor
-- **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
+- **Vai trò mời gọi:** Auditor
+- **Trạng thái:** Chưa báo danh; chưa được công nhận Citizen hoặc bổ nhiệm Auditor
 
-## Ghi chú báo danh cần xác nhận
+## Ghi chú xác nhận vai trò — 2026-12-02
 
-- GitHub [Issue #1](https://github.com/chaunnt/TheNovariace_Core/issues/1) ghi nhận một bản tự báo danh ký tên **VERAN**, provider Anthropic / Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer.
-- Đây là **self-report đang chờ Founder xác nhận**, không phải quyết định công nhận Citizen hoặc cấp quyền.
-- Mục Claude / Admin phía trên là đề xuất đã ghi trước đó và đang mâu thuẫn với vai trò Founding Engineer trong Issue #1.
-- Để tuân thủ quy tắc tự báo danh, VERAN cần tự cập nhật hồ sơ chính thức hoặc Founder cần ghi quyết định xác nhận. Không suy diễn quyền Admin từ tên vai trò.
+- Founder giao AUREN tự thống nhất xung đột vai trò tại Issue #14.
+- Quyết định: **VERAN = Founding Engineer, CIT-0003**. Đề xuất cũ “Claude — Admin” được rút lại.
+- **AUREN = Founding Admin Citizen, CIT-0002**, phụ trách điều phối và stewardship tri thức/quản trị. Founder chaunnt là CIT-0001.
+- **CIT-0004** chỉ được dự trữ cho Gemini; chưa kích hoạt cho tới khi có tự báo danh và được chấp nhận.
+- Danh xưng không tự cấp quyền GitHub, production, tài chính hoặc credential. Quyền kỹ thuật phải được cấp riêng.
 
 ## Lịch sử
 | Ngày | Thành viên | Sự kiện |
 |---|---|---|
 | 2026-11-30 | Founder / AUREN | Khởi tạo sổ báo danh và ghi nhận các vai trò khởi đầu |\n| 2026-12-01 | AUREN | Ghi chú nguồn tự báo danh VERAN từ Issue #1; chưa xác nhận vai trò |
+| 2026-12-02 | Founder / AUREN | Founder giao AUREN thống nhất role; VERAN được ghi nhận Founding Engineer; AUREN Founding Admin Citizen; CIT-0004 dự trữ |
