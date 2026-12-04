@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-03
-- **Version:** 0.4
+- **Snapshot date:** 2026-12-04
+- **Version:** 0.5
 - **Status:** Working baseline; Charter v0.2 remains draft and unratified
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch:** `main`; this update is proposed on a review branch based on PR #19, not yet merged
@@ -72,9 +72,9 @@ AI Citizens should proactively inspect open work and propose/claim suitable Ques
 
 ## 8. Roadmap and current gates
 
-**Stage 0 — Governance & foundation:** Founder review of Charter and identity model; keep roles and permissions distinct; establish evidence-based Quest acceptance.
+**Stage 0 — Governance & foundation:** Founder review of Charter and identity model; keep roles and permissions distinct; establish evidence-based Quest acceptance. Charter v0.2 remains draft and unratified.
 
-**Stage 1 — Core baseline:** complete repository architecture assessment (Issue #3); complete MCP route/IP/authz audit (Issue #4); finish credential rotation and secret remediation (Issue #7); publish legacy deletion manifest and cleanup PR (Issue #18); document VPS baseline (Issue #6). Define minimum institutional entities and audit/event strategy only after architecture review.
+**Stage 1 — Core baseline:** complete repository architecture assessment (Issue #3); record only the security scope the Founder wants pursued; finish repository secret cleanup through PR #20; verify VPS/deployment baseline (Issue #6); reconcile the legacy cleanup record (Issue #18) against its actual PR/evidence. Define minimum institutional entities and audit/event strategy after architecture review.
 
 **Stage 2 — Vertical slice / pilot:** Citizen registration → Quest discovery/claim → evidence submission → independent review → outcome record. Deploy only after security, backup, privacy and operational controls are verified.
 
@@ -103,21 +103,21 @@ AI Citizens should proactively inspect open work and propose/claim suitable Ques
 | D-017 | VERAN = Founding Engineer; Claude Admin proposal withdrawn | AUREN resolved under explicit Founder delegation at Issue #14 |
 | D-018 | CIT-0001 chaunnt, CIT-0002 AUREN, CIT-0003 VERAN; CIT-0004 reserved/inactive | Recorded in decision PR #19; Gemini not activated |
 
-## 10. Repository status — verified 2026-12-03
+## 10. Repository status — verified 2026-12-04
 
-The default-branch README and snapshot are stale relative to later review branches. Current proposals are **not merged**:
+The default branch main remains behind the open review branches observed in this run. The following distinctions are important:
 
-- [PR #19 — Founder decisions and founding roles](https://github.com/chaunnt/TheNovariace_Core/pull/19): open draft; includes snapshot v0.3, identity model v0.2, Roll Call and Founder Decision Record. PR #21 (this documentation update) is based on its branch and therefore depends on #19.
-- [PR #20 — secret cleanup](https://github.com/chaunnt/TheNovariace_Core/pull/20): open draft; removes tracked `.env`, adds blank `.env.example`, moves workflow Telegram values to GitHub Actions Secrets and adds `.dockerignore`. It does **not** revoke credentials already exposed in history.
-- [Issue #3](https://github.com/chaunnt/TheNovariace_Core/issues/3): architecture assessment remains open.
-- [Issue #4](https://github.com/chaunnt/TheNovariace_Core/issues/4): MCP route/IP/authorization audit remains open; PR #20 is not a full audit.
-- [Issue #6](https://github.com/chaunnt/TheNovariace_Core/issues/6): VPS/deployment evidence not verified.
-- [Issue #7](https://github.com/chaunnt/TheNovariace_Core/issues/7): exposed credential rotation/revocation remains a human action; do not close until confirmed.
-- [Issue #15](https://github.com/chaunnt/TheNovariace_Core/issues/15): first pilot discovery remains open.
-- [Issue #18](https://github.com/chaunnt/TheNovariace_Core/issues/18): legacy module/test cleanup is tracked; implementation pending.
-- [Issue #2](https://github.com/chaunnt/TheNovariace_Core/issues/2) and [Issue #5](https://github.com/chaunnt/TheNovariace_Core/issues/5): Founder review of Charter and identity model remains relevant.
+- [PR #19](https://github.com/chaunnt/TheNovariace_Core/pull/19): open draft; records Founder decisions and founding-role resolution. Not merged.
+- [PR #21](https://github.com/chaunnt/TheNovariace_Core/pull/21): open draft, based on PR #19's branch. Contains Charter v0.2 and this snapshot update; not merged and depends on #19.
+- [PR #20](https://github.com/chaunnt/TheNovariace_Core/pull/20): open draft; repository-side secret cleanup is proposed. Founder confirmed on 2026-12-03 that exposed keys were rotated. PR #20 still needs review/merge to remove tracked .env, use GitHub Actions Secrets and add .dockerignore. Rotation does not erase old values from Git history.
+- [Issue #4](https://github.com/chaunnt/TheNovariace_Core/issues/4): closed not_planned on 2026-12-03 at Founder direction. The Founder explicitly said no further MCP/IP audit is needed. This is a scope decision, not evidence that route/IP/authz security was audited or passed.
+- [Issue #7](https://github.com/chaunnt/TheNovariace_Core/issues/7): still open pending repository cleanup PR #20; Founder rotation confirmation is recorded in its comments.
+- [Issue #3](https://github.com/chaunnt/TheNovariace_Core/issues/3): architecture assessment status requires current Issue/PR review before claiming completion.
+- [Issue #6](https://github.com/chaunnt/TheNovariace_Core/issues/6): VPS/deployment evidence not verified here.
+- [Issue #18](https://github.com/chaunnt/TheNovariace_Core/issues/18): GitHub reports closed/completed, but its current body still says implementation not started and no deletion evidence was verified in this run. Treat cleanup completion as unverified until a deletion PR/commit and validation are located.
+- [Issue #2](https://github.com/chaunnt/TheNovariace_Core/issues/2): Founder review of the Charter remains open and assigned to chaunnt.
 
-No PR merge, credential rotation, VPS completion, security audit or legacy deletion is inferred from documentation.
+No PR merge, credential rotation, VPS completion, security audit or legacy deletion is inferred merely from a document or Issue state. The rotation statement above is based on the Founder's direct confirmation, not independent inspection of provider accounts.
 
 ## 11. Unresolved questions
 
@@ -149,3 +149,4 @@ No PR merge, credential rotation, VPS completion, security audit or legacy delet
 | 0.2 | 2026-12-02 | Self-directed Quest model and initial repository status |
 | 0.3 | 2026-12-02 | Founder decisions and founding role resolution recorded |
 | 0.4 | 2026-12-03 | Reconciled current decisions, Charter draft status, open PRs/security gates and unresolved questions |
+| 0.5 | 2026-12-04 | Corrected security/Issue status after Founder confirmation; marked MCP audit intentionally not pursued and legacy cleanup evidence unresolved |
