@@ -1,5 +1,5 @@
 /**
- * Cấu hình MCP server (Model Context Protocol) cho ZWorldAdventure.
+ * Cấu hình MCP server (Model Context Protocol) cho NOVARIACE Core.
  * Cách làm giống KiemDinhOto StationServer / EtrafficClient: KHÔNG tạo 1 tool cho mỗi API,
  * chỉ có 3 tool search_api / get_api_schema / call_api. Catalog API sinh từ Joi route config
  * trong config/moduleRegistry.js.
@@ -27,19 +27,14 @@ function _parseList(value) {
     .filter(item => item !== '');
 }
 
-const INSTRUCTIONS = `Bạn đang kết nối tới MCP server của hệ thống ${process.env.PROJECT_NAME || 'ZWorldAdventure'}.
-Server cho phép tra cứu tài liệu API và gọi API thật của game ZWorld (người chơi, nhiệm vụ, vật phẩm, bảo hiểm...).
+const INSTRUCTIONS = `Bạn đang kết nối tới MCP server của hệ thống ${process.env.PROJECT_NAME || 'NOVARIACE Core'}.
+Server cho phép tra cứu tài liệu API và gọi API thật của NOVARIACE Core.
 
 QUY TRÌNH BẮT BUỘC:
-1. Gọi search_api(keyword) để tìm endpoint (ví dụ: "user", "task", "inventory"). Để keyword rỗng để xem danh sách module.
+1. Gọi search_api(keyword) để tìm endpoint (ví dụ: "sample", "list", "detail"). Để keyword rỗng để xem danh sách module.
 2. Gọi get_api_schema(method, path) để biết body, field bắt buộc, kiểu dữ liệu và ví dụ.
    KHÔNG tự đoán tên field, KHÔNG thêm field ngoài schema (API validate bằng Joi, field lạ bị lỗi 400).
-3. Gọi call_api(method, path, body). Chỉ truyền path (ví dụ "/ZWorldUser/user/getUserDetail"), server tự gắn base URL và apikey hệ thống.
-
-NGƯỜI CHƠI (AppUserUUID):
-- Các API /user cần định danh người chơi qua AppUserUUID. Agent/MCP truyền AppUserUUID trong body (payload)
-  hoặc để developer cấu hình sẵn header "appuseruuid" trong MCP client. Người chơi đăng ký qua
-  /ZWorldUser/user/registerByUserName để lấy AppUserUUID.
+3. Gọi call_api(method, path, body). Chỉ truyền path (ví dụ "/SampleModuleWithMCP/admin/getSampleRecordList"), server tự gắn base URL và apikey hệ thống.
 
 AN TOÀN:
 - Chỉ gọi API khi người dùng yêu cầu. Hỏi xác nhận trước khi gọi API tạo mới / cập nhật / xoá / gửi / phát sinh chi phí.
@@ -50,8 +45,8 @@ module.exports = {
   path: process.env.MCP_PATH || '/mcp',
 
   serverInfo: {
-    name: `${process.env.PROJECT_NAME || 'zworldadventure'}-mcp`,
-    title: 'ZWorldAdventure API',
+    name: `${process.env.PROJECT_NAME || 'novariace-core'}-mcp`,
+    title: 'NOVARIACE Core API',
     version: require('../package.json').version,
   },
   supportedProtocolVersions: ['2025-06-18', '2025-03-26', '2024-11-05'],

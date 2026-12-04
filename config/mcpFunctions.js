@@ -43,7 +43,7 @@ const TOOL_DEFINITIONS = [
       type: 'object',
       properties: {
         method: { type: 'string', description: 'HTTP method, ví dụ POST' },
-        path: { type: 'string', description: 'Path lấy từ search_api, ví dụ /ZWorldUser/user/getUserDetail' },
+        path: { type: 'string', description: 'Path lấy từ search_api, ví dụ /SampleModuleWithMCP/admin/getSampleRecordDetailById' },
       },
       required: ['method', 'path'],
     },
@@ -53,7 +53,7 @@ const TOOL_DEFINITIONS = [
     name: 'call_api',
     title: 'Gọi API',
     description:
-      'Gọi API thật của hệ thống. Chỉ truyền path (vd /ZWorldUser/user/getInventoryItems), server tự gắn base URL và apikey hệ thống. ' +
+      'Gọi API thật của hệ thống. Chỉ truyền path (vd /SampleModuleWithMCP/admin/getSampleRecordList), server tự gắn base URL và apikey hệ thống. ' +
       'Chỉ gọi được các endpoint có trong search_api. Phải hỏi xác nhận người dùng trước khi gọi API đăng nhập / gửi OTP / tra cứu có giới hạn lượt.',
     inputSchema: {
       type: 'object',
