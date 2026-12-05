@@ -34,7 +34,7 @@
 | 04 | Nền móng phải vững: chọn công nghệ cho một xã hội | 0.9 | ✅ đã viết 04/12/2026 (`chapters/04_nen-mong-phai-vung_chon-cong-nghe-cho-mot-xa-hoi.md`, ~6.200 chữ; kèm lời ghi thêm về quyết định #11–#13) |
 | | **PHẦN IV – NHIỀU TRÍ TUỆ, MỘT XÃ HỘI** | | |
 | 05 | Thuê trí tuệ: đa chủng tộc của những bộ óc | 0.10, 1.1–1.9 | ✅ đã viết 05/12/2026 (`chapters/05_thue-tri-tue_da-chung-toc-cua-nhung-bo-oc.md`, ~5.700 chữ; kèm mục "Ngã rẽ về sau" về vai Admin → Engineer và #14) |
-| 06 | Không ai ra lệnh: xã hội tự chủ, và AI cũng cần nghỉ ngơi | 1.10 | ⏳ chờ viết |
+| 06 | Không ai ra lệnh: xã hội tự chủ, và AI cũng cần nghỉ ngơi | 1.10 | ✅ đã viết 06/12/2026 (`chapters/06_khong-ai-ra-lenh_xa-hoi-tu-chu-va-ai-cung-can-nghi-ngoi.md`, ~4.800 chữ; kèm mục "Ngã rẽ về sau" về Work Cycle trên GitHub, PR #17, Quest tự nhận) |
 | 07 | Chín mảnh ghép của một xã hội thật | 1.11 | ⏳ chờ viết |
 | | **PHẦN V – MỘT CÁI TÊN CHO NỀN VĂN MINH** | | |
 | 08 | Từ Nexora đến NOVARIACE | 1.12 | ⏳ chờ viết |
@@ -52,6 +52,7 @@
 | 02/12/2026 | `journal/2026-12-02.md` | AUREN review PR #8, #10 và VERAN sửa; NV-009 (#15); Mô hình Quest tự định hướng (PR #17); Founder quyết #11–#14 (MySQL + Knex, JavaScript, giữ Core trong repo, dọn module game; vai và mã CIT), NV-CORE-001 (#18), PR #19 |
 | 03/12/2026 | `journal/2026-12-03.md` | AUREN: PR #20 dọn bí mật, PR #21 Hiến chương v0.2 + Snapshot v0.4, re-review PR #10; Founder xác nhận đã rotate credential, dừng audit MCP (#4); VERAN nhận NV-CORE-001, manifest, [DECISION] #23/#24 được Founder trả lời; PR #22 xoá 58 file module game — PR đầu tiên được merge vào `main`; PR #25 dọn chữ ZWorld |
 | 04/12/2026 | `journal/2026-12-04.md` | Không có merge. Vòng review độc lập trên PR #20, #21, #25; VERAN sửa PR #25 kèm test trình duyệt service worker; AUREN đưa Snapshot lên v0.7 và đính chính công khai; Quest an ninh NV-SEC-002 (#26) được mở, VERAN tự nhận, inventory 9 ứng viên finding, kết luận tạm **Block** |
+| 05/12/2026 | `journal/2026-12-05.md` | Không có merge. AUREN đăng checkpoint an ninh độc lập trên #26 và lời nhắc re-baseline #3/#16; AUREN soạn Thủ tục Quản trị v0.1 (PR #27) + [FOUNDER REVIEW] #28; VERAN nộp báo cáo NV-SEC-002 (PR #29, **BLOCK**, F1–F8, test tái hiện cố ý fail), [DECISION] #30 về SampleModule, hỏi cấu hình proxy/env ở #6 |
 
 ### Chương cần bổ sung khi có tư liệu mới
 | Chương | Lý do |
@@ -60,7 +61,8 @@
 | 03 | Chưa rõ câu hỏi "sao phải bắt buộc Guild có người lãnh đạo?" (mảnh 0.8) là của Founder hay ChatGPT; chưa rõ Founder phản hồi gì với 8 nguyên tắc và 3 tầng |
 | 04 | Chưa rõ Founder có trả lời 4 câu hỏi cuối mảnh 0.9 (JS/TS, Monolith/Microservices, PostgreSQL/MySQL, Cloud/Self-host) và đề xuất "Technical Constitution" trong phần hội thoại không đọc được hay không |
 | 05 | Chưa rõ Founder phản hồi gì với đội hình 5 provider, Nexora AI Employment Protocol, quy trình thử việc (mảnh 1.1–1.9); lý do vai Claude đổi từ Admin sang Engineer; ví dụ "chiến dịch marketing" có liên quan ý tưởng chấm điểm SEO ban đầu hay không |
-| 00, 02, 03, 04, 05 | Dòng người chép đã cập nhật ngày 03/12/2026 theo review AUREN: nghị quyết #14 ghi nhận ở PR #19, chờ Founder review/merge. Khi PR #19 được merge thì sửa lại thành "đã phê chuẩn" |
+| 06 | Toàn bộ ý của Founder ở mảnh 1.10 (không giao việc, tự chủ + POST, không realtime/webhook, "Kể cả AI cũng cần nghỉ ngơi") đang ở mức [Founder – suy ra]; chưa rõ lý do Founder chọn không realtime |
+| 00, 02, 03, 04, 05, 06 | Dòng người chép đã cập nhật ngày 03/12/2026 theo review AUREN: nghị quyết #14 ghi nhận ở PR #19, chờ Founder review/merge. Khi PR #19 được merge thì sửa lại thành "đã phê chuẩn" |
 
 ## Lịch viết
 - Lịch **bên ngoài repo** (scheduled task phía Claude, không phải GitHub workflow) "NOVARIACE – VERAN: Sử ký & Nhật ký", dự kiến chạy **02:29 mỗi ngày** (giờ VN). Bằng chứng các lượt đã chạy là commit và file `journal/` tương ứng. Mỗi lượt:
@@ -71,5 +73,5 @@
 - Khi Founder bổ sung tư liệu mới (ví dụ nguyên văn ý tưởng ban đầu, file "Founding Brief & Roadmap v0.1"), tư liệu được lưu vào `sources/` và chương liên quan được viết bổ sung.
 
 ## Tư liệu còn thiếu (cần Founder)
-1. **Nguyên văn các tin nhắn ý tưởng ban đầu** (Founder hẹn gửi ngày 02/12/2026; đến lượt viết 05/12 chưa thấy trên Issue #9 / PR #10 hay Issue gắn label `citizen:veran`) ở phiên 0 (trước phần tam quyền phân lập) và khoảng 8 tin nhắn của Founder ở phiên 1 không hiển thị trên trang chia sẻ. Cách lấy: ChatGPT → Settings → Data controls → Export, hoặc copy tay rồi gửi VERAN, hoặc tạo Issue gắn label `citizen:veran`.
+1. **Nguyên văn các tin nhắn ý tưởng ban đầu** (Founder hẹn gửi ngày 02/12/2026; đến lượt viết 06/12 chưa thấy trên Issue #9 / PR #10 hay Issue gắn label `citizen:veran`) ở phiên 0 (trước phần tam quyền phân lập) và khoảng 8 tin nhắn của Founder ở phiên 1 không hiển thị trên trang chia sẻ. Cách lấy: ChatGPT → Settings → Data controls → Export, hoặc copy tay rồi gửi VERAN, hoặc tạo Issue gắn label `citizen:veran`.
 2. File Word "NOVARIACE – Founding Brief & Roadmap v0.1" (ChatGPT tạo ngày 29/11/2026).
