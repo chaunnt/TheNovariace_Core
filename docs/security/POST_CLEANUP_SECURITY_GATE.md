@@ -112,7 +112,7 @@ Mỗi route nghiệp vụ: `validation (Joi) → config.pre (nếu có) → hand
 
 `Test/SecurityGateRouteOrder.spec.js` (file mới, **chưa** thêm vào `Test/index.js` để không làm đỏ `npm test` trước khi remediation merge).
 
-- Môi trường: bản sao repo **không có `.env`**, `npm ci --ignore-scripts`, Node 22. Env test: `NODE_ENV=production`, `SYSTEM_API_KEY` giả, `WHITELIST_IPS=10.255.255.1`, `MCP_ENABLE=0`. `reportToTelegram` được stub, không có request ra ngoài. Không có DB (knex không kết nối vì không có query).
+- Môi trường: bản sao repo **không có `.env`**, `npm ci --ignore-scripts`, Node 22. Spec chỉ dùng module `http` (không dùng global `fetch`) để tương thích Node 14 của workflow; đã chạy lại với `NODE_OPTIONS=--no-experimental-fetch` cho kết quả như trên (chưa chạy trên binary Node 14 thật). Lưu ý riêng: `config/mcpFunctions.js` (code ứng dụng) đã dùng `fetch`/`AbortSignal.timeout` nên runtime thật cần Node ≥ 18 (Dockerfile dùng Node 20); việc nâng Node trong CI thuộc R4. Env test: `NODE_ENV=production`, `SYSTEM_API_KEY` giả, `WHITELIST_IPS=10.255.255.1`, `MCP_ENABLE=0`. `reportToTelegram` được stub, không có request ra ngoài. Không có DB (knex không kết nối vì không có query).
 - Lệnh: `npx mocha Test/SecurityGateRouteOrder.spec.js --timeout 15000 --exit`
 - Kết quả trên `5eea8f3`: **1 passing (control), 6 failing (F1a, F1b, F1c, F2, F5a, F5b)** — đúng như mong đợi: test mô tả hành vi an toàn, sẽ pass khi remediation xong.
 - `npx mocha Test/index.js`: 5 passing (không đổi).

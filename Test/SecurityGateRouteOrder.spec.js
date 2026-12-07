@@ -84,6 +84,35 @@ function startTestServer(router) {
   });
 }
 
+// Dùng module http có sẵn (không dùng global fetch) để chạy được trên Node 14 như workflow CI.
+function postJson(port, routePath, headers, payload) {
+  const http = require('http');
+  const requestBody = JSON.stringify(payload);
+  return new Promise(function (resolve, reject) {
+    const request = http.request(
+      {
+        host: '127.0.0.1',
+        port: port,
+        path: routePath,
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json', 'content-length': Buffer.byteLength(requestBody) }, headers),
+      },
+      function (response) {
+        let responseText = '';
+        response.setEncoding('utf8');
+        response.on('data', function (chunk) {
+          responseText += chunk;
+        });
+        response.on('end', function () {
+          resolve({ status: response.statusCode, text: responseText });
+        });
+      },
+    );
+    request.on('error', reject);
+    request.end(requestBody);
+  });
+}
+
 function createMockResponse() {
   const mockResponse = { statusCode: 200, body: undefined };
   mockResponse.status = function status(code) {
@@ -140,13 +169,13 @@ describe('NV-SEC-002 security gate: route registration and middleware order', fu
   it('F1c: a non-whitelisted client is rejected on a module route in production', async function () {
     const server = await startTestServer(router);
     try {
-      const response = await fetch(`http://127.0.0.1:${server.address().port}${UNAUTHENTICATED_TEST_ROUTE}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-forwarded-for': UNTRUSTED_CLIENT_IP },
-        body: JSON.stringify({ inputData: {} }),
-      });
-      const responseBody = await response.json();
-      expect(response.status, JSON.stringify(responseBody)).to.equal(403);
+      const response = await postJson(
+        server.address().port,
+        UNAUTHENTICATED_TEST_ROUTE,
+        { 'x-forwarded-for': UNTRUSTED_CLIENT_IP },
+        { inputData: {} },
+      );
+      expect(response.status, response.text).to.equal(403);
     } finally {
       server.close();
     }
