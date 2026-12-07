@@ -30,11 +30,6 @@ router.use(createDocumentationRouter());
 router.use(createMcpRouter());
 router.use('/public', createPublicRouter());
 
-// Capability URLs tự xác thực token trong manager, để end-user mở tab mới không cần API key/IP đối tác.
-moduleRegistry.forEach(function (moduleEntry) {
-  registerRoutes(router, moduleEntry.routes, moduleEntry.handlers, moduleEntry.moduleName);
-});
-
 // Global middlewares (áp dụng cho tất cả route nghiệp vụ)
 router.use(ipWhitelistMiddleware);
 router.use(responseMiddleware);
