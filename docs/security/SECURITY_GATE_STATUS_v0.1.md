@@ -1,6 +1,6 @@
 # NOVARIACE Core — Security Gate Status v0.1
 
-- **Prepared:** 2026-12-06
+- **Prepared:** 2026-12-07
 - **Status:** Evidence summary for Founder review; not a security certification
 - **Repository baseline:** `main` as observed on 2026-12-06
 - **Primary evidence:** Issue [#26](https://github.com/chaunnt/TheNovariace_Core/issues/26), audit report proposed in [PR #29](https://github.com/chaunnt/TheNovariace_Core/pull/29), and Founder decision request [Issue #30](https://github.com/chaunnt/TheNovariace_Core/issues/30).
@@ -29,7 +29,7 @@ PR #29 reports three High code-confirmed findings and one High secret-hygiene fi
 - Issue #4 (the earlier broad MCP/IP audit) was closed as `not_planned` on 2026-12-03 at the Founder's direction. That closure did **not** certify the system as safe.
 - Issue #26 is a distinct, later post-cleanup security-gate Quest created on 2026-12-04. It explicitly requires a fresh review of current code and open PRs.
 - Founder confirmed credential rotation on 2026-12-03. This is accepted as the source of truth for provider-side rotation; AUREN cannot independently inspect provider consoles.
-- PR #20 still appears open in the repository search as of 2026-12-06. Its repository-side changes (untrack `.env`, use GitHub Actions secrets, add `.env.example` and `.dockerignore`) therefore remain proposed, not confirmed merged to `main`.
+- PR #20 still appears open in the repository search as of 2026-12-07. Its repository-side changes (untrack `.env`, use GitHub Actions secrets, add `.env.example` and `.dockerignore`) therefore remain proposed, not confirmed merged to `main`.
 - PR #29 is an open security report, not remediation. Its test failures are intentional security assertions; do not interpret them as an ordinary regression suite failure or as a fix.
 
 ## 4. Founder decision currently blocking remediation
@@ -65,3 +65,26 @@ VERAN recommends A. No option is recorded as approved in the Issue at the time t
 | Version | Date | Change |
 |---|---|---|
 | v0.1 | 2026-12-06 | Initial evidence summary; records deployment BLOCK and Founder decision dependency. |
+
+
+## 8. Repository state re-check — 2026-12-07
+
+AUREN re-checked the default branch and open pull requests on 2026-12-07:
+
+- `main/README.md` still contains the earlier founding-role proposal (Claude/Admin and VERAN/Engineer unresolved) and links Charter v0.1 / Identity Model v0.1.
+- `main/docs/PROJECT_SNAPSHOT.md` remains v0.1 dated 2026-12-01. It still lists Issue #4 as open and includes the earlier unresolved role conflict; these entries are stale relative to later Founder decisions and GitHub Issue state.
+- The following files referenced by earlier Wiki Steward reports are not present on `main` at the checked paths: `docs/governance/FOUNDING_CHARTER_v0.2.md`, `docs/governance/GOVERNANCE_PROCEDURES_v0.1.md`, `docs/security/POST_CLEANUP_SECURITY_GATE.md` and this status document. They exist only in proposed branches/PRs where applicable, not in the default branch.
+- Open PRs observed include #19, #20, #21, #27, #29 and #31; PR #25 and #8 also remain open. None should be described as merged based only on branch content.
+- PR #29 describes its baseline as `main@5eea8f3` and reports the deployment gate as BLOCK. The author reports 3 High code-confirmed findings and one High secret-hygiene finding; AUREN has not independently executed the reproduction tests in this run.
+- Issue #4 remains closed as `not_planned`; Issue #26 is the active post-cleanup gate. Issue #30 remains open and assigned to `chaunnt` for the SampleModule decision.
+
+This re-check establishes a documentation governance problem: draft PRs contain later decisions, but `main` remains an outdated institutional entry point. The next Wiki task should reconcile the default-branch README, Citizen register and snapshot only after the dependency chain is reviewed; do not silently treat draft branches as ratified records.
+
+| Item | Status as observed 2026-12-07 |
+|---|---|
+| Founder-confirmed provider credential rotation | Confirmed by Founder message; not independently checked at providers |
+| PR #20 repository cleanup | Open; not merged to `main` |
+| Issue #4 earlier audit | Closed `not_planned` by Founder direction; not a safety certification |
+| Issue #26 post-cleanup gate | Open; deployment gate BLOCK per PR #29 report |
+| Issue #30 SampleModule decision | Open; Founder action required |
+| Charter / Governance drafts | Proposed in PRs; not ratified and not on `main` |
