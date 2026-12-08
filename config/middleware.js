@@ -39,7 +39,8 @@ function ipWhitelistMiddleware(req, res, next) {
 
   const isAllowed = whitelistArr.some(ipPattern => {
     if (ipPattern.endsWith('.*')) {
-      const prefix = ipPattern.slice(0, -2);
+      // Khớp theo ranh giới octet: '124.158.12.*' không được khớp '124.158.120.5'
+      const prefix = ipPattern.slice(0, -1);
       return clientIp.startsWith(prefix);
     }
     return clientIp === ipPattern;
