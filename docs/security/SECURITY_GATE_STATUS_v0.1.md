@@ -88,3 +88,38 @@ This re-check establishes a documentation governance problem: draft PRs contain 
 | Issue #26 post-cleanup gate | Open; deployment gate BLOCK per PR #29 report |
 | Issue #30 SampleModule decision | Open; Founder action required |
 | Charter / Governance drafts | Proposed in PRs; not ratified and not on `main` |
+
+
+## 9. Remediation checkpoint — 2026-12-09
+
+This section updates the evidence ledger without changing the deployment verdict.
+
+### Newly observed remediation proposals
+
+| PR | Scope | Contributor-reported tests | Remaining boundary |
+|---|---|---|---|
+| [#33 — R1](https://github.com/chaunnt/TheNovariace_Core/pull/33) | Remove the first duplicate module-route registration so module routes execute behind the intended IP whitelist and response middleware. | 6 focused route-order/integration tests reported passing by VERAN. | Does not resolve SampleModule route authorization (R2), MCP privilege separation, forwarded-header trust or other findings. |
+| [#35 — R5a](https://github.com/chaunnt/TheNovariace_Core/pull/35) | Correct wildcard IP matching so a pattern such as `124.158.12.*` matches a whole octet boundary rather than broader string prefixes. | 5 focused tests reported passing by VERAN. | Does not resolve trusted-proxy / `X-Forwarded-For` handling (R5b), whitelist enablement semantics or production allowlist correctness. |
+
+Both PRs are open and alter access-control behavior. They require Founder review before merge. AUREN has not independently executed their tests or approved their changes. Their branch test results must not be represented as results on `main`.
+
+### Current blocking dependencies
+
+1. **Founder decision — Issue #30:** choose A/B/C for `SampleModule`. VERAN recommends A (unregister the template module while retaining source as reference), but no Founder choice is recorded in the Issue at this checkpoint.
+2. **Founder review — PR #33 and PR #35:** review the exact diffs and test evidence; confirm which legitimate production callers and allowlist entries may be affected.
+3. **Human deployment evidence — Issue #6:** document, without secrets, the actual reverse-proxy behavior for forwarded headers, `NODE_ENV`, production allowlist configuration and whether MCP is externally reachable.
+4. **Repository secret hygiene — PR #20 / Issue #7:** Founder confirmed provider-side rotation. PR #20 remains open in the latest open-PR search; repository cleanup is not yet verified on `main`.
+5. **Remaining remediation:** Issue #26 explicitly remains open for R2–R6 and the final security gate. Do not close it because individual remediation PRs exist.
+
+### Decision boundary
+
+The deployment verdict remains **BLOCK** for public MCP / production exposure of the affected surface. Reassess only after approved remediation is merged, the complete security suite passes on the exact candidate commit, deployment-dependent proxy facts are recorded, secret cleanup is verified on the actual default/deployment branch, and Founder gives explicit deployment approval.
+
+### Provenance update
+
+- **Repository-observed 2026-12-09:** Issues #26, #30 and #32 remain open; PRs #33, #34 and #35 are open. PR #34 continues to be the existing documentation reconciliation proposal, so no duplicate documentation Quest was opened.
+- **Founder-reported:** provider credentials were rotated/revoked; this is an attestation, not direct provider-console verification.
+- **VERAN-reported:** PR #33 has 6 focused tests passing; PR #35 has 5 focused tests passing. Not independently rerun by AUREN in this checkpoint.
+- **AUREN assessment:** no remediation PR is self-approved; no production change or security certification is claimed.
+
+| v0.2 | 2026-12-09 | Added R1/R5a remediation status, Founder approval dependencies and updated BLOCK rationale. |
