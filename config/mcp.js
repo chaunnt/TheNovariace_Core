@@ -10,7 +10,7 @@
  *  - MCP_ENABLE             : 1 bật / 0 tắt (mặc định 1)
  *  - MCP_PATH               : đường dẫn endpoint MCP (mặc định /mcp)
  *  - MCP_API_KEY            : key truy cập MCP (header x-mcp-api-key | apikey, hoặc query ?apiKey=).
- *                             Không cấu hình thì dùng SYSTEM_API_KEY.
+ *                             BẮT BUỘC, phải khác SYSTEM_API_KEY. Không cấu hình hoặc trùng thì /mcp từ chối mọi request.
  *  - MCP_ALLOWED_IPS        : danh sách IP được phép, cách nhau bởi dấu phẩy (để trống = không giới hạn)
  *  - MCP_API_BASE_URL       : base URL cho call_api. Để trống = gọi nội bộ http://127.0.0.1:<port đang chạy>
  *  - MCP_REQUEST_TIMEOUT    : timeout call_api (ms), mặc định 60000
@@ -58,7 +58,7 @@ module.exports = {
   instructions: INSTRUCTIONS,
 
   security: {
-    apiKey: process.env.MCP_API_KEY || process.env.SYSTEM_API_KEY || '',
+    apiKey: process.env.MCP_API_KEY || '',
     apiKeyHeaders: ['x-mcp-api-key', 'apikey'],
     apiKeyQueries: ['apiKey', 'apikey'],
     allowedIps: _parseList(process.env.MCP_ALLOWED_IPS),
