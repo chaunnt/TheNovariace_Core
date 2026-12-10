@@ -92,10 +92,12 @@ Với module mới, đăng ký module một lần trong registry để dùng cho
 ### Kết nối MCP
 
 Trong MCP client hỗ trợ Streamable HTTP, cấu hình URL `http://localhost:5001/mcp/SampleModule`
-(đổi host/port theo môi trường) và header `apikey` chứa giá trị `SYSTEM_API_KEY` được cung cấp qua secret store của client.
+(đổi host/port theo môi trường) và header `x-mcp-api-key` chứa giá trị `MCP_API_KEY` được cung cấp qua secret store của client.
+`MCP_API_KEY` là bắt buộc và phải khác `SYSTEM_API_KEY`; thiếu hoặc trùng thì `/mcp` trả 403 (NV-SEC-002 R3a).
+`SYSTEM_API_KEY` chỉ dùng phía server để MCP gọi API nội bộ, **không** cấp cho MCP client.
 Không ghi API key trực tiếp vào repository. Dùng HTTPS khi truy cập từ xa.
 Header `authorization`, nếu được cung cấp, được chuyển tiếp tới API để giữ nguyên kiểm tra JWT/role.
-MCP yêu cầu system API key cả với các API nghiệp vụ vốn không yêu cầu key.
+MCP tự gắn system API key khi gọi API nội bộ, kể cả với các API nghiệp vụ vốn không yêu cầu key.
 Chỉ hai header `apikey` và `authorization` được chuyển tiếp; API yêu cầu header nghiệp vụ khác chưa được hỗ trợ qua MCP.
 
 Tool được tạo từ method/path của route; mô tả và các phần `payload`, `query`, `params` lấy từ cấu hình route/Joi.
@@ -127,7 +129,8 @@ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || pr
 
 ## MCP server (AI / Claude)
 
-`POST /mcp?apiKey=<MCP_API_KEY>` (Streamable HTTP, JSON-RPC, stateless). Chỉ có 3 tool
+`POST /mcp` với header `x-mcp-api-key: <MCP_API_KEY>` (Streamable HTTP, JSON-RPC, stateless). `MCP_API_KEY` bắt buộc,
+phải khác `SYSTEM_API_KEY`; không phát `SYSTEM_API_KEY` cho MCP client. Query `?apiKey=` vẫn còn nhận nhưng sẽ bỏ (F4). Chỉ có 3 tool
 `search_api` / `get_api_schema` / `call_api` (giống KiemDinhOto StationServer / EtrafficClient),
 catalog API sinh tự động từ Joi route config trong `config/moduleRegistry.js` — không tạo tool riêng cho từng API.
 Cấu hình tại `config/mcp.js`. Context người chơi truyền qua body `AppUserUUID` hoặc header `appuseruuid`

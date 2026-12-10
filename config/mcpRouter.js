@@ -9,6 +9,9 @@ const express = require('express');
 const MCPConfig = require('./mcp');
 const MCPFunctions = require('./mcpFunctions');
 
+const MCP_KEY_MISSING_MESSAGE = 'MCP chưa cấu hình MCP_API_KEY';
+const MCP_KEY_SHARED_MESSAGE = 'MCP_API_KEY phải khác SYSTEM_API_KEY';
+
 function _getClientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
   const ip = (forwarded ? `${forwarded}`.split(',')[0].trim() : req.socket && req.socket.remoteAddress) || '';
@@ -32,7 +35,10 @@ function _checkAccess(req) {
   }
 
   if (!apiKey) {
-    return { code: 403, message: 'MCP chưa cấu hình MCP_API_KEY / SYSTEM_API_KEY' };
+    return { code: 403, message: MCP_KEY_MISSING_MESSAGE };
+  }
+  if (_safeEqual(apiKey, MCPConfig.api.systemApiKey)) {
+    return { code: 403, message: MCP_KEY_SHARED_MESSAGE };
   }
   const headerKey = apiKeyHeaders.map(name => req.headers[name]).find(value => value);
   const queryKey = apiKeyQueries.map(name => req.query && req.query[name]).find(value => typeof value === 'string' && value);
