@@ -3,7 +3,7 @@
 - **Quest:** #39 (parent #37 NV-ADS-001)
 - **Citizen:** VERAN (Founding Engineer, CIT-0003)
 - **Ngày khảo sát:** 2026-12-10
-- **Trạng thái:** v0.1 — chỉ tài liệu. Không code, không dependency, không credential, không gọi API thật.
+- **Trạng thái:** v0.1.1 (draft, sau audit 2026-12-11) — chỉ tài liệu. Không code, không dependency, không credential, không gọi API thật.
 - **Reviewer đề xuất:** AUREN (phạm vi/bằng chứng); Founder (@chaunnt) cho mọi thao tác ở cổng TikTok.
 
 ## 0. Cách đọc mức độ kiểm chứng
@@ -15,6 +15,25 @@
 | **Unverified** | Chưa kiểm chứng được. Không được coi là sự thật khi thiết kế. |
 
 **Giới hạn quan trọng:** cổng tài liệu chính thức `business-api.tiktok.com/portal/docs/...` render bằng JavaScript. Công cụ fetch của phiên này chỉ nhận được metadata trang (ví dụ trang "What's New v1.3"), không nhận được nội dung. Vì vậy **chưa có mục nào đạt mức "xác nhận từ tài liệu chính thức"**. Đây là khoảng trống chính của báo cáo; cần người (hoặc phiên có trình duyệt) mở cổng và đánh dấu lại cột "Kiểm chứng" ở mục 2 và 4.
+
+## 0.1 Trạng thái nghiệm thu (sau audit 2026-12-11)
+
+Tài liệu này là **bản nháp feasibility**, chưa đủ để đóng #39 và **không** cho phép bắt đầu triển khai.
+
+| Tiêu chí #39 | Trạng thái |
+|---|---|
+| Tài liệu đúng đường dẫn | Đạt |
+| Read-only, không gọi thật, không secret/code/dependency | Đạt |
+| Kế hoạch file + ma trận mock test | Đạt (là kế hoạch, chưa phải test đã chạy) |
+| Checklist việc của Founder | Đạt |
+| Mọi endpoint/scope/lifecycle có nguồn chính thức + ngày review | **Chưa đạt — BLOCKED** chờ xác nhận trên cổng TikTok |
+| Đề xuất chỉnh #37 | Một phần — là giả thuyết, cần bằng chứng chính thức |
+
+Quy tắc dùng: mọi dòng ở mục 2–4 chưa có nguồn chính thức là **giả thuyết**. Năng lực nào chưa được xác nhận trên cổng thì coi như **bị chặn**, không dùng làm căn cứ thiết kế (đặc biệt: vòng đời token, scope, Reporting v1.3/v2.0, lifecycle 2027-01-01).
+
+Hai việc tách riêng:
+- **Khả thi kỹ thuật** (tài liệu này): SDK/endpoint có tồn tại không, cấu trúc adapter, test.
+- **Phê duyệt phía nhà cung cấp** (Founder): đăng ký developer/app, business verification, uỷ quyền advertiser, tài khoản thử, credential. Tài liệu này không cho phép việc nào trong nhóm này.
 
 ## 1. Kết luận ngắn
 
@@ -82,7 +101,7 @@ Test/AdsPlatformTikTok.spec.js   # contract test bằng mock (mục 6), không g
 ```
 
 - Tên folder theo mẫu `<Loại><Nền tảng>` của skill (`PaymentGatewayVNPAYQR` → `AdsPlatformTikTok`). Tên cuối cùng để reviewer chốt.
-- **Allowlist cứng** các path ở mục 2 (A1–A3, B1–B6, C1–C2, D1). Mọi path khác → lỗi, fail-closed.
+- **Allowlist cứng trong code** các path ở mục 2 (A1–A3, B1–B6, C1–C2, D1). Mọi path khác → lỗi, fail-closed. **Không bao giờ** expose cho Agent một hàm gọi path tuỳ ý (generic caller). D2 `report/task/create` (POST, có side effect) giữ ngoài lát read-only đầu tiên.
 - Credential (`app_id`, `secret`, token) chỉ đọc từ biến môi trường/kho bí mật phía server; không log, không trả qua API/MCP.
 - Chưa expose qua MCP/API module cho tới khi #26 hết BLOCK (đặc biệt R3b allowlist `mcp: true`).
 - **Cách dùng SDK — cần quyết trước khi code** (ứng viên cho một Issue [DECISION]):
@@ -90,6 +109,8 @@ Test/AdsPlatformTikTok.spec.js   # contract test bằng mock (mục 6), không g
   - (b) Không cài; gọi HTTP trực tiếp cho ~10 endpoint read-only, dùng mã SDK làm tham chiếu đặc tả. Mâu thuẫn một phần với chỉ đạo REUSE-FIRST ở #37 nhưng phạm vi rất nhỏ.
   - (c) Sinh client từ đặc tả OpenAPI chính thức nếu TikTok công bố (unverified).
   - VERAN nghiêng về (a) **nếu** xác nhận được license và chạy được trên Node 20 trong spike có test; nếu không thì (b).
+  - Trước bất kỳ quyết định dependency nào phải kiểm: nội dung tarball npm đúng phiên bản, provenance (gói có khớp repo GitHub chính thức không), cây dependency bắc cầu + `npm audit`, file/điều khoản license, chạy thử trên Node 20. Dynamic import chỉ giải quyết ESM/CommonJS, không giải quyết rủi ro bảo trì, pháp lý hay hỗ trợ.
+  - Khi triển khai: đọc lại skill `add-new-thirdparty-api`, coding-convention và mẫu module hiện tại; kế hoạch trên chỉ là định hướng.
 
 ## 6. Ma trận contract test (mock, không gọi mạng)
 
