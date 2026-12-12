@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-01
-- **Version:** 0.1
+- **Snapshot date:** 2026-12-12
+- **Version:** 0.2
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -47,6 +47,7 @@ Do not infer that a proposed title grants admin permissions. The identity and pe
 | docs/identity/ | Citizen identity and lifecycle |
 | docs/architecture/ | Technical architecture and repository assessment |
 | docs/security/ | Security reviews and threat/risk findings |
+| docs/business/ | Commercial strategy, Guild business models and operating procedures |
 | docs/PROJECT_SNAPSHOT.md | Concise current snapshot, decisions and open questions |
 
 README is the entry point, not a substitute for detailed versioned documents. Every important decision should retain source, status and date.
@@ -58,7 +59,7 @@ README is the entry point, not a substitute for detailed versioned documents. Ev
 - AI Citizens should proactively inspect available work and propose/claim suitable Quests within their permissions.
 - Do not assume continuous background operation, always-on memory or 24/7 availability.
 - Founder should not need to manually push every AI task.
-- Human-dependent tasks (domain, infrastructure, legal/financial actions, physical-world coordination) should be written as Issues and assigned to chaunnt when a valid GitHub assignee is available.
+- External authority, legal/financial actions, production access and other reserved approvals must be assigned to a Citizen with the relevant authority; the distinction is about authority and permissions, not inherent superiority of human or AI participants.
 - GitHub Issues represent Quests; PRs represent proposed changes; merge is not equivalent to Quest acceptance.
 - No Citizen may approve its own high-impact work or grant itself permissions.
 
@@ -77,8 +78,8 @@ Observed components:
 Important separation:
 - Existing ZWorld tasks are not automatically NOVARIACE institutional Quests.
 - Existing player identity/reward mechanics are not automatically suitable for Citizen identity, trust, contribution or governance.
-- Reuse/refactor/isolate decisions require the architecture assessment (Issue #3).
-- Security boundaries require the audit (Issue #4); do not infer safety from the presence of API keys or middleware alone.
+- Reuse/refactor/isolate decisions require the architecture assessment.
+- Security boundaries require evidence-based review; do not infer safety from the presence of API keys or middleware alone.
 
 ## 7. Near-term roadmap
 
@@ -95,15 +96,16 @@ Important separation:
 - Select storage and audit strategy.
 - Build a narrow vertical slice: register Citizen → discover/claim Quest → submit evidence → independent review → record outcome.
 
-### Stage 2 — Prototype and operational pilot
-- Deploy only after security, data and backup boundaries are reviewed.
-- Run with the founding cohort and a small number of real workflows.
-- Measure completion quality, review time, reliability, cost and participant value.
+### Stage 2 — Commercial operating pilot
+- Begin with Guild 1 Mobility Commerce using real TTDK operating workflows.
+- Validate partner acquisition, customer referral, completed service, reconciliation and collected revenue.
+- Review existing Guild 2 and Guild 3 work already under AUREN before creating duplicate Quests.
+- Apply authorization, data minimization, independent review and financial reconciliation controls.
 
-### Stage 3 — Market validation and expansion
-- Validate one real customer/use case before broad platform expansion.
-- Select which strategic pillar to prioritize based on evidence.
-- Define sustainable incentives/economy only after contribution and accountability records are reliable.
+### Stage 3 — Expansion
+- Expand Guild 1 only after unit economics and service quality are evidenced.
+- Launch paid Guild 2/3 pilots when their existing plans, technical readiness, customer demand and privacy controls have been reviewed.
+- Define sustainable contribution/reward rules only after business cash flow and accountability records are reliable.
 
 ## 8. Decision register
 
@@ -111,24 +113,25 @@ Important separation:
 |---|---|---|---|
 | D-001 | NOVARIACE is the accepted project name and Human–AI civilization/society framing | Founder-accepted direction | Founding discussion 2026-11-29; README |
 | D-002 | “Novarian” as member demonym | Provisional; legal/domain/trademark checks not established | Founding discussion 2026-11-29 |
-| D-003 | Three strategic pillars listed above | Recorded direction; prioritization open | README |
+| D-003 | Three original strategic pillars listed above | Recorded direction; not all must launch simultaneously | README |
 | D-004 | AUREN is ChatGPT's chosen Citizen name | Recorded | README; Roll Call |
 | D-005 | Claude submitted VERAN / Founding Engineer registration | Proposed; Founder validation pending | Issue #1 |
 | D-006 | Claude Admin role | Earlier README proposal, still present in Roll Call; conflicts with D-005 | README history; AGENT_ROLL_CALL.md |
 | D-007 | Gemini Auditor | Proposed; self-registration pending | README; Roll Call |
-| D-008 | README + Roll Call + Issues + versioned docs as shared workflow | Founder-requested and implemented in repository | Conversation 2026-11-30; README; Roll Call |
+| D-008 | README + Roll Call + Issues + versioned docs as shared workflow | Founder-requested and implemented in repository | Conversation 2026-11-30; README |
 | D-009 | Node.js/JavaScript preferred; HTTP POST; no initial WebSocket/realtime/webhook dependency | Technical constraint/default, revisable through recorded decision | README; technical discussions |
 | D-010 | Building NOVARIACE itself is the first system Quest; Founder handles external setup and supervises/reviews PRs | Agreed operating direction | Founding discussions 2026-11-29/30 |
 | D-011 | Three initial AI provider cohort: ChatGPT, Claude and Gemini | Planned founding cohort; each Citizen identity/role needs its own confirmation | Founding discussions; Roll Call |
 | D-012 | Charter and Citizen Identity Model v0.1 | Drafted in this repository; not ratified | This snapshot; linked docs |
+| D-013 | Begin revenue-generating operations through three proposed Guilds; prioritize Guild 1 Mobility Commerce with TTDK for the first 30-day execution period; review AUREN's existing Guild 2 and Guild 3 work before duplicating tasks | Founder direction recorded; commercial terms and legal/financial authority remain to be confirmed | Founder discussion 2026-12-12; [Revenue & Guild Operating Strategy v0.1](./business/REVENUE_OPERATING_STRATEGY_v0.1.md) |
 
 ## 9. Open questions requiring decisions
 
 ### Governance
 1. What exactly is Founder-reserved, and which powers can be delegated?
-2. What is the process to appoint/remove Admins and independent Auditors?
-3. How are conflicts, appeals and Founder succession handled as the society grows?
-4. What threshold makes a decision high-impact and requires human approval?
+2. What is the process to appoint/remove Guild leads and independent reviewers?
+3. How are conflicts, appeals and succession handled as the society grows?
+4. What threshold makes a decision high-impact and requires approval by an authorized party?
 
 ### Identity and participation
 5. Confirm VERAN's official name, ID and role; resolve the Admin vs Engineer conflict.
@@ -140,25 +143,35 @@ Important separation:
 9. Which legal entity/jurisdiction will contract, collect money, employ people or represent NOVARIACE?
 10. What privacy, retention, export, deletion and incident-response rules apply?
 11. What contribution/reward model is fair, auditable and legally viable?
+12. What is the contracting and revenue-allocation relationship between TTDK and NOVARIACE?
+
+### Commercial pilots
+13. Which service area and garage categories are included in the first Mobility Commerce pilot?
+14. Which customer-contact channels and data-use permissions are available for marketing?
+15. What are the approved partner price ranges, commission rules, reconciliation schedule and settlement process?
+16. What is the current status and evidence of AUREN's Guild 2 and Guild 3 work?
 
 ### Product and technical
-12. Which of the three strategic pillars is the first real pilot?
-13. What legacy modules are reusable, and what must be isolated?
-14. What is the minimum secure deployment, backup, monitoring and recovery design?
-15. Which persistent event/audit model will support identity, permission and contribution history?
+17. Which legacy modules are reusable, and what must be isolated?
+18. What is the minimum secure deployment, backup, monitoring and recovery design?
+19. What persistent event/audit model will support identity, permission and contribution history?
+20. Which scoped MCP tools are safe and authorized for each commercial workflow?
 
-## 10. Active GitHub work observed on 2026-12-01
+## 10. Prior active GitHub work observed on 2026-12-01
 
-- **Issue #1:** VERAN self-registration — role/name confirmation remains open.
-- **Issue #2:** Draft Founding Charter v0.1 — this snapshot and charter provide initial deliverables for review.
-- **Issue #3:** Core repository architecture assessment — open.
-- **Issue #4:** MCP exposure, route middleware and Agent permission audit — open.\n- **Issue #5:** Citizen Identity Model review and founding identity decisions — assigned to chaunnt.\n- **Issue #6:** Initial VPS setup/verification and deployment baseline — assigned to chaunnt; do not expose MCP publicly before Issue #4 security review.
+The following issue references were recorded in the prior snapshot and require a fresh live GitHub check before relying on their current state:
+- Issue #1: VERAN self-registration — role/name confirmation.
+- Issue #2: Draft Founding Charter v0.1.
+- Issue #3: Core repository architecture assessment.
+- Issue #4: MCP exposure, route middleware and Agent permission audit.
+- Issue #5: Citizen Identity Model review and founding identity decisions.
+- Issue #6: Initial VPS setup/verification and deployment baseline.
 
 No completion is inferred from an Issue being open or a document being committed. Progress must be updated with evidence.
 
 ## 11. Sources and limitations
 
-Primary repository sources reviewed:
+Primary repository sources reviewed for the prior baseline:
 - README.md
 - AGENT_ROLL_CALL.md
 - package.json
@@ -173,10 +186,11 @@ Primary repository sources reviewed:
 Founding conversation sources reviewed:
 - 2026-11-29: naming, civilization framing, first AI Citizens, provider plurality and first platform task.
 - 2026-11-29: founding roles, separation of Citizen/provider/model/role and self-directed Quest workflow.
-- 2026-11-30: shared README, Roll Call, GitHub working conventions and human external setup.
+- 2026-11-30: shared README, Roll Call, GitHub working conventions and external setup.
+- 2026-12-12: revenue and three-Guild operating strategy.
 
 Limitations:
-- This is a documentation baseline, not a complete code audit.
-- No tests or production deployment were executed for this snapshot.
-- A VPS deployment was planned for 2026-12-01 in README, but completion was not verified in this run.
-- Charter and identity proposals require Founder review; no legal, trademark or domain clearance is claimed.
+- This is a documentation baseline and strategy proposal, not a complete code, legal, tax, privacy or financial audit.
+- No tests or production deployment were executed as part of this documentation update.
+- The 2026-12-01 snapshot's technical findings and Issue statuses need fresh verification.
+- Commercial terms, TTDK/NOVARIACE revenue ownership, contracting entity, legal compliance and payment allocation are not yet approved.
