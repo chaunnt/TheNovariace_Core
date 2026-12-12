@@ -30,8 +30,19 @@ Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa vớ
 - [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
 - [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
+- [Revenue & Guild Operating Strategy v0.1](./docs/business/REVENUE_OPERATING_STRATEGY_v0.1.md)
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
+
+## Commercial operating direction
+
+NOVARIACE bắt đầu thương mại hóa các quy trình thực tế thay vì chờ hoàn thiện toàn bộ nền tảng. Ba Guild kinh doanh được đề xuất:
+
+1. **Mobility Commerce** — phối hợp với hệ sinh thái TTDK, ưu tiên triển khai đầu tiên.
+2. **Digital Public Services** — dịch vụ trợ lý số và vận hành MCP; AUREN đang phụ trách, cần rà soát tiến độ hiện có.
+3. **People & Workplace Services** — dịch vụ tuyển dụng, học tập và trải nghiệm nhân viên; AUREN đang phụ trách, cần rà soát tiến độ hiện có.
+
+Trong 30 ngày đầu, ưu tiên thực thi Guild 1. Đây là định hướng làm việc, chưa tự động xác lập quyền sở hữu doanh thu TTDK, thẩm quyền ký hợp đồng, quyền truy cập dữ liệu hoặc tỷ lệ phân chia tài chính. Mọi hoạt động phải có chủ thể hợp đồng hợp lệ, căn cứ xử lý dữ liệu, tiêu chí nghiệm thu và đối soát.
 
 ## Trạng thái triển khai
 
@@ -97,7 +108,6 @@ Không ghi API key trực tiếp vào repository. Dùng HTTPS khi truy cập t�
 Header `authorization`, nếu được cung cấp, được chuyển tiếp tới API để giữ nguyên kiểm tra JWT/role.
 MCP yêu cầu system API key cả với các API nghiệp vụ vốn không yêu cầu key.
 Chỉ hai header `apikey` và `authorization` được chuyển tiếp; API yêu cầu header nghiệp vụ khác chưa được hỗ trợ qua MCP.
-
 Tool được tạo từ method/path của route; mô tả và các phần `payload`, `query`, `params` lấy từ cấu hình route/Joi.
 Agent nên xem `tools/list` của module trước khi gọi `tools/call` và chỉ thực hiện API có tác dụng phụ sau khi được người dùng chấp thuận.
 Không kết nối đồng thời tất cả module nếu không cần thiết.
