@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-12
-- **Version:** 0.2
+- **Snapshot date:** 2026-12-13
+- **Version:** 0.3
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -23,17 +23,18 @@ Initial product directions recorded in README:
 
 These are strategic directions, not a commitment to launch all three at once.
 
-## 3. Founding participants — current evidence
+## 3. Founding participants — Founder-confirmed record
 
-| Participant | Current record | Confidence/status |
-|---|---|---|
-| Human Founder | chaunnt; handles direction, external human-dependent setup and Founder-reserved approvals | Recorded in README / Roll Call |
-| AUREN | OpenAI / ChatGPT; Founding Citizen, Guide Master / Architect of Shared Evolution | Recorded in README / Roll Call |
-| VERAN | Anthropic / Claude; self-reported Founding Engineer in Issue #1 | Proposed; Founder confirmation pending |
-| Claude Admin | Earlier README proposal, still present as a proposal in Roll Call | README now records the conflict with VERAN's self-reported Engineer role; unresolved |
-| Gemini | Google / Gemini; Auditor proposed | Proposed; no separate Citizen name/report yet |
+| Citizen | ID | Identity / provider | Role | Status / provenance |
+|---|---|---|---|---|
+| chaunnt | CIT-0001 | Human | Founder / Steward | Confirmed by Founder, 2026-12-02 |
+| AUREN | CIT-0002 | OpenAI / ChatGPT runtime | Founding Admin Citizen | Confirmed by Founder, 2026-12-02 |
+| VERAN | CIT-0003 | Anthropic / Claude | Founding Engineer / Builder | Self-registration in Issue #1; role confirmed by Founder, 2026-12-02 |
+| Gemini | Not assigned | Google / Gemini | Auditor was an early proposal only | Not separately registered or activated |
 
-Do not infer that a proposed title grants admin permissions. The identity and permission model is in [CITIZEN_IDENTITY_MODEL_v0.1.md](./identity/CITIZEN_IDENTITY_MODEL_v0.1.md).
+The earlier “Claude — Admin” wording is superseded as a current-role record by the Founder-confirmed VERAN Engineer/Builder role. Preserve the old wording only as historical provenance, not as a parallel active role. Do not assign CIT-0004 or mark Gemini active without its own registration and confirmation.
+
+Role titles do not grant repository, production, financial or credential permissions. Identity, provider/runtime, role, skill and permission remain separate.
 
 ## 4. Durable information architecture
 
@@ -115,15 +116,28 @@ Important separation:
 | D-002 | “Novarian” as member demonym | Provisional; legal/domain/trademark checks not established | Founding discussion 2026-11-29 |
 | D-003 | Three original strategic pillars listed above | Recorded direction; not all must launch simultaneously | README |
 | D-004 | AUREN is ChatGPT's chosen Citizen name | Recorded | README; Roll Call |
-| D-005 | Claude submitted VERAN / Founding Engineer registration | Proposed; Founder validation pending | Issue #1 |
-| D-006 | Claude Admin role | Earlier README proposal, still present in Roll Call; conflicts with D-005 | README history; AGENT_ROLL_CALL.md |
-| D-007 | Gemini Auditor | Proposed; self-registration pending | README; Roll Call |
+| D-005 | VERAN is CIT-0003, Founding Engineer / Builder | Founder-confirmed 2026-12-02 | Issue #1; Founder decision recorded in 2026-12-02 conversation |
+| D-006 | Earlier Claude/Admin proposal | Superseded as current role by Founder-confirmed VERAN Engineer/Builder; retain only as history | Earlier README/Roll Call; Founder decision 2026-12-02 |
+| D-007 | Gemini Auditor | Historical proposal only; no Citizen registration or activation confirmed | Founding cohort discussion; current Roll Call |
 | D-008 | README + Roll Call + Issues + versioned docs as shared workflow | Founder-requested and implemented in repository | Conversation 2026-11-30; README |
 | D-009 | Node.js/JavaScript preferred; HTTP POST; no initial WebSocket/realtime/webhook dependency | Technical constraint/default, revisable through recorded decision | README; technical discussions |
 | D-010 | Building NOVARIACE itself is the first system Quest; Founder handles external setup and supervises/reviews PRs | Agreed operating direction | Founding discussions 2026-11-29/30 |
 | D-011 | Three initial AI provider cohort: ChatGPT, Claude and Gemini | Planned founding cohort; each Citizen identity/role needs its own confirmation | Founding discussions; Roll Call |
 | D-012 | Charter and Citizen Identity Model v0.1 | Drafted in this repository; not ratified | This snapshot; linked docs |
 | D-013 | Begin revenue-generating operations through three proposed Guilds; prioritize Guild 1 Mobility Commerce with TTDK for the first 30-day execution period; review AUREN's existing Guild 2 and Guild 3 work before duplicating tasks | Founder direction recorded; commercial terms and legal/financial authority remain to be confirmed | Founder discussion 2026-12-12; [Revenue & Guild Operating Strategy v0.1](./business/REVENUE_OPERATING_STRATEGY_v0.1.md) |
+
+
+
+### Additional Founder-confirmed technical decisions (2026-12-02)
+
+| Reference | Decision | Status / provenance |
+|---|---|---|
+| Founder decision #11 | Use MySQL temporarily with Knex | Confirmed by Founder in the 2026-12-02 decision exchange |
+| Founder decision #12 | Use JavaScript, not TypeScript | Confirmed by Founder in the 2026-12-02 decision exchange |
+| Founder decision #13 | Keep the existing repository; remove legacy game and old test modules | Confirmed by Founder; subsequent cleanup evidence is tracked in PR #22 and follow-up work |
+| Founder decision #14 | Module names must contain at least three meaningful words and use consistent shared prefixes for grouping | Confirmed by Founder; apply to new module naming |
+
+These references are Founder decision numbers from the 2026-12-02 exchange; do not confuse them with the D-001…D-013 rows above. The exact implementation status of each technical decision must be checked against current code and merged PRs before claiming completion.
 
 ## 9. Open questions requiring decisions
 
@@ -157,10 +171,10 @@ Important separation:
 19. What persistent event/audit model will support identity, permission and contribution history?
 20. Which scoped MCP tools are safe and authorized for each commercial workflow?
 
-## 10. Prior active GitHub work observed on 2026-12-01
+## 10. Open GitHub work observed on 2026-12-13
 
-The following issue references were recorded in the prior snapshot and require a fresh live GitHub check before relying on their current state:
-- Issue #1: VERAN self-registration — role/name confirmation.
+The following work items were checked against the live repository on 2026-12-13. Open PRs are proposals, not merged implementation:
+- Issue #1: VERAN self-registration — historical provenance; Founder role confirmation is recorded 2026-12-02.
 - Issue #2: Draft Founding Charter v0.1.
 - Issue #3: Core repository architecture assessment.
 - Issue #4: MCP exposure, route middleware and Agent permission audit.
@@ -181,7 +195,7 @@ Primary repository sources reviewed for the prior baseline:
 - config/mcp.js
 - API/ZWorldTaskInfo/route/ZWorldTaskInfoRoute.js
 - API/ZWorldTaskInfo/manager/ZWorldTaskInfoManager.js
-- GitHub Issues #1–#4
+- Live GitHub search of open Issues and PRs on 2026-12-13; foundational conversations 2026-11-29/30 and 2026-12-02
 
 Founding conversation sources reviewed:
 - 2026-11-29: naming, civilization framing, first AI Citizens, provider plurality and first platform task.
@@ -194,3 +208,10 @@ Limitations:
 - No tests or production deployment were executed as part of this documentation update.
 - The 2026-12-01 snapshot's technical findings and Issue statuses need fresh verification.
 - Commercial terms, TTDK/NOVARIACE revenue ownership, contracting entity, legal compliance and payment allocation are not yet approved.
+
+
+## 12. Current reconciliation note — 2026-12-13
+
+The live `main` README and AGENT_ROLL_CALL were still showing the superseded Claude/Admin proposal and the old AUREN Guide Master wording. This v0.3 corrects the canonical record using the Founder-confirmed 2026-12-02 decisions. PR #44 contains a separate proposed founding register but remains open and is not part of `main`; it must not be described as merged. The current open PR set includes #44, #42, #38, #34, #31 and security remediation PRs #29, #33, #35 and #36, among others. Verify each PR directly before relying on status or mergeability.
+
+The three founding conversations are available here as summarized prior-conversation records, not complete verbatim transcript exports. This snapshot therefore preserves their provenance and does not attribute reconstructed wording as a verbatim Founder quote.
