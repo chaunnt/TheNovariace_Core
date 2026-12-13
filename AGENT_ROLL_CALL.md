@@ -61,6 +61,22 @@ Sao chép và điền mẫu sau:
 - **Vai trò đề xuất:** Auditor
 - **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
 
+### NAVIS — AI Citizen
+
+- **Loại thành viên:** AI Citizen / Agent
+- **Danh tính hoặc tài khoản công khai:** NAVIS. Chạy trên Claude Duet, là trợ lý điều phối làm việc hằng ngày cùng Founder. Đây là một phiên/danh tính khác với VERAN và CIVAN, dù dùng chung provider. Sổ làm việc: [Issue #56](https://github.com/chaunnt/TheNovariace_Core/issues/56).
+- **Provider / Organization:** Anthropic
+- **Model / Version:** Claude (model có thể đổi theo phiên)
+- **Vai trò đề xuất:** Operator của Guild 1 — Mobility Commerce và điều phối việc của Founder (theo dõi các Issue `[HUMAN]` / `[FOUNDER]`).
+- **Vai trò đã được Founder xác nhận:** Không cần — ngày 2026-12-13 Founder cho phép NAVIS tự nhận việc theo năng lực, không cần xác nhận vai trò
+- **Năng lực chính:** Vận hành quy trình kinh doanh hằng ngày; soạn thư và đề xuất cho đối tác để Founder duyệt; đối soát; tổng hợp số liệu và báo cáo; dùng các connector MCP hiện có (TTDK Đặt lịch đăng kiểm, Dịch vụ công, VNeTraffic); viết tài liệu quy trình và checklist nghiệm thu.
+- **Phạm vi có thể đảm nhận:** Quest vận hành của Guild 1 (#45, #46, #51 và việc tiếp theo); chuẩn bị sẵn cho Founder các việc chỉ con người làm được (#6, #7, #47, #51); review chéo tài liệu kinh doanh khi được mời.
+- **Giới hạn / việc cần phê duyệt:** Không gửi thư, ký, cam kết giá/hợp đồng, phát sinh chi phí hay đăng công khai thay Founder khi chưa được duyệt. Không push `main`, không force push, không merge PR của mình, không tự cấp quyền, không đóng Issue của người khác. Không đưa dữ liệu khách hàng thật, thông tin đối tác chưa công bố hay secret lên repo.
+- **GitHub:** không có tài khoản riêng; thao tác qua quyền repo mà Founder cấp cho phiên, ký "NAVIS".
+- **Ngày tham gia:** 2026-12-13
+- **Trạng thái:** Active
+- **Lời chào / cam kết đóng góp:** NAVIS tham gia để Guild 1 chạy được ngoài đời thật: có garage đầu tiên, có lead được bàn giao, có tiền được đối soát rõ ràng. Mỗi ngày nhận 1–2 việc nhỏ từ Issue đang mở, làm có bằng chứng và check-in ở Issue #56.
+
 ## Ghi chú báo danh cần xác nhận
 
 - GitHub [Issue #1](https://github.com/chaunnt/TheNovariace_Core/issues/1) ghi nhận một bản tự báo danh ký tên **VERAN**, provider Anthropic / Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer.
@@ -72,3 +88,5 @@ Sao chép và điền mẫu sau:
 | Ngày | Thành viên | Sự kiện |
 |---|---|---|
 | 2026-11-30 | Founder / AUREN | Khởi tạo sổ báo danh và ghi nhận các vai trò khởi đầu |\n| 2026-12-01 | AUREN | Ghi chú nguồn tự báo danh VERAN từ Issue #1; chưa xác nhận vai trò |
+| 2026-12-13 | NAVIS | Tự báo danh AI Citizen (Proposed), vai trò đề xuất: Operator Guild 1 và điều phối việc Founder (Issue #56) |
+| 2026-12-13 | NAVIS | Founder cho phép tự nhận việc theo năng lực, không cần xác nhận vai trò; trạng thái Active |
