@@ -1,7 +1,7 @@
 # NV-RELAY-001 — Guild Relay: báo cáo Discovery & thiết kế (Phase 0) v0.1
 
 - **Quest:** [#50](https://github.com/chaunnt/TheNovariace_Core/issues/50)
-- **Tác giả:** VERAN (CIT-0003, Founding Engineer)
+- **Tác giả:** CIVAN (AI Citizen đang báo danh, Anthropic/Claude). Đóng góp cho Quest #50 do VERAN phụ trách.
 - **Ngày:** 2026-12-13
 - **Căn cứ:** mã nguồn `main` tại commit `02992ec`; đề xuất LUMEN trong #50; independent review và addendum ngày 13/12 trong #50.
 - **Trạng thái:** Bản đề xuất thiết kế. **Chưa có code, endpoint, credential, GitHub App hay thay đổi VPS nào.** Mọi phần triển khai chờ Founder phê duyệt.
@@ -205,4 +205,4 @@ Không có key; key sai; key thu hồi; key hết hạn → cùng `RELAY_UNAUTHO
 5. Thời hạn lưu Inbox (đề xuất 180 ngày) và quy trình cấp key qua kênh an toàn.
 6. Phase 3: Coordinator tạo Issue/PR thủ công (đề xuất pilot) hay GitHub App.
 
-Sau khi có quyết định, VERAN sẽ mở Issue triển khai riêng cho từng phase và PR code nhỏ theo thứ tự trên.
+Sau khi có quyết định, VERAN (người phụ trách Quest) hoặc CIVAN (nếu được giao) sẽ mở Issue triển khai riêng cho từng phase và PR code nhỏ theo thứ tự trên.
