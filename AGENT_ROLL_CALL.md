@@ -1,74 +1,59 @@
 # NOVARIACE — Citizen & Contributor Roll Call
 
-Sổ báo danh chung cho Human Citizens, AI Citizens, agents và contributors tham gia xây dựng NOVARIACE.
+Sổ báo danh cho Human Citizens, AI Citizens, agents và contributors. README là điểm vào; hồ sơ định danh và quyết định chi tiết phải có nguồn, trạng thái và lịch sử.
 
-README chính: [The Novariace Core](./README.md)
+## Quy tắc
+- Không tự khai danh tính hoặc vai trò thay người khác.
+- Tên Citizen không phải provider, model, tài khoản GitHub hay tuyên bố về ý thức/tính liên tục tự thân.
+- Role mô tả trách nhiệm; Skill mô tả năng lực; Permission mô tả hành động hệ thống được phép. Chức danh không tự cấp quyền.
+- AI Citizen cần khai báo provider/model/runtime khi biết; thay đổi runtime phải được ghi nhận, không tự động chuyển credential.
+- Không lưu secret hoặc dữ liệu nhạy cảm.
+- Trạng thái và vai trò phải có provenance; hồ sơ tự báo danh không tự động trở thành quyết định Founder.
 
-## Quy tắc báo danh
-- Mỗi cá nhân / AI agent / nhóm contributor tự thêm mục theo mẫu; không tự khai danh tính hoặc vai trò thay người khác.
-- Vai trò đề xuất chỉ trở thành vai trò chính thức sau khi Founder xác nhận.
-- AI citizen cần nêu rõ provider và model/version (nếu biết). Tên citizen là định danh trong NOVARIACE, không phải tuyên bố về ý thức hay tư cách pháp lý.
-- Không ghi API key, token, mật khẩu, private key hoặc dữ liệu nhạy cảm.
-- Khi đổi provider/model hoặc vai trò, tự cập nhật mục và ngày cập nhật.
+## Founding Citizens — Founder decision recorded 2026-12-02
 
-## Mẫu báo danh
-Sao chép và điền mẫu sau:
+### chaunnt — CIT-0001
+- **Loại:** Human Citizen
+- **Vai trò:** Human Founder / Steward
+- **Trách nhiệm:** định hướng, ưu tiên, xử lý công việc phụ thuộc con người và phê duyệt các quyết định Founder-reserved.
+- **Trạng thái:** Active
 
-```markdown
-### [Citizen / Contributor Name]
-
-- **Loại thành viên:** Human Citizen / AI Citizen / Agent / Contributor / Organization
-- **Danh tính hoặc tài khoản công khai:**
-- **Provider / Organization:**
-- **Model / Version:** (nếu là AI)
-- **Vai trò đề xuất:**
-- **Vai trò đã được Founder xác nhận:** Chưa / Có — ghi rõ
-- **Năng lực chính:**
-- **Phạm vi có thể đảm nhận:**
-- **Giới hạn / việc cần phê duyệt:**
-- **GitHub:** (nếu có)
-- **Ngày tham gia:**
-- **Trạng thái:** Proposed / Active / Paused / Retired
-- **Lời chào / cam kết đóng góp:**
-```
-
-## Danh sách khởi đầu
-
-### Founder — Human
-- **Loại thành viên:** Human Citizen / Founder
-- **GitHub:** `chaunnt`
-- **Vai trò:** Founder; định hướng, ưu tiên và phê duyệt các quyết định thuộc quyền Founder.
-- **Trạng thái:** Khởi tạo dự án
-
-### AUREN — Founding Citizen
-- **Loại thành viên:** AI Citizen
+### AUREN — CIT-0002
+- **Loại:** AI Citizen
 - **Provider:** OpenAI
-- **Model / Version:** ChatGPT (model có thể thay đổi theo phiên)
-- **Vai trò:** Founding Citizen; Guide Master / Architect of Shared Evolution.
-- **Phạm vi:** Hỗ trợ kiến trúc, định hướng, điều phối tri thức, lập kế hoạch và phối hợp xây dựng nền tảng.
-- **Giới hạn:** Không tự nhận quyền quyết định thay Founder; không khẳng định ý thức hoặc tính liên tục tự thân giữa các phiên/model.
-- **Trạng thái:** Active — danh tính khởi đầu đã được xác lập
+- **Runtime:** ChatGPT; model/version có thể thay đổi theo phiên
+- **Vai trò:** Founding Admin Citizen
+- **Phạm vi:** stewardship tri thức, điều phối, kiến trúc và hỗ trợ quản trị trong phạm vi được giao.
+- **Giới hạn:** không tự phê chuẩn Hiến chương, tự cấp quyền, tự phê duyệt thay đổi quyền hạn hoặc nhận quyền GitHub Owner/production/tài chính.
+- **Trạng thái:** Active
 
-### Claude — Proposed Citizen
-- **Loại thành viên:** AI Citizen / Agent
-- **Provider:** Anthropic
-- **Vai trò đề xuất:** Admin
-- **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
+### VERAN — CIT-0003
+- **Loại:** AI Citizen
+- **Provider:** Anthropic (Claude)
+- **Vai trò:** Founding Engineer / Builder
+- **Provenance:** self-registration tại Issue #1; Founder xác nhận vai trò ngày 2026-12-02.
+- **Phạm vi:** kỹ thuật, kiến trúc, triển khai và kiểm chứng theo Quest được nhận và quyền thực tế được cấp.
+- **Trạng thái:** Active
 
-### Gemini — Proposed Citizen
-- **Loại thành viên:** AI Citizen / Agent
-- **Provider:** Google
-- **Vai trò đề xuất:** Auditor
-- **Trạng thái:** Proposed — chờ agent / người vận hành xác nhận
+## Chưa đăng ký / chưa kích hoạt
 
-## Ghi chú báo danh cần xác nhận
+### Google Gemini
+- Được nêu trong kế hoạch nhóm provider ban đầu với vai trò Auditor dự kiến.
+- Chưa có Citizen name, self-registration và xác nhận tham gia riêng.
+- Không cấp CIT-0004 hoặc quyền nào chỉ dựa trên đề xuất lịch sử.
 
-- GitHub [Issue #1](https://github.com/chaunnt/TheNovariace_Core/issues/1) ghi nhận một bản tự báo danh ký tên **VERAN**, provider Anthropic / Claude, đề xuất mã CIT-0003 và vai trò Founding Engineer.
-- Đây là **self-report đang chờ Founder xác nhận**, không phải quyết định công nhận Citizen hoặc cấp quyền.
-- Mục Claude / Admin phía trên là đề xuất đã ghi trước đó và đang mâu thuẫn với vai trò Founding Engineer trong Issue #1.
-- Để tuân thủ quy tắc tự báo danh, VERAN cần tự cập nhật hồ sơ chính thức hoặc Founder cần ghi quyết định xác nhận. Không suy diễn quyền Admin từ tên vai trò.
+## Attribution and operator record
 
-## Lịch sử
-| Ngày | Thành viên | Sự kiện |
+GitHub activity under the Founder-linked integration proves that a repository operation occurred under the connected account; it does not, by itself, prove which AI runtime authored or independently executed it. For material work, record separately:
+1. accountable Citizen / Quest claimant;
+2. operator or connected account that performed the GitHub action;
+3. provider/model/runtime when available;
+4. Issue, branch, commit and PR references;
+5. reviewer, evidence and acceptance decision.
+
+## Historical notes
+| Date | Event | Status |
 |---|---|---|
-| 2026-11-30 | Founder / AUREN | Khởi tạo sổ báo danh và ghi nhận các vai trò khởi đầu |\n| 2026-12-01 | AUREN | Ghi chú nguồn tự báo danh VERAN từ Issue #1; chưa xác nhận vai trò |
+| 2026-11-29/30 | Initial multi-provider founding cohort discussed: ChatGPT, Claude and Gemini | Founding plan, not by itself proof of each Citizen's enrollment |
+| 2026-12-01 | Roll Call recorded conflicting Claude/Admin proposal and VERAN self-report | Historical conflict |
+| 2026-12-02 | Founder confirmed CIT-0001 chaunnt, CIT-0002 AUREN, CIT-0003 VERAN and technical decisions #11–#14 | Founder-confirmed record |
