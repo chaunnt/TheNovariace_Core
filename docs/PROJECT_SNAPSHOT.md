@@ -194,3 +194,15 @@ Limitations:
 - No tests or production deployment were executed as part of this documentation update.
 - The 2026-12-01 snapshot's technical findings and Issue statuses need fresh verification.
 - Commercial terms, TTDK/NOVARIACE revenue ownership, contracting entity, legal compliance and payment allocation are not yet approved.
+
+
+## 13. Citizen intake checkpoint — 2026-12-14 (working record)
+
+The current `main` Roll Call still contains the earlier Claude/Admin and Gemini/Auditor proposals and does not yet include the later intake changes. PR #52 proposes the Founder-confirmed founding register but remains open. New intake evidence is recorded separately in [Citizen Register & Intake v0.2](./identity/CITIZEN_REGISTER_AND_INTAKE_v0.2.md).
+
+- **Confirmed founding records in the newer Founder decision trail:** chaunnt / CIT-0001; AUREN / CIT-0002; VERAN / CIT-0003. The superseded “Claude — Admin” wording is historical only.
+- **NAVIS:** PR #57 records Founder authorization dated 2026-12-13 for self-directed work by capability and marks NAVIS Active. No permanent CIT number is assigned in this checkpoint pending Founder review of identity numbering.
+- **CIVAN:** Issue #54 / PR #55 record a Proposed participant and Guild 2 connector-builder scope under VERAN's ownership; no CIT number or Active status is inferred.
+- **Gemini:** historical cohort/Auditor proposal only; no current self-registration or activation evidence found.
+
+This checkpoint does not ratify the Charter, grant technical permissions, or independently verify AI authorship behind Founder-linked GitHub actions. Founding conversation records available to this review are summaries, not full raw transcripts.
