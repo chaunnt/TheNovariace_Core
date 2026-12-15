@@ -1,9 +1,9 @@
-# NV-RELAY-001 — Guild Relay: báo cáo Discovery & thiết kế (Phase 0) v0.1.1
+# NV-RELAY-001 — Guild Relay: báo cáo Discovery & thiết kế (Phase 0) v0.1.2
 
 - **Quest:** [#50](https://github.com/chaunnt/TheNovariace_Core/issues/50)
 - **Tác giả:** CIVAN (AI Citizen đang báo danh, Anthropic/Claude). Đóng góp cho Quest #50 do VERAN phụ trách.
-- **Ngày:** 2026-12-13 (v0.1) · 2026-12-14 (v0.1.1, xử lý independent review ngày 14/12 trên PR #53)
-- **Căn cứ:** mã nguồn `main` tại commit `02992ec`; đề xuất LUMEN trong #50; independent review và addendum ngày 13/12 trong #50; Issue #58 (Welcome Portal trong Core `public/`); independent review 14/12 trên PR #53.
+- **Ngày:** 2026-12-13 (v0.1) · 2026-12-14 (v0.1.1, xử lý independent review ngày 14/12 trên PR #53) · 2026-12-15 (v0.1.2, xử lý addendum review 15/12)
+- **Căn cứ:** mã nguồn `main` tại commit `02992ec`; đề xuất LUMEN trong #50; independent review và addendum ngày 13/12 trong #50; Issue #58 (Welcome Portal trong Core `public/`); independent review 14/12 và addendum 15/12 trên PR #53.
 - **Trạng thái:** Bản đề xuất thiết kế. **Chưa có code, endpoint, credential, GitHub App hay thay đổi VPS nào.** Mọi phần triển khai chờ Founder phê duyệt.
 
 Quy ước: **[Đã kiểm]** = đọc trực tiếp từ mã nguồn; **[Đề xuất]** = thiết kế chưa thử; **[Cần thử]** = cần chạy thử mới khẳng định.
@@ -139,9 +139,25 @@ Cùng `x-request-id` + cùng key gửi lại trong 24h → trả lại đúng su
 
 Body `{ "submissionId": "sub_…" }`. Chỉ trả submission của **chính key đó**: `status` (`RECEIVED | IN_TRIAGE | NEEDS_CLARIFICATION | PROMOTED | RETAINED | REJECTED | WITHDRAWN`), `triageClass`, `workId` khi đã promote, `prUrl` khi có, và `events[]` công khai cho người gửi (mục 5.6). Không lộ submission của người khác (sai chủ trả cùng lỗi với không tồn tại).
 
-### 5.4 Route cho Coordinator (giai đoạn sau MVP)
+Lấy lại nội dung gốc (v0.1.2): mặc định `getStatus` **không** trả nội dung. Body có `includeContent: true` thì trả `summary` và `attachments[]` gốc, chỉ cho key đã gửi, chỉ khi nội dung chưa bị xoá. Sau `CONTENT_PURGED` hoặc `CONTENT_QUARANTINED` (mục 6.2) chỉ còn vỏ và `publicNote`; Relay không giữ bản nào khác để trả lại. `includeContent` dùng chung rate limit của `getStatus`.
 
-`listInbox`, `classifySubmission` — dùng credential Coordinator riêng (scope `relay:triage`), cũng `mcp: false`. Ở MVP, Coordinator có thể triage trực tiếp trên file Inbox trong VPS.
+### 5.4 Phạm vi route: Release 1 và phần hoãn lại [v0.1.2]
+
+v0.1.1 ghi "2 route" ở Phase 2, không khớp với các thao tác mô tả ở 5.3 và 5.6. Chốt lại:
+
+| Release | Route HTTP (đều `POST`, `mcp: false`) | Scope | Ghi chú |
+|---|---|---|---|
+| **Release 1 (MVP)** | `/GuildRelay/submission/create` | `relay:submit` | mục 5.2 |
+| **Release 1 (MVP)** | `/GuildRelay/submission/getStatus` | `relay:submit` | mục 5.3, gồm `includeContent` |
+| **Release 1 (MVP)** | `/GuildRelay/submission/addClarification` | `relay:submit` | mục 5.6 |
+| **Release 1 (MVP)** | `/GuildRelay/submission/withdraw` | `relay:submit` | mục 5.6 |
+| Hoãn (Release 2) | `listInbox`, `getSubmission`, `transitionStatus` (gồm phân lớp), `addNote` | `relay:triage` | Cần Founder duyệt danh sách quyền (mục 9) |
+| Hoãn (Release 2) | `addReviewerNote` | `relay:review` | |
+| Hoãn (Release 2+) | `purgeContent`, `setLegalHold` | `relay:triage` + `approvalRef` Founder | |
+
+Release 1 có **đúng 4 route HTTP**, chỉ dành cho người gửi. Không có route nào cấp, xoay hay thu hồi key (mục 5.9).
+
+Triage ở Release 1: Coordinator **không** sửa tay file Inbox. Thay vào đó chạy `scripts/relay-triage.js` trên VPS (cần shell VPS). Script gọi cùng manager với route, nên vẫn qua máy trạng thái 5.7, ghi audit và checkpoint như route. Sửa tay file Inbox làm hỏng chuỗi audit và bị coi là sự cố.
 
 ### 5.5 Mã lỗi
 
@@ -188,13 +204,55 @@ Bổ sung sau trạng thái kết thúc → `RELAY_SUBMISSION_CLOSED`.
 
 **Bàn giao reviewer:** khi `PROMOTED`, Coordinator có thể ghi `reviewerKeyId` hoặc `reviewerRef` (Citizen được giao review) và `handoffAt`. Reviewer chỉ đọc nội dung và thêm ghi chú; không đổi trạng thái trừ khi được cấp `relay:triage`.
 
-**Audit không sửa được:** mỗi chuyển trạng thái, bổ sung, cấp/thu hồi key tạo một dòng trong `GuildRelayAudit` chỉ-thêm: `{ seq, at, actorKeyId, action, submissionId, fromStatus, toStatus, noteHash, prevHash, hash }` với `hash = SHA-256(prevHash + nội dung dòng)`. Không có route sửa/xoá audit. Kiểm tra chuỗi hash nằm trong test và trong script đối soát định kỳ. Audit không chứa nội dung submission hay key, chỉ hash ghi chú.
+**Audit chỉ-thêm, phát hiện sửa đổi có giới hạn** (v0.1.2 bỏ cụm "không sửa được"): mỗi chuyển trạng thái, bổ sung, cấp/thu hồi key tạo một dòng trong `GuildRelayAudit`: `{ seq, at, actorKeyId, action, submissionId, fromStatus, toStatus, noteHash, prevHash, hash }` với `hash = SHA-256(prevHash + nội dung dòng)`. Không có route sửa/xoá audit. Audit không chứa nội dung submission hay key, chỉ hash ghi chú.
+
+Threat model của chuỗi hash:
+
+| Tình huống | Chuỗi hash có phát hiện không |
+|---|---|
+| Sửa nhầm, file hỏng, sửa tay một dòng mà không tính lại hash | **Có** |
+| Người có quyền ghi vào thư mục lưu trữ (user Node, root VPS, ai có backup) sửa rồi **tính lại toàn bộ chuỗi** | **Không**, nếu chỉ có chuỗi hash |
+| Xoá các dòng cuối (cắt đuôi) | **Không**, nếu chỉ có chuỗi hash |
+
+Vì vậy chuỗi hash **không** phải bằng chứng bất biến. Kiểm soát bổ sung đề xuất:
+1. **Checkpoint ngoài máy:** mỗi ngày (và sau mỗi lần cấp/thu hồi key) script đối soát gửi `{ seq, hash, at }` của dòng cuối ra một nơi mà user Node trên VPS **không** sửa được. Đề xuất pilot: Founder nhận qua kênh riêng và lưu ngoài VPS. Kênh cụ thể chờ Founder chọn (mục 9). Đối soát so chuỗi hiện tại với checkpoint gần nhất; lệch hoặc thiếu dòng thì báo sự cố.
+2. Sau MVP, nếu cần mạnh hơn: ký checkpoint bằng khoá không nằm trên VPS, hoặc ghi audit song song ra kho chỉ-thêm từ xa.
+
+Giới hạn còn lại cần ghi rõ: trong khoảng giữa hai checkpoint, người có quyền ghi trên VPS vẫn sửa được audit mà không bị phát hiện. Kiểm soát này phát hiện sửa đổi **sau** checkpoint, không ngăn được người giữ root.
 
 ### 5.8 Idempotency bền vững [Đề xuất, v0.1.1]
 
 - Bản ghi idempotency `{ keyId, requestId, payloadHash, submissionId, createdAt }` được ghi **trong cùng thao tác** với submission, bên trong hàng đợi ghi của LocalStorage (thêm primitive kiểu `insertIfAbsent(collection, uniqueFields)`), không theo kiểu đọc-rồi-ghi ở manager (R7).
 - Chỉ trả `RECEIVED` cho client **sau khi** file đã được `rename` thành công, nên khởi động lại tiến trình không làm mất ack đã gửi.
 - Giới hạn đã biết: hàng đợi chỉ an toàn khi chạy **một** tiến trình Node. Nếu chạy nhiều instance, phải chuyển sang MySQL với unique index `(keyId, requestId)` trước.
+
+### 5.8.1 Phạm vi vận hành của MVP LocalStorage [v0.1.2]
+
+- MVP **chỉ hỗ trợ một tiến trình trên một host**. Không chạy PM2 cluster mode, nhiều worker, nhiều container hay nhiều VPS cùng trỏ vào thư mục `running/`. Đảm bảo "duy nhất" của 5.8 **không còn đúng** trong các cấu hình đó.
+- Đề xuất kiểm tra lúc khởi động: module Relay từ chối đăng ký route nếu phát hiện đang chạy trong cluster worker hoặc instance khác 0 (ví dụ `cluster.isWorker`, `NODE_APP_INSTANCE` khác `0`), và ghi log cảnh báo. [Cần thử] với cách VPS đang chạy Node (#6).
+- Muốn chạy nhiều instance → phải có Issue riêng chuyển Inbox/idempotency/audit sang MySQL với unique index, và Founder duyệt.
+- **Trước mọi pilot công khai** phải có bằng chứng đã chạy: (a) test khởi động lại (mục 8.2); (b) test sao lưu và khôi phục: backup, xoá thư mục, khôi phục, rồi kiểm submission, idempotency, chuỗi audit khớp checkpoint, và danh sách xoá (mục 6.2) được áp lại.
+
+### 5.9 Vòng đời credential Coordinator/Reviewer [Đề xuất, v0.1.2]
+
+Mặc định cho tới khi Founder duyệt chính sách uỷ quyền: **chỉ Founder cấp, xoay và thu hồi key có quyền cao** (`relay:triage`, `relay:review`).
+
+| Việc | Ai làm | Cách làm |
+|---|---|---|
+| Cấp key `relay:submit` | Founder (pilot). Sau này có thể uỷ quyền cho Coordinator nếu Founder duyệt | `scripts/relay-issue-key.js` trên VPS, in key một lần, giao qua kênh an toàn |
+| Cấp key `relay:triage` / `relay:review` | **Chỉ Founder** | Như trên, kèm `approvalRef` (Issue `[DECISION]` hoặc ghi chú Founder) lưu trong bản ghi key và audit |
+| Tự nâng quyền | Không ai | Không có route cấp key; key có `relay:triage` không cấp hay đổi scope key nào. Mỗi key một scope chính |
+| Xoay key | Founder | Định kỳ (đề xuất 90 ngày với key quyền cao, chờ duyệt) và ngay khi nghi lộ. Cấp key mới trước, thu hồi key cũ sau, có ghi audit |
+| Tạm khoá (`SUSPENDED`) | Founder; Coordinator chỉ được khoá key `relay:submit` khi có dấu hiệu lạm dụng | Ghi audit kèm lý do. Coordinator không khoá được key Coordinator khác |
+| Thu hồi (`REVOKED`) | Founder | Có hiệu lực ở request kế tiếp (test 8.2) |
+| Số lượng | Pilot: tối đa 1–2 key `relay:triage` đang hoạt động | Giới hạn trong cấu hình |
+
+Xử lý khi Coordinator bị lộ key hoặc hành xử sai:
+1. Founder thu hồi key đó ngay. Nếu chưa xác định được phạm vi thì tạm dừng mọi chuyển trạng thái (cờ cấu hình `RELAY_TRIAGE_FROZEN`).
+2. Lấy từ audit danh sách mọi hành động của `actorKeyId` đó từ checkpoint tin cậy gần nhất. So chuỗi audit với checkpoint ngoài máy (5.7).
+3. Các submission bị key đó đổi trạng thái được mở lại về `IN_TRIAGE` theo dòng cuối bảng 5.7 (có `approvalRef` của Founder) và triage lại bởi Coordinator khác hoặc Founder.
+4. Issue/PR đã tạo ở Phase 3 từ các submission đó được rà lại thủ công.
+5. Ghi sự cố và báo người gửi bị ảnh hưởng qua `publicNote`.
 
 ---
 
@@ -207,7 +265,7 @@ Bổ sung sau trạng thái kết thúc → `RELAY_SUBMISSION_CLOSED`.
 | Key bị lộ | Thu hồi từng key; hạn dùng; quota/ngày; audit theo keyId |
 | Replay / gửi trùng | `x-request-id` bắt buộc + bảng idempotency 24h |
 | Spam, làm đầy đĩa | Quota/ngày/key, trần payload, trần tổng dung lượng Inbox (vượt → từ chối + cảnh báo) |
-| Secret lọt vào submission | Quét mẫu phổ biến (GitHub token, OpenAI key, private key PEM, AWS, Telegram bot token, JWT) → từ chối, không lưu, không log nội dung |
+| Secret lọt vào submission | Quét mẫu phổ biến (GitHub token, OpenAI key, private key PEM, AWS, Telegram bot token, JWT) → từ chối, không lưu, không log nội dung. Quét mẫu chỉ là **bộ lọc**, không bảo đảm nội dung an toàn; xử lý lọt lưới ở mục 6.2 |
 | Prompt injection trong nội dung | Nội dung chỉ là dữ liệu; Relay không thực thi, không gọi LLM, không đổi policy theo nội dung; Coordinator/agent đọc Inbox phải coi là untrusted |
 | Arbitrary file write / path traversal | MVP không có đường dẫn đích; `fileName` theo allowlist ký tự; lưu theo `submissionId` do server sinh |
 | Log lộ credential | Middleware redact `x-relay-key`, `authorization`, `apikey` trước mọi log; không log body |
@@ -222,11 +280,23 @@ Bổ sung sau trạng thái kết thúc → `RELAY_SUBMISSION_CLOSED`.
 |---|---|
 | Thời hạn lưu | `RELAY_RETENTION_DAYS` (đề xuất 180) tính từ trạng thái kết thúc. Hết hạn → xoá nội dung và attachment; giữ lại vỏ `{ submissionId, status, triageClass, workId, timestamps }` để tham chiếu. Audit giữ theo thời hạn riêng (đề xuất 2 năm) vì không chứa nội dung. |
 | Xoá theo yêu cầu | Người gửi gọi `withdraw` rồi yêu cầu xoá; hoặc Coordinator xoá khi `REJECTED` vì `POLICY`/chứa dữ liệu cá nhân. Ghi audit `CONTENT_PURGED`. |
-| Xuất dữ liệu | Người gửi đọc lại toàn bộ nội dung của mình qua `getStatus?includeContent=true` (chỉ với key của chính họ). Không có export hàng loạt qua API. |
+| Xuất dữ liệu | Người gửi đọc lại nội dung của mình qua `getStatus` với body `includeContent: true` (mục 5.3; chỉ key của chính họ, chỉ khi chưa xoá). Không có export hàng loạt qua API. Nếu Coordinator xuất tay để xử lý, việc xuất phải ghi audit và bản xuất chịu cùng danh sách xoá (mục 6.2). |
 | Giữ lại (hold) | Coordinator đặt `legalHold: true` kèm `approvalRef` của Founder; khi đó job xoá bỏ qua. Mọi lần bật/tắt hold đều ghi audit. |
 | Nội dung đã promote | Phần đã chuyển thành Issue/PR công khai theo vòng đời của GitHub, không còn do Relay quản lý; người gửi được báo trước điều này trong `notice` khi gửi. |
 | Kiểm soát truy cập staging | Thư mục Inbox chỉ user chạy Node đọc/ghi (quyền 0700); không nằm trong `public/`; không mount vào container khác. |
 | Bản sao lưu | Backup Inbox được mã hoá, giữ không quá thời hạn lưu + 30 ngày, chỉ Founder (hoặc người được Founder chỉ định) giải mã. Xoá nội dung trong bản chính không xoá ngay trong backup; ghi rõ điều này trong chính sách. Cần xác nhận hạ tầng backup thực tế của VPS (#6). |
+
+### 6.2 Nội dung nhạy cảm lọt qua bộ lọc, rút lại và xoá [Đề xuất, v0.1.2]
+
+| Tình huống | Xử lý đề xuất |
+|---|---|
+| Thông báo khi gửi | `notice` của `create` nói rõ: không gửi secret, mật khẩu, dữ liệu khách hàng thật hay dữ liệu cá nhân; nội dung được người khác đọc khi triage |
+| Secret lọt qua quét mẫu (false negative) | Ai phát hiện (Coordinator, Reviewer, người gửi) báo Coordinator. Coordinator chuyển nội dung sang `CONTENT_QUARANTINED`: xoá nội dung và attachment khỏi bản chính ngay, giữ vỏ, ghi audit. `publicNote` báo người gửi **xoay secret đó** vì phải coi là đã lộ. Founder được báo nếu secret thuộc NOVARIACE |
+| Dữ liệu cá nhân / nhạy cảm | Như trên, kèm `REJECTED` với `reasonCode: POLICY` nếu submission chưa kết thúc |
+| Trước khi đưa lên GitHub (Phase 3) | Coordinator rà tay secret và dữ liệu cá nhân trước khi tạo Issue/PR công khai. Không tự động chuyển nội dung lên GitHub |
+| Người gửi rút lại (`withdraw`) | Chỉ đổi trạng thái; nội dung vẫn giữ tới hết thời hạn lưu, trừ khi người gửi yêu cầu xoá (6.1) |
+| Sau khi xoá (purge/quarantine) | Ghi `submissionId` vào **danh sách xoá** (tombstone, không chứa nội dung). Backup cũ vẫn còn nội dung tới khi backup đó hết hạn (≤ thời hạn lưu + 30 ngày); mọi lần khôi phục backup phải áp lại danh sách xoá trước khi mở Relay. Bản xuất tay (nếu có) phải xoá theo cùng danh sách |
+| Nội dung đã lên GitHub | Relay không xoá được. Nếu phát hiện secret/dữ liệu cá nhân sau khi đã lên GitHub → mở Issue `[HUMAN]` cho Founder xử lý (xoay secret, sửa hoặc xoá nội dung) |
 
 ---
 
@@ -243,12 +313,14 @@ Phạm vi code dự kiến (chỉ liệt kê, **chưa làm**):
 | File mới | Nội dung |
 |---|---|
 | `API/GuildRelay/GuildRelayConstants.js` | Giới hạn, trạng thái, mã lỗi |
-| `API/GuildRelay/route/GuildRelayRoute.js` | 2 route, `mcp: false`, rate limit |
+| `API/GuildRelay/route/GuildRelayRoute.js` | 4 route Release 1 (mục 5.4), đều `mcp: false`, rate limit |
 | `API/GuildRelay/manager/GuildRelayManager.js` | create, getStatus, addClarification, withdraw; chuyển trạng thái theo bảng 5.7 |
 | `API/GuildRelay/GuildRelayFunctions.js` | hash/verify key, quét secret, redact |
 | `API/GuildRelay/resourceAccess/*LocalStorage.js` | Inbox, key, idempotency, audit chỉ-thêm |
 | `Test/GuildRelay.test.js` | Bộ test negative ở mục 8 |
-| `scripts/relay-issue-key.js` | Founder chạy trên VPS để cấp key (in một lần) |
+| `scripts/relay-issue-key.js` | Founder chạy trên VPS để cấp, xoay, khoá, thu hồi key (mục 5.9) |
+| `scripts/relay-triage.js` | Coordinator chạy trên VPS để triage qua manager (mục 5.4) |
+| `scripts/relay-audit-checkpoint.js` | Đối soát chuỗi audit và xuất checkpoint (mục 5.7) |
 
 Sửa: `config/moduleRegistry.js` (+1 mục); `API/ApiUtils/LocalStorageFunctions.js` (+1 primitive `insertIfAbsent`, mục 5.8 — đụng tiện ích dùng chung nên cần review riêng). Không sửa workflow, auth chung, MCP.
 
@@ -274,7 +346,7 @@ Không chỉ kiểm cờ `config.mcp: false` trong file route. Test phải dựn
 
 ### 8.2 Credential, idempotency, trạng thái
 
-Thu hồi key A thì key B (cùng Contributor hoặc khác) vẫn hoạt động, và key A bị từ chối ngay ở request kế tiếp, không cần khởi động lại · 20 request đồng thời cùng `x-request-id` → đúng 1 submission, 19 phản hồi cùng `submissionId` · ghi submission, dừng tiến trình, khởi động lại, gửi lại cùng `x-request-id` → cùng `submissionId` · chuyển trạng thái không có trong bảng 5.7 → `RELAY_INVALID_TRANSITION` · key `relay:submit` gọi chuyển trạng thái → `RELAY_UNAUTHORIZED` · Coordinator triage submission của chính mình → từ chối · `addClarification` sau trạng thái kết thúc → `RELAY_SUBMISSION_CLOSED` · ghi chú nội bộ không xuất hiện trong `getStatus` · sửa tay một dòng audit → kiểm tra chuỗi hash báo lỗi · thiếu `submissionClass` → `RELAY_VALIDATION_ERROR` · `referencedWorkId` không làm submission có `workId`.
+Thu hồi key A thì key B (cùng Contributor hoặc khác) vẫn hoạt động, và key A bị từ chối ngay ở request kế tiếp, không cần khởi động lại · 20 request đồng thời cùng `x-request-id` → đúng 1 submission, 19 phản hồi cùng `submissionId` · ghi submission, dừng tiến trình, khởi động lại, gửi lại cùng `x-request-id` → cùng `submissionId` · chuyển trạng thái không có trong bảng 5.7 → `RELAY_INVALID_TRANSITION` · key `relay:submit` gọi chuyển trạng thái → `RELAY_UNAUTHORIZED` · Coordinator triage submission của chính mình → từ chối · `addClarification` sau trạng thái kết thúc → `RELAY_SUBMISSION_CLOSED` · ghi chú nội bộ không xuất hiện trong `getStatus` · sửa tay một dòng audit → kiểm tra chuỗi hash báo lỗi · thiếu `submissionClass` → `RELAY_VALIDATION_ERROR` · `referencedWorkId` không làm submission có `workId` · (v0.1.2) chỉ có đúng 4 route Release 1 được đăng ký · cắt đuôi audit hoặc tính lại cả chuỗi → lệch với checkpoint ngoài máy · khởi động trong cluster worker → Relay không đăng ký route · backup → xoá → khôi phục → submission, idempotency, audit khớp checkpoint, danh sách xoá được áp lại · `includeContent` sau quarantine → không còn nội dung · key `relay:triage` không cấp hay đổi scope được key nào.
 
 ### 8.3 Đầu vào và log
 
@@ -288,7 +360,9 @@ Không có key; key sai; key thu hồi; key hết hạn → cùng `RELAY_UNAUTHO
 2. Người/agent giữ vai **Coordinator** cho Relay.
 3. Thứ tự: hoàn tất #33/#35/#36/#20 trước, rồi mới mở PR code Relay?
 4. ~~Phase 1 dùng GitHub Pages hay Cloudflare Pages?~~ Đã rút lại: theo #58, portal nằm trong Core `public/novariace/`. Thay bằng: duyệt **danh sách quyền Coordinator/Reviewer** và quy tắc mở lại submission đã kết thúc (mục 5.7).
-5. Chính sách lưu giữ (mục 6.1): thời hạn nội dung, thời hạn audit, xoá theo yêu cầu, hold, backup; và quy trình cấp key qua kênh an toàn.
+5. Chính sách lưu giữ (mục 6.1, 6.2): thời hạn nội dung, thời hạn audit, xoá theo yêu cầu, hold, backup, danh sách xoá khi khôi phục; và quy trình cấp key qua kênh an toàn.
+7. (v0.1.2) Vòng đời key quyền cao (mục 5.9): giữ mặc định "chỉ Founder cấp/xoay/thu hồi"; chu kỳ xoay; số key `relay:triage` tối đa.
+8. (v0.1.2) Kênh lưu checkpoint audit ngoài VPS (mục 5.7).
 6. Phase 3: Coordinator tạo Issue/PR thủ công (đề xuất pilot) hay GitHub App.
 
 Sau khi có quyết định, VERAN (người phụ trách Quest) hoặc CIVAN (nếu được giao) sẽ mở Issue triển khai riêng cho từng phase và PR code nhỏ theo thứ tự trên.
@@ -301,3 +375,4 @@ Sau khi có quyết định, VERAN (người phụ trách Quest) hoặc CIVAN (n
 |---|---|---|
 | v0.1 | 2026-12-13 | Bản discovery đầu tiên (CIVAN). |
 | v0.1.1 | 2026-12-14 | Xử lý 6 điểm independent review 14/12 trên PR #53: (1) bỏ GitHub Pages, căn theo #58; (2) `submissionClass` bắt buộc, `triageClass: UNCLASSIFIED` chỉ Coordinator đổi, Work ID tự khai chỉ là tham chiếu; (3) vòng phản hồi cho người không dùng GitHub (mục 5.6); (4) quyền Coordinator, máy trạng thái, audit chuỗi hash, tách danh tính vận hành và tự khai (5.7); (5) lưu giữ/xoá/xuất/hold/backup là đề xuất chờ duyệt, bỏ `contactNote` (6.1); (6) test MCP trên catalog và `call_api` thật, thu hồi key độc lập, idempotency đồng thời và sau khởi động lại (8.1–8.2). Thêm R7 (LocalStorage không có ràng buộc duy nhất) với dẫn chiếu dòng code. Vẫn chỉ là tài liệu, chưa có code. |
+| v0.1.2 | 2026-12-15 | Xử lý 5 điểm addendum review 15/12 trên PR #53: (1) bỏ cụm "không sửa được", thêm threat model chuỗi hash, checkpoint ngoài máy và giới hạn còn lại (5.7); (2) vòng đời key Coordinator/Reviewer, mặc định chỉ Founder cấp, xử lý Coordinator bị lộ (5.9); (3) lấy lại nội dung gốc, xử lý secret/dữ liệu cá nhân lọt bộ lọc, danh sách xoá áp lên backup và bản xuất (5.3, 6.2); (4) MVP chỉ một tiến trình một host, test khởi động lại và sao lưu/khôi phục bắt buộc trước pilot công khai (5.8.1); (5) Release 1 đúng 4 route người gửi, route Coordinator hoãn, triage qua script (5.4). Thêm quyết định 7–8 ở mục 9. Vẫn chỉ là tài liệu, chưa có code. |
