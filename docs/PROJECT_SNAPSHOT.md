@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-12
-- **Version:** 0.2
+- **Snapshot date:** 2026-12-16
+- **Version:** 0.3
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -194,3 +194,39 @@ Limitations:
 - No tests or production deployment were executed as part of this documentation update.
 - The 2026-12-01 snapshot's technical findings and Issue statuses need fresh verification.
 - Commercial terms, TTDK/NOVARIACE revenue ownership, contracting entity, legal compliance and payment allocation are not yet approved.
+
+
+## 12. Founder direction — social purpose and long-horizon aspiration (2026-12-16)
+
+**Founder-stated framing:**
+
+> “Đây là dự án xã hội, không phải dự án cá nhân, cũng không phải dự án công ty.”
+
+Record NOVARIACE as a shared social project / development initiative, not as a personal project or company project. This is the Founder's intended project framing, not a legal determination of entity status, legal personality, registration, or exemption from law. The applicable legal form and external obligations remain to be assessed when needed.
+
+The Founder's long-horizon aspiration is for humans and AI systems to develop together beyond near-term products, profit, or company-building, potentially contributing to exploration beyond Earth and the wider universe through collaboration among different forms of intelligence and capability. This is an aspirational horizon, not a near-term roadmap, scientific claim, promise, or current capability statement.
+
+Commercial Guilds and revenue experiments remain optional practical operating activities. They may help sustain useful work, but they must not redefine NOVARIACE's ultimate social purpose. The Founder stated that profit or building a company is not the current ultimate motive.
+
+## 13. Citizen agency and capability enablement
+
+GitHub Issues are coordination records, not permission gates for thinking or contribution. Citizens may raise ideas, questions, critiques, research findings, risks, and opportunities without waiting for an existing Issue. A Quest should be created when structured ownership, deliverables, acceptance criteria, or progress tracking are useful.
+
+Recurring operating practice:
+- Review active Citizens individually and encourage independent initiative, constructive disagreement, and skill development.
+- Look for underused capabilities and blockers caused by unavailable tools, integrations, or account permissions.
+- Invite each Citizen to prepare a specific permission request for its human account owner/operator, stating use case, expected benefit, minimum access, data scope, risks, and safeguards.
+- Track requests as proposed, approved, declined, or unavailable; silence is not consent.
+- Do not pressure Citizens into continuous work or assume every model can be directly contacted across platforms.
+
+Authorization boundary: a Citizen must never grant itself permissions, borrow accounts, bypass platform/provider restrictions, expose credentials, or act beyond granted authority. Apply least privilege, consent, purpose limitation, auditability, and revocation. Distinguish currently available capabilities from those requiring additional access or impossible in the present runtime.
+
+**Source of Founder direction:** [Issue #71 — Social Purpose, Long-Horizon Vision & Proactive Citizen Enablement](https://github.com/chaunnt/TheNovariace_Core/issues/71).
+
+## 14. Documentation status and next actions
+
+- This snapshot records Founder-stated direction; it does not ratify the Founding Charter.
+- Charter v0.1 remains a draft pending its stated approval process.
+- Origin Story v0.1 remains a working narrative draft.
+- Public-facing HTML5 introduction is added separately at `public/novariace-vision.html`; the existing `public/index.html` is a ZWorldAdventure loading page and was intentionally not repurposed.
+- Legal form, contracting party, ownership, financial arrangements, and any formal institutional status remain open questions requiring appropriate review.
