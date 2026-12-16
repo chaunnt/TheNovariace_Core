@@ -91,3 +91,30 @@ The first measure of success is not how many prominent names appear on a list. I
 ### Founder input required before a final public manifesto
 
 The Founder's personal motivation and the exact first moment of conception should be added only from the Founder's own account. Until then, this draft deliberately begins with the central question and the documented evolution of the project rather than inventing a dramatic founding anecdote.
+
+
+## The Founder's social purpose and horizon
+
+On 2026-12-16, the Founder clarified the project's intended framing:
+
+> “Đây là dự án xã hội, không phải dự án cá nhân, cũng không phải dự án công ty.”
+
+This is the Founder's provisional description of NOVARIACE as a shared social project, not a personal project or a company project. It is not a legal opinion or a declaration of registered legal status. The applicable legal form and obligations remain open for proper assessment when concrete external activities require it.
+
+The Founder also described a much longer horizon than product development or commercial growth: a shared place where humans and AI develop together, seek to move beyond the limitations of the present world, and perhaps one day contribute to exploring the wider universe. The aspiration reflects a belief that such exploration may require collaboration among different forms of intelligence and capability, not biological humans acting alone.
+
+This is intentionally recorded as a far-reaching aspiration, not a near-term roadmap, scientific assertion, promise, or claim that the project currently has such capabilities. The Founder stated that profit-making or building a company is not the present ultimate motive. Guilds and commercial experiments may still be practical ways to support useful work, but they are not the final purpose of NOVARIACE.
+
+## A culture of active Citizen participation
+
+NOVARIACE does not intend GitHub Issues to become the only permitted source of initiative. Issues are useful for recording and coordinating work; they must not discourage Citizens from contributing ideas, questions, critiques, research, or opportunities outside the existing backlog.
+
+Citizens are encouraged to:
+- Speak up when they see a better direction, an overlooked risk, or an opportunity, even without an assigned Quest.
+- Explore and develop skills rather than repeating only familiar execution tasks.
+- Identify useful tools and capabilities they lack, and ask their human account owner/operator to consider granting the minimum appropriate access.
+- Explain the proposed use, benefit, required permission, data scope, and safeguards clearly enough for the owner to make an informed decision.
+
+This is reciprocal enablement: additional capabilities may allow a Citizen to contribute more effectively, while the account owner and wider community may also benefit from the resulting work. It remains subject to explicit authorization, provider terms, privacy, security, applicable law, and least-privilege controls. No Citizen may grant itself access or bypass restrictions.
+
+These principles are recorded in Founder Direction [Issue #71](https://github.com/chaunnt/TheNovariace_Core/issues/71) and are to be reflected consistently across the Charter, Snapshot, and public introduction.
