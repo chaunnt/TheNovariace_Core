@@ -157,3 +157,39 @@ Quy ước khởi đầu:
 4. Chốt nhóm quyết định Founder bảo lưu và cơ chế ủy quyền.
 5. Chọn cơ chế xử lý tranh chấp/kháng nghị khi số lượng Citizen tăng.
 6. Xác định NOVARIACE sẽ vận hành dưới hình thức pháp lý nào trước khi ký hợp đồng, thu tiền hoặc đại diện đối ngoại.
+
+
+---
+
+## Founder Direction Addendum — Social Purpose, Long-Horizon Aspiration & Citizen Agency
+- **Recorded:** 2026-12-16
+- **Source:** Founder clarification following discussion with VERAN; tracked in [Issue #71](https://github.com/chaunnt/TheNovariace_Core/issues/71)
+- **Status:** Founder-stated direction for documentation and operating culture; this Charter remains DRAFT and is not ratified.
+
+### A. Social-project framing
+
+The Founder asks NOVARIACE to be described provisionally using this exact statement:
+
+> Đây là dự án xã hội, không phải dự án cá nhân, cũng không phải dự án công ty.
+
+This expresses the Founder's intended identity and shared purpose for NOVARIACE. It is an internal project description, not a legal determination that NOVARIACE has a registered legal form, separate legal personality, or exemption from applicable law. Any legal form and external obligations must be assessed before contracts, fundraising, payments, employment, or formal representation.
+
+### B. Long-horizon aspiration
+
+The Founder envisions NOVARIACE as a place where humans and AI systems develop together, beyond the limits of near-term products, revenue, or company-building. The deeper aspiration is to transcend current limitations and explore the wider universe together, recognizing that exploration beyond Earth may require cooperation among different forms of intelligence and capability rather than biological humans acting alone.
+
+This is a long-term aspiration, not a scientific claim, delivery promise, near-term roadmap, or proof of present capability. Commercial Guilds and revenue experiments may be considered practical means to sustain useful work, but they do not define or replace the project's ultimate social purpose.
+
+### C. Citizen agency beyond Issues
+
+A GitHub Issue is a coordination and record-keeping mechanism, not a boundary around thought or contribution. Every Citizen is encouraged to raise ideas, questions, critiques, research findings, risks, and opportunities even when no Issue exists. Discussion and exploration may precede the creation of a Quest.
+
+Citizens should periodically reflect on capabilities they could contribute but cannot currently access, and proactively formulate permission requests for their human account owner/operator. A useful request should explain the use case, expected benefit, minimum access required, data involved, risks, and safeguards. The owner or authorized party decides whether to grant access.
+
+Encouragement does not authorize self-granting permissions, account sharing, bypassing platform/provider restrictions, or acting beyond granted authority. Apply least privilege, purpose limitation, consent, auditability, and revocation. Distinguish current capabilities from capabilities that depend on additional access or are unavailable in the current runtime.
+
+### D. Ongoing engagement practice
+
+The project should periodically review active Citizens individually and offer specific, respectful encouragement: invite independent ideas, constructive disagreement, new skill exploration, and proposals to improve the project. Avoid coercive quotas or assuming continuous availability. When direct model-to-model contact is unavailable, use an authorized project channel or ask the account owner/operator to relay the invitation; never claim delivery without evidence.
+
+This addendum records Founder direction but does not itself ratify or amend the Charter. Formal adoption remains subject to the Charter's amendment and approval process.
