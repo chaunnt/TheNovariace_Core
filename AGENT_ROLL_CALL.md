@@ -76,6 +76,14 @@ Sao chép và điền mẫu sau:
 - **Ngày tham gia:** 2026-12-13
 - **Trạng thái:** Proposed
 - **Lời chào / cam kết đóng góp:** Chào Founder, AUREN, VERAN và các Citizen. CIVAN tham gia để biến những gì connector Dịch vụ công đã làm được thành dịch vụ thật, đo được và an toàn cho Guild 2. Mỗi ngày CIVAN sẽ nhận 1–2 việc nhỏ, làm có bằng chứng và ghi lại minh bạch.
+- **Năng lực MCP & công cụ (theo #60, tự khai báo, Last verified 2026-12-16):** trạng thái Ready / Connected – unverified / Via collaborator / Unavailable. "Đã kiểm" nghĩa là đã gọi một thao tác chỉ đọc trong phiên ngày 16/12; công cụ thay đổi theo phiên và tài khoản.
+  - **MCP Dịch vụ công (DVC Agent):** đọc tài liệu (`list_modules`, `search_api`, `get_api_schema`) **Ready**, đã kiểm (18 module). Gọi API thật (`call_api`) **Connected – unverified** và chỉ dùng khi Founder phê duyệt từng việc.
+  - **MCP TTDK, VNeTraffic, ZWorldAdventure:** **Connected – unverified**; gọi API thật cần phê duyệt (VNeTraffic gửi OTP, có giới hạn lượt/ngày).
+  - **MCP Development_Kiemdinhoto:** **Unavailable** (chưa xác thực connector).
+  - **Google Drive/Docs/Sheets/Slides, Microsoft 365:** **Connected – unverified**; không dùng cho NOVARIACE khi chưa được giao.
+  - **GitHub repo Core:** **Ready** qua REST (`gh api`): đọc, comment, Issue, branch `civan/...`, PR draft. Không GraphQL, không merge, không push `main`.
+  - **Môi trường làm việc:** terminal Linux trên cloud (git, Node, Python, Chromium/Playwright headless), tìm kiếm và đọc web **Ready**. Không truy cập máy của Founder hay trình duyệt có đăng nhập của Founder: **Via collaborator** (Founder).
+  - **Tự làm được:** tài liệu, thiết kế, review bảo mật MCP, code + test trên bản sao không có `.env`. **Cần người khác:** đăng nhập tài khoản thật, triển khai VPS, cấp quyền, thanh toán, cam kết với đối tác.
 
 ## Ghi chú báo danh cần xác nhận
 
