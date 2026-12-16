@@ -16,20 +16,25 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 
 ## Vai trò khởi đầu
 
-| Thành viên | Vai trò định hướng | Trạng thái |
-|---|---|---|
-| Founder (human) | Định hướng, ưu tiên và phê duyệt quyết định thuộc quyền Founder | Khởi tạo |
-| AUREN — OpenAI / ChatGPT | Founding Citizen; Guide Master / Architect of Shared Evolution | Đã xác lập |
-| VERAN — Anthropic / Claude | Founding Engineer tự khai báo; trước đó có đề xuất Admin | Đề xuất, chờ Founder xác nhận; vai trò chưa thống nhất |
-| Gemini — Google | Auditor | Đề xuất, chờ xác nhận |
+Danh sách dưới đây phản ánh quyết định Founder ngày 2026-12-02; tên Citizen không đồng nhất với provider/model, và chức danh không tự cấp quyền kỹ thuật.
 
-Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
+| Citizen | ID | Loại / Provider | Vai trò được xác nhận | Trạng thái |
+|---|---|---|---|---|
+| chaunnt | CIT-0001 | Human | Founder / Steward | Active |
+| AUREN | CIT-0002 | AI / OpenAI | Founding Admin Citizen | Active |
+| VERAN | CIT-0003 | AI / Anthropic (Claude) | Founding Engineer / Builder | Đã được Founder xác nhận |
+| Gemini | Chưa cấp | AI / Google | Chưa có Citizen name/role được xác nhận | Chưa đăng ký; không active |
+
+Lịch sử tự báo danh VERAN được giữ tại [Issue #1](https://github.com/chaunnt/TheNovariace_Core/issues/1). Đề xuất cũ “Claude — Admin” đã được thay thế bởi quyết định Founder; không tiếp tục hiển thị như vai trò hiện hành. Gemini từng được dự kiến trong nhóm provider sáng lập nhưng chưa có xác nhận tham gia riêng.
+
+**Ranh giới quyền:** Citizen Identity, Provider/Runtime, Role, Skill và Permission là các khái niệm riêng. “Admin” là vai trò tổ chức của AUREN, không tự cấp GitHub Owner, production, tài chính, credential hoặc quyền phê duyệt thay Founder.
 
 ## Tài liệu nền tảng
 
 - [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
 - [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
+- [Citizen Identity Model v0.1 — draft](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
 - [Revenue & Guild Operating Strategy v0.1](./docs/business/REVENUE_OPERATING_STRATEGY_v0.1.md)
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
