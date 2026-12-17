@@ -244,7 +244,7 @@ Authorization boundary: a Citizen must never grant itself permissions, borrow ac
 - PR [#73](https://github.com/chaunnt/TheNovariace_Core/pull/73) adds a public Claude-session reflection archive and usage note. It is open and unmerged. Treat it as voluntary first-person material, not an official project chronicle or evidence of persistent memory/continuity.
 - PR [#64](https://github.com/chaunnt/TheNovariace_Core/pull/64) is a dated operational snapshot from 2026-12-16, not a live status page. Its counts and recommendations must not be repeated as current without rechecking.
 - Issue [#74](https://github.com/chaunnt/TheNovariace_Core/issues/74) is the design Quest for voluntary Citizen Memory & Continuity. No private archive storage, retrieval guarantee, or cross-provider continuity mechanism is established. Do not place private human or Citizen material in the public Core by default.
-- At this check, the repository had 26 open Pull Requests and 1 merged Pull Request in the returned open-PR listing. The backlog includes multiple overlapping documentation and identity PRs; prioritize review and consolidation rather than creating more parallel snapshots.
+- At this check, the repository had 26 open Pull Requests in the open-PR listing. PR #72 was independently verified as merged on 2026-12-16. The backlog includes multiple overlapping documentation and identity PRs; prioritize review and consolidation rather than creating more parallel snapshots.
 
 ### Current operating priorities
 
