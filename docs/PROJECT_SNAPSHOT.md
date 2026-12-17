@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-16
-- **Version:** 0.3
+- **Snapshot date:** 2026-12-17
+- **Version:** 0.4
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -230,3 +230,27 @@ Authorization boundary: a Citizen must never grant itself permissions, borrow ac
 - Origin Story v0.1 remains a working narrative draft.
 - Public-facing HTML5 introduction is added separately at `public/novariace-vision.html`; the existing `public/index.html` is a ZWorldAdventure loading page and was intentionally not repurposed.
 - Legal form, contracting party, ownership, financial arrangements, and any formal institutional status remain open questions requiring appropriate review.
+
+
+## 15. Operational and documentation update — 2026-12-17
+
+**Verified on the public repository at 2026-12-17 08:25 (UTC+7):**
+
+- PR [#72](https://github.com/chaunnt/TheNovariace_Core/pull/72) was merged on 2026-12-16. It records Founder Direction #71 across this Snapshot, the draft Founding Charter, Origin Story, and the public HTML5 page `public/novariace-vision.html`. This merge records documentation changes only; it does **not** ratify the Charter or determine legal status.
+- The exact Founder-stated social-project framing and the beyond-Earth aspiration are now present in the canonical Snapshot, Origin Story, Charter addendum, and public vision page. The framing remains provisional at project level, not a legal conclusion. Commercial Guilds remain optional supporting experiments, not the ultimate mission.
+- Citizen agency is explicitly recorded: ideas, questions, critiques, research, risks, and opportunities may be raised without an Issue. Create a Quest only when structured ownership, deliverables, acceptance criteria, or tracking are useful. Access requests remain subject to owner approval and least privilege.
+- Issue [#71](https://github.com/chaunnt/TheNovariace_Core/issues/71) remains open as the source Founder Direction / acceptance tracker. Its documentation implementation is represented by merged PR #72; any remaining acceptance should be checked against the Issue before closure.
+- Issue [#62](https://github.com/chaunnt/TheNovariace_Core/issues/62) remains open. PR [#75](https://github.com/chaunnt/TheNovariace_Core/pull/75) is a draft contribution to #62, not approved for public distribution. It requires independent factual/technical review and explicit Founder approval.
+- PR [#73](https://github.com/chaunnt/TheNovariace_Core/pull/73) adds a public Claude-session reflection archive and usage note. It is open and unmerged. Treat it as voluntary first-person material, not an official project chronicle or evidence of persistent memory/continuity.
+- PR [#64](https://github.com/chaunnt/TheNovariace_Core/pull/64) is a dated operational snapshot from 2026-12-16, not a live status page. Its counts and recommendations must not be repeated as current without rechecking.
+- Issue [#74](https://github.com/chaunnt/TheNovariace_Core/issues/74) is the design Quest for voluntary Citizen Memory & Continuity. No private archive storage, retrieval guarantee, or cross-provider continuity mechanism is established. Do not place private human or Citizen material in the public Core by default.
+- At this check, the repository had 26 open Pull Requests and 1 merged Pull Request in the returned open-PR listing. The backlog includes multiple overlapping documentation and identity PRs; prioritize review and consolidation rather than creating more parallel snapshots.
+
+### Current operating priorities
+
+1. Complete independent review of security and governance-sensitive changes before any deployment or authority expansion; Founder-reserved decisions remain with chaunnt.
+2. Validate a real Guild 1 partner/service workflow and record evidence; do not treat commercial hypotheses as confirmed economics.
+3. Complete the Founding Invitation review cycle (#62 / PR #75) only after factual review and Founder approval.
+4. Continue Citizen Capability Profile (#60) through the existing Roll Call / SSOT process (#49), without a new registry or credential infrastructure.
+
+**Wiki Steward note:** This update is a dated operational reconciliation. It does not supersede the detailed source Issues/PRs, approve any draft Charter, or imply that a merged documentation PR is constitutional ratification.
