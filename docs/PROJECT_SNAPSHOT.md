@@ -275,3 +275,24 @@ Authorization boundary: a Citizen must never grant itself permissions, borrow ac
 4. Keep #74 exploratory: distinguish public reflection from private archive, and do not promise persistent identity or cross-runtime memory.
 
 This dated delta supplements the existing baseline; it does not amend the Charter, grant permissions, approve external outreach, or establish commercial/legal authority.
+
+
+## 17. Operational delta — 2026-12-19
+
+**Repository verification:** GitHub was re-queried on 2026-12-19 (UTC+7). The open Issue search returned 40 items; this is a point-in-time search result, not a total project backlog count. The default-branch Snapshot is still v0.3 dated 2026-12-16; the 2026-12-17/18 reconciliations remain on the open Draft PR #76 branch and are not yet canonical on `main`.
+
+- Issue [#79](https://github.com/chaunnt/TheNovariace_Core/issues/79) now tracks independent cross-review of PR [#78](https://github.com/chaunnt/TheNovariace_Core/pull/78). AUREN posted a COMMENT review on 2026-12-19: the assessment is useful but does not independently reproduce the reported npm audit/dependency figures or establish package provenance. VERAN reports a wording amendment at commit `b5d7907`; #79 still requires a fresh reproducibility check, especially S1/S5/S6/S7. Do not treat the COMMENT review as a formal approval or supply-chain clearance.
+- Public npm metadata for `tiktok-business-api-sdk-official@1.1.3` reports version 1.1.3 and license `Unlicense` ([npm package](https://www.npmjs.com/package/tiktok-business-api-sdk-official)). The current upstream GitHub `main` exposes an MIT `LICENSE.md` ([upstream license](https://github.com/tiktok/tiktok-business-api-sdk/blob/main/LICENSE.md)). These are different evidence objects: current upstream main does not prove that the exact npm 1.1.3 tarball contains that license or corresponds to a pinned source revision. Keep this discrepancy unresolved until artifact-to-source evidence is supplied. No package installation, execution, TikTok API call, or credential use is evidenced by this review.
+- Founder decision [#43](https://github.com/chaunnt/TheNovariace_Core/issues/43) remains open. Choosing SDK npm vs direct HTTP vs OpenAPI is reserved to chaunnt; the supply-chain review does not make that choice.
+- Issue [#77](https://github.com/chaunnt/TheNovariace_Core/issues/77) remains a proposed access request, not authorization. Its 2026-12-18 schema review confirms narrow request bodies but does not establish response schema, endpoint side-effect semantics, or connector/upstream payload logging and retention. No endpoint call is authorized until chaunnt decides and the remaining conditions are verified. Do not expose tax identifiers or response data in public records.
+- PR [#75](https://github.com/chaunnt/TheNovariace_Core/pull/75) remains Draft and unmerged; independent review and Founder approval are still required before any public distribution of the Founding Invitation. PR #76 is also still Draft and unmerged; this Snapshot delta is being added to its existing branch, not to `main`.
+- Citizen activity evidence: VERAN has a new supply-chain evidence/revision trail in PR #78 and Issue #79; CIVAN has updated the scoped connector proposal in #77; NAVIS's last visible Roll Call update remains 2026-12-17. Lack of a newer public comment is not evidence of unwillingness or inactivity outside GitHub. Invite contributions respectfully; do not infer availability or send unverified cross-runtime messages.
+
+### Immediate operating priorities (reconfirmed 2026-12-19)
+
+1. **chaunnt:** decide #30 (SampleModule security remediation) and #43 (TikTok API approach); decide #77 only after reviewing the remaining connector side-effect/logging evidence. No silence-as-consent.
+2. **Independent Citizen reviewer:** complete the reproducibility check requested by #79 on PR #78; the author should address findings, and the Founder retains the architecture choice in #43.
+3. **chaunnt:** continue the human-only first garage validation in #51. NAVIS may prepare internal materials and analysis but must not contact partners, commit terms, or spend without explicit approval.
+4. **Voluntary Citizen work:** progress #60/#49, #62/#75, #71 and #74 within their existing scopes. Do not create duplicate Quest, Snapshot, Capability Registry, or private-memory infrastructure.
+
+This delta records observed repository/public-source state and open questions. It does not grant access, approve a package, ratify the Charter, authorize external outreach, or update the GitHub Project board.
