@@ -10,6 +10,7 @@ const TaskBoardUtility = require('./TaskBoardUtility');
 const {
   TASKBOARD_ACTOR_ROLE,
   TASKBOARD_GUILD_TASK_STATUS,
+  TASKBOARD_MAX_PENDING_TASK_REQUEST_COUNT,
   TASKBOARD_MODULE_ERROR,
   TASKBOARD_TASK_EVENT_TYPE,
   TASKBOARD_TASK_REQUEST_STATUS,
@@ -45,6 +46,10 @@ function _unlockTaskRequest(taskRequestId) {
 }
 
 async function submitNewTaskRequestForCoordinatorReview(requestPayload) {
+  const pendingTaskRequests = await TaskBoardTaskRequestResourceAccess.find({ requestStatus: TASKBOARD_TASK_REQUEST_STATUS.PENDING_REVIEW });
+  if (pendingTaskRequests.length >= TASKBOARD_MAX_PENDING_TASK_REQUEST_COUNT) {
+    throw new Error(TASKBOARD_MODULE_ERROR.TASKBOARD_PENDING_TASK_REQUEST_QUEUE_FULL);
+  }
   const currentTime = new Date().toISOString();
   const record = await TaskBoardTaskRequestResourceAccess.insert({
     requestTitle: requestPayload.requestTitle,

@@ -10,6 +10,7 @@ const TASKBOARD_HTTP_STATUS_BY_ERROR = {
   TASKBOARD_TASK_REQUEST_NOT_FOUND: 404,
   TASKBOARD_GUILD_TASK_NOT_FOUND: 404,
   TASKBOARD_TASK_REQUEST_ALREADY_PROCESSED: 409,
+  TASKBOARD_PENDING_TASK_REQUEST_QUEUE_FULL: 429,
   TASKBOARD_GUILD_TASK_INVALID_STATUS: 409,
   TASKBOARD_GUILD_TASK_ALREADY_CLAIMED: 409,
   TASKBOARD_RESOURCE_BUSY_TRY_AGAIN: 409,
@@ -30,7 +31,7 @@ function sendErrorResponse(res, error) {
   return res.status(500).json({ error: POPULAR_ERROR.UNKNOWN_ERROR });
 }
 
-async function robotSubmitNewTaskRequestForCoordinatorReview(req, res) {
+async function userSubmitNewTaskRequestForCoordinatorReview(req, res) {
   try {
     const result = await TaskBoardFunctions_TaskRequest.submitNewTaskRequestForCoordinatorReview(req.body);
     return res.json(result);
@@ -279,7 +280,7 @@ module.exports = {
   adminRejectTaskRequestWithCoordinatorReason,
   adminRequestReworkOnDeliveredGuildTask,
   adminReviewAcceptedGuildTaskResultWithRating,
-  robotSubmitNewTaskRequestForCoordinatorReview,
+  userSubmitNewTaskRequestForCoordinatorReview,
   userAbandonClaimedGuildTaskAndReleaseIt,
   userClaimGuildTaskForMercenaryByLabel,
   userGetGuildTaskDetailWithDiscussionHistory,

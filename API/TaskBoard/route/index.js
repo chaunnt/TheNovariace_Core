@@ -5,8 +5,8 @@ const TaskBoardRoute = require('./TaskBoardRoute');
 const routes = [
   {
     method: 'POST',
-    path: '/robot/submitNewTaskRequestForCoordinatorReview',
-    config: TaskBoardRoute.robotSubmitNewTaskRequestForCoordinatorReviewRouteConfig,
+    path: '/user/submitNewTaskRequestForCoordinatorReview',
+    config: TaskBoardRoute.userSubmitNewTaskRequestForCoordinatorReviewRouteConfig,
   },
   {
     method: 'POST',

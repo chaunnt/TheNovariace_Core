@@ -19,6 +19,9 @@ const {
 
 const TASKBOARD_RATE_WINDOW_MS = 15 * 60 * 1000;
 const TASKBOARD_RATE_LIMIT_MESSAGE = { error: 'TASKBOARD_TOO_MANY_REQUESTS' };
+// API gửi yêu cầu mới công khai (không cần key) nên giới hạn chặt hơn theo IP.
+const TASKBOARD_PUBLIC_SUBMIT_PATH = '/TaskBoard/user/submitNewTaskRequestForCoordinatorReview';
+const TASKBOARD_PUBLIC_SUBMIT_RATE_LIMIT = 10;
 const ratelimit = express.Router();
 
 ratelimit.use(
@@ -32,12 +35,19 @@ ratelimit.use(
   }),
 );
 
-const systemHeaderSchema = Joi.object({
-  apikey: Joi.string().max(2048).required().description('SYSTEM_API_KEY; gửi qua header HTTP'),
-}).unknown(true);
+ratelimit.use(
+  TASKBOARD_PUBLIC_SUBMIT_PATH,
+  rateLimit({
+    windowMs: TASKBOARD_RATE_WINDOW_MS,
+    limit: TASKBOARD_PUBLIC_SUBMIT_RATE_LIMIT,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: TASKBOARD_RATE_LIMIT_MESSAGE,
+  }),
+);
 
-const mercenaryHeaderSchema = Joi.object({
-  apikey: Joi.string().max(2048).required().description('TASKBOARD_MERCENARY_API_KEY (hoặc SYSTEM_API_KEY); gửi qua header HTTP'),
+const systemHeaderSchema = Joi.object({
+  apikey: Joi.string().max(2048).required().description('API key đối tác của hệ thống (SYSTEM_API_KEY); gửi qua header HTTP'),
 }).unknown(true);
 
 const taskIssueNumberSchema = Joi.number()
@@ -59,13 +69,11 @@ const markdownContentSchema = Joi.string().min(1).max(20000);
 
 // ---------- Yêu cầu chờ điều phối (local storage /running) ----------
 
-const robotSubmitNewTaskRequestForCoordinatorReviewRouteConfig = {
+const userSubmitNewTaskRequestForCoordinatorReviewRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description:
-    'Gửi yêu cầu công việc mới vào hàng chờ local (/running), chưa lên GitHub. Điều phối viên sẽ xem và phân loại thành GitHub issue. Cần SYSTEM_API_KEY.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+    'Gửi yêu cầu công việc mới vào hàng chờ local (/running), chưa lên GitHub. Công khai, không cần API key, giới hạn số lượt theo IP. Điều phối viên sẽ xem và phân loại thành GitHub issue.',
   validate: {
-    headers: systemHeaderSchema,
     payload: Joi.object({
       requestTitle: Joi.string().min(1).max(200).required().description('Tiêu đề ngắn của yêu cầu'),
       requestDescription: markdownContentSchema.required().description('Mô tả chi tiết (markdown): mục tiêu, phạm vi, tiêu chí hoàn thành'),
@@ -82,7 +90,7 @@ const robotSubmitNewTaskRequestForCoordinatorReviewRouteConfig = {
       expectedDeadlineDate: Joi.string().allow('').max(40).description('Hạn mong muốn, ví dụ 2026-12-31'),
     }).required(),
   },
-  handler: 'robotSubmitNewTaskRequestForCoordinatorReview',
+  handler: 'userSubmitNewTaskRequestForCoordinatorReview',
 };
 
 const adminGetTaskRequestListForCoordinatorReviewRouteConfig = {
@@ -162,9 +170,9 @@ const userGetGuildTaskListFromTaskBoardRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description:
     'Xem danh sách nhiệm vụ trên bảng (GitHub issue có label board). Lọc theo trạng thái, hạng, nhóm, mã lính đánh thuê; phân trang pageNumber/limit, mới nhất trước.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       filter: Joi.object({
         taskStatus: Joi.string()
@@ -189,9 +197,9 @@ const userGetGuildTaskListFromTaskBoardRouteConfig = {
 const userGetGuildTaskDetailWithDiscussionHistoryRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Xem chi tiết nhiệm vụ và lịch sử thảo luận/sự kiện (mỗi comment có eventType, actorCode, actorRole nếu là sự kiện TaskBoard).',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       commentPageNumber: Joi.number().integer().min(1).max(1000).strict().default(1).description('Trang comment, 100 comment mỗi trang'),
@@ -204,9 +212,9 @@ const userPostDiscussionCommentOnGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description:
     'Lính đánh thuê thảo luận trên nhiệm vụ (hỏi, đề xuất cách làm) trước hoặc trong khi làm. Không đổi trạng thái. Không dùng cho nhiệm vụ đã huỷ.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -219,9 +227,9 @@ const userPostDiscussionCommentOnGuildTaskRouteConfig = {
 const userClaimGuildTaskForMercenaryByLabelRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Nhận nhiệm vụ OPEN chưa có người nhận: gắn label mercenary:<CODE> (không assign) và chuyển sang CLAIMED.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -234,9 +242,9 @@ const userClaimGuildTaskForMercenaryByLabelRouteConfig = {
 const userStartWorkingOnClaimedGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê đã nhận bắt đầu thực hiện: CLAIMED → IN_PROGRESS, kèm kế hoạch làm việc.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -249,9 +257,9 @@ const userStartWorkingOnClaimedGuildTaskRouteConfig = {
 const userReportWorkProgressOnGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê báo cáo tiến độ khi IN_PROGRESS hoặc REWORK_REQUESTED. Không đổi trạng thái.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -264,9 +272,9 @@ const userReportWorkProgressOnGuildTaskRouteConfig = {
 const userAbandonClaimedGuildTaskAndReleaseItRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê trả lại nhiệm vụ đang giữ: bỏ label mercenary, về OPEN để người khác nhận.',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -279,9 +287,9 @@ const userAbandonClaimedGuildTaskAndReleaseItRouteConfig = {
 const userSubmitGuildTaskDeliveryForAcceptanceRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê bàn giao kết quả: IN_PROGRESS/REWORK_REQUESTED → DELIVERED, kèm tóm tắt và link sản phẩm (PR, tài liệu...).',
-  pre: [CommonMiddlewares.checkTaskBoardMercenaryApiKey],
+  pre: [CommonMiddlewares.checkSystemApiKey],
   validate: {
-    headers: mercenaryHeaderSchema,
+    headers: systemHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -428,7 +436,6 @@ module.exports = {
   adminRejectTaskRequestWithCoordinatorReasonRouteConfig,
   adminRequestReworkOnDeliveredGuildTaskRouteConfig,
   adminReviewAcceptedGuildTaskResultWithRatingRouteConfig,
-  robotSubmitNewTaskRequestForCoordinatorReviewRouteConfig,
   userAbandonClaimedGuildTaskAndReleaseItRouteConfig,
   userClaimGuildTaskForMercenaryByLabelRouteConfig,
   userGetGuildTaskDetailWithDiscussionHistoryRouteConfig,
@@ -436,5 +443,6 @@ module.exports = {
   userPostDiscussionCommentOnGuildTaskRouteConfig,
   userReportWorkProgressOnGuildTaskRouteConfig,
   userStartWorkingOnClaimedGuildTaskRouteConfig,
+  userSubmitNewTaskRequestForCoordinatorReviewRouteConfig,
   userSubmitGuildTaskDeliveryForAcceptanceRouteConfig,
 };
