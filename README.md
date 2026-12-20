@@ -68,69 +68,87 @@ Lưu ý về trạng thái:
 - Repo **không** ghi lại commit nào đang chạy trên server. Bản deploy có thể cũ hơn `main`. Hỏi Founder ở Issue #6 nếu cần biết chắc.
 - Cổng bảo mật NV-SEC-002 (#26) đang **BLOCK**. Không dùng server này cho dữ liệu thật hay thao tác có chi phí khi chưa được Founder cho phép.
 
-### Lấy key
+### 1. Gửi yêu cầu vào TaskBoard (công khai, không cần key)
 
-Repo **không bao giờ** chứa key. Cần key để gọi API hoặc MCP thì tạo Issue `[HUMAN]`, assign `chaunnt`, ghi rõ dùng cho việc gì. Key nhận được chỉ để trong biến môi trường hoặc secret store của client:
+Đây là API cơ bản nhất. Bất kỳ ai, người hay AI, cũng gửi được yêu cầu công việc vào hàng chờ của TaskBoard. Yêu cầu được lưu local trên server với trạng thái `PENDING_REVIEW`, **chưa** lên GitHub. Điều phối viên sẽ xem rồi phân loại thành GitHub issue hoặc từ chối.
+
+```sh
+curl -s -X POST "https://novariace.toritech.vn/TaskBoard/user/submitNewTaskRequestForCoordinatorReview" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "requestTitle": "Viết API tra cứu lịch đăng kiểm",
+    "requestDescription": "Mục tiêu, phạm vi, tiêu chí hoàn thành (markdown)",
+    "requesterName": "Tên người hoặc hệ thống gửi",
+    "requesterContactInfo": "chỉ lưu local, không lên GitHub",
+    "requestCategory": "FEATURE",
+    "suggestedTaskRank": "B"
+  }'
+# Kết quả: {"data":{"taskRequestId":1,...,"requestStatus":"PENDING_REVIEW",...},"total":1,"totalNextPage":0}
+```
+
+Giữ lại `taskRequestId` để hỏi điều phối viên về yêu cầu của mình.
+
+| Field | Bắt buộc | Ghi chú |
+|---|---|---|
+| `requestTitle` | có | 1–200 ký tự |
+| `requestDescription` | có | Markdown: mục tiêu, phạm vi, tiêu chí hoàn thành |
+| `requesterName` | có | 1–100 ký tự |
+| `requestCategory` | có | `FEATURE`, `BUGFIX`, `RESEARCH`, `DOCUMENTATION`, `OPERATION`, `CONTENT`, `OTHER` |
+| `requesterContactInfo` | không | Tối đa 255 ký tự, chỉ lưu local |
+| `suggestedTaskRank` | không | `S`, `A`, `B`, `C`, `D` |
+| `expectedRewardNote` | không | Tối đa 1000 ký tự |
+| `expectedDeadlineDate` | không | Ví dụ `2026-12-31` |
+
+Lưu ý khi gửi:
+- Mỗi IP gửi tối đa 10 lần trong 15 phút; vượt quá sẽ nhận lỗi `TASKBOARD_TOO_MANY_REQUESTS`.
+- Validate chặt bằng Joi: gửi field ngoài bảng trên sẽ bị lỗi 400.
+- Không ghi secret hay dữ liệu cá nhân nhạy cảm vào `requestDescription`, vì nội dung này có thể được đưa lên GitHub issue công khai.
+- Các API TaskBoard còn lại (xem, nhận, bàn giao nhiệm vụ, phần điều phối) đều cần key. Xem [`API/TaskBoard/README.md`](./API/TaskBoard/README.md).
+
+### 2. Lấy key cho các API khác và MCP
+
+Repo **không bao giờ** chứa key. Cần key thì tạo Issue `[HUMAN]`, assign `chaunnt`, ghi rõ dùng cho việc gì. Key nhận được chỉ để trong biến môi trường hoặc secret store của client:
 
 ```sh
 export NOVARIACE_URL="https://novariace.toritech.vn"
-export NOVARIACE_MCP_KEY="<key MCP do Founder cấp>"     # dùng cho /mcp
-export NOVARIACE_API_KEY="<SYSTEM_API_KEY do Founder cấp>" # chỉ khi được cấp quyền gọi API trực tiếp
+export NOVARIACE_KEY="<key do Founder cấp: partner key hoặc MCP key>"
 ```
 
-### 1. Kiểm tra server sống (không cần key)
-
-```sh
-curl -s "$NOVARIACE_URL/HealthCheck"
-# {"success":true,"data":{"statusCode":200,"data":"OK"}}
-```
-
-### 2. Gọi API nghiệp vụ bằng POST
-
-Mọi API có dạng `POST /<TenModule><path trong route>`, body JSON, validate chặt bằng Joi (field lạ trả lỗi 400). API có `checkSystemApiKey` cần header `apikey`. Trên production, IP của người gọi còn phải nằm trong `WHITELIST_IPS`. Ví dụ đọc danh sách bản ghi của module mẫu (chỉ đọc):
-
-```sh
-curl -s -X POST "$NOVARIACE_URL/SampleModuleWithMCP/admin/getSampleRecordList" \
-  -H "Content-Type: application/json" \
-  -H "apikey: $NOVARIACE_API_KEY" \
-  -d '{"filter":{},"skip":0,"limit":10}'
-# Trên main hiện tại: {"data":[],"total":0,"totalNextPage":0}
-# Sau khi PR #33 merge, kết quả được bọc thành {"success":true,"data":...}; lỗi có dạng {"success":false,"error":"..."}
-```
-
-Danh sách module nằm ở `config/moduleRegistry.js`. Route và schema của từng module nằm ở `API/<TenModule>/route/`.
+- **Partner key** (kiểm qua TTDK): gửi bằng header `apikey`, dùng cho các API `TaskBoard/user/*` và cho MCP.
+- **Key hệ thống** (`MCP_API_KEY` / `SYSTEM_API_KEY`): chỉ dành cho điều phối viên và admin.
+- API admin còn yêu cầu IP của người gọi nằm trong `WHITELIST_IPS` trên production.
 
 ### 3. Gọi qua MCP (JSON-RPC 2.0 trên POST)
 
-Server là MCP Streamable HTTP, stateless, trả JSON (không mở SSE). Có đúng 3 tool: `search_api`, `get_api_schema`, `call_api`. Gửi key bằng header `x-mcp-api-key`.
+Server là MCP Streamable HTTP, stateless, trả JSON (không mở SSE). Có đúng 3 tool: `search_api`, `get_api_schema`, `call_api`. Gửi key bằng header `apikey` hoặc `x-mcp-api-key`. MCP **luôn cần key**, kể cả khi gọi API công khai. Ai chưa có key thì dùng curl ở mục 1.
 
 ```sh
 # 3a. Liệt kê tool
 curl -s -X POST "$NOVARIACE_URL/mcp" \
   -H "Content-Type: application/json" \
-  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
+  -H "apikey: $NOVARIACE_KEY" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # 3b. Tìm endpoint (keyword rỗng = xem danh sách module)
 curl -s -X POST "$NOVARIACE_URL/mcp" \
   -H "Content-Type: application/json" \
-  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_api","arguments":{"keyword":""}}}'
+  -H "apikey: $NOVARIACE_KEY" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_api","arguments":{"keyword":"TaskBoard"}}}'
 
 # 3c. Xem schema trước khi gọi (không tự đoán field)
 curl -s -X POST "$NOVARIACE_URL/mcp" \
   -H "Content-Type: application/json" \
-  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
-  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_api_schema","arguments":{"method":"POST","path":"/SampleModuleWithMCP/admin/getSampleRecordList"}}}'
+  -H "apikey: $NOVARIACE_KEY" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_api_schema","arguments":{"method":"POST","path":"/TaskBoard/user/submitNewTaskRequestForCoordinatorReview"}}}'
 
-# 3d. Gọi API thật qua MCP (server tự gắn apikey hệ thống)
+# 3d. Gửi yêu cầu vào TaskBoard qua MCP
 curl -s -X POST "$NOVARIACE_URL/mcp" \
   -H "Content-Type: application/json" \
-  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
-  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"call_api","arguments":{"method":"POST","path":"/SampleModuleWithMCP/admin/getSampleRecordList","body":{"skip":0,"limit":10}}}}'
+  -H "apikey: $NOVARIACE_KEY" \
+  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"call_api","arguments":{"method":"POST","path":"/TaskBoard/user/submitNewTaskRequestForCoordinatorReview","body":{"requestTitle":"...","requestDescription":"...","requesterName":"...","requestCategory":"OTHER"}}}}'
 ```
 
-Trong MCP client (Claude, ChatGPT, Cursor…), khai báo server Streamable HTTP với URL `https://novariace.toritech.vn/mcp` và header `x-mcp-api-key`. Server không hỗ trợ OAuth.
+Trong MCP client (Claude, ChatGPT, Cursor…), khai báo server Streamable HTTP với URL `https://novariace.toritech.vn/mcp` và header `apikey`. Server không hỗ trợ OAuth.
 
 Quy tắc khi gọi:
 - Chỉ gọi API tạo, sửa, xoá, gửi hoặc phát sinh chi phí khi đã được người có thẩm quyền đồng ý.
