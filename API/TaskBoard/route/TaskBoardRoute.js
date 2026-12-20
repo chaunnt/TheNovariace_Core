@@ -46,8 +46,12 @@ ratelimit.use(
   }),
 );
 
+const partnerHeaderSchema = Joi.object({
+  apikey: Joi.string().max(2048).required().description('Partner API key (xác thực qua TTDK KMS); gửi qua header HTTP'),
+}).unknown(true);
+
 const systemHeaderSchema = Joi.object({
-  apikey: Joi.string().max(2048).required().description('API key đối tác của hệ thống (SYSTEM_API_KEY); gửi qua header HTTP'),
+  apikey: Joi.string().max(2048).required().description('SYSTEM_API_KEY của điều phối viên; gửi qua header HTTP'),
 }).unknown(true);
 
 const taskIssueNumberSchema = Joi.number()
@@ -170,9 +174,9 @@ const userGetGuildTaskListFromTaskBoardRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description:
     'Xem danh sách nhiệm vụ trên bảng (GitHub issue có label board). Lọc theo trạng thái, hạng, nhóm, mã lính đánh thuê; phân trang pageNumber/limit, mới nhất trước.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       filter: Joi.object({
         taskStatus: Joi.string()
@@ -197,9 +201,9 @@ const userGetGuildTaskListFromTaskBoardRouteConfig = {
 const userGetGuildTaskDetailWithDiscussionHistoryRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Xem chi tiết nhiệm vụ và lịch sử thảo luận/sự kiện (mỗi comment có eventType, actorCode, actorRole nếu là sự kiện TaskBoard).',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       commentPageNumber: Joi.number().integer().min(1).max(1000).strict().default(1).description('Trang comment, 100 comment mỗi trang'),
@@ -212,9 +216,9 @@ const userPostDiscussionCommentOnGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description:
     'Lính đánh thuê thảo luận trên nhiệm vụ (hỏi, đề xuất cách làm) trước hoặc trong khi làm. Không đổi trạng thái. Không dùng cho nhiệm vụ đã huỷ.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -227,9 +231,9 @@ const userPostDiscussionCommentOnGuildTaskRouteConfig = {
 const userClaimGuildTaskForMercenaryByLabelRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Nhận nhiệm vụ OPEN chưa có người nhận: gắn label mercenary:<CODE> (không assign) và chuyển sang CLAIMED.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -242,9 +246,9 @@ const userClaimGuildTaskForMercenaryByLabelRouteConfig = {
 const userStartWorkingOnClaimedGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê đã nhận bắt đầu thực hiện: CLAIMED → IN_PROGRESS, kèm kế hoạch làm việc.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -257,9 +261,9 @@ const userStartWorkingOnClaimedGuildTaskRouteConfig = {
 const userReportWorkProgressOnGuildTaskRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê báo cáo tiến độ khi IN_PROGRESS hoặc REWORK_REQUESTED. Không đổi trạng thái.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -272,9 +276,9 @@ const userReportWorkProgressOnGuildTaskRouteConfig = {
 const userAbandonClaimedGuildTaskAndReleaseItRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê trả lại nhiệm vụ đang giữ: bỏ label mercenary, về OPEN để người khác nhận.',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,
@@ -287,9 +291,9 @@ const userAbandonClaimedGuildTaskAndReleaseItRouteConfig = {
 const userSubmitGuildTaskDeliveryForAcceptanceRouteConfig = {
   tags: [TASKBOARD_MODULE_NAME],
   description: 'Lính đánh thuê bàn giao kết quả: IN_PROGRESS/REWORK_REQUESTED → DELIVERED, kèm tóm tắt và link sản phẩm (PR, tài liệu...).',
-  pre: [CommonMiddlewares.checkSystemApiKey],
+  pre: [CommonMiddlewares.verifyPartnerApiKey],
   validate: {
-    headers: systemHeaderSchema,
+    headers: partnerHeaderSchema,
     payload: Joi.object({
       taskIssueNumber: taskIssueNumberSchema,
       mercenaryCode: mercenaryCodeSchema,

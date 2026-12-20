@@ -73,7 +73,7 @@ Chỉ lính đánh thuê đang giữ nhiệm vụ (label mercenary trùng `merce
 
 ## API
 
-Mọi API là `POST`, body JSON. Trừ API gửi yêu cầu, mọi API cần header `apikey` = `SYSTEM_API_KEY`. Kết quả thành công theo contract `data`, `total`, `totalNextPage`.
+Mọi API là `POST`, body JSON. API gửi yêu cầu không cần key; API `user/*` khác cần header `apikey` là partner key (kiểm qua TTDK); API `admin/*` cần `SYSTEM_API_KEY`. Kết quả thành công theo contract `data`, `total`, `totalNextPage`.
 
 | Vai trò                   | Endpoint                                                   | Việc                                                            |
 | ------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------- |
@@ -133,7 +133,8 @@ Ví dụ nhận nhiệm vụ: `{ "taskIssueNumber": 12, "mercenaryCode": "VERAN"
 
 ## Giới hạn cần biết
 
-- `mercenaryCode` / `coordinatorCode` do bên gọi tự khai, hệ thống chỉ kiểm tra key. Lính đánh thuê và điều phối viên dùng chung `SYSTEM_API_KEY`, nên ai có key đều gọi được cả API `admin/*`.
+- `mercenaryCode` / `coordinatorCode` do bên gọi tự khai, hệ thống chỉ kiểm tra key. Partner key không gọi được API `admin/*`.
+- MCP router của repo này tự gắn `SYSTEM_API_KEY` khi `call_api`, mà key đó không phải partner key, nên agent gọi API `user/*` qua MCP của repo này sẽ bị 403 cho tới khi MCP chuyển tiếp partner key của connector (như repo Dịch vụ công).
 - API gửi yêu cầu công khai: nội dung do người lạ gửi, điều phối viên cần đọc kỹ trước khi phân loại lên GitHub.
 - Danh sách nhiệm vụ dùng GitHub Search API: issue mới hoặc label vừa đổi có thể mất vài giây mới hiện trong danh sách; tối đa 1000 kết quả, giới hạn 30 lượt search/phút. Chi tiết nhiệm vụ đọc trực tiếp nên luôn mới.
 - Khoá chống ghi đè đồng thời chỉ có hiệu lực trong một process (giống LocalStorageFunctions). Chạy một instance.
