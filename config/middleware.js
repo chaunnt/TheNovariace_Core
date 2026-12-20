@@ -2,6 +2,8 @@
 const { isNotEmptyStringValue } = require('../API/ApiUtils/utilFunctions');
 const { reportToTelegram } = require('../ThirdParty/TelegramBot/TelegramBotFunctions');
 const jwt = require('jsonwebtoken'); // nếu dùng JWT, cần cài
+const crypto = require('crypto');
+const axios = require('axios');
 require('dotenv').config();
 
 // --- Hàm hiện có ---
@@ -119,8 +121,90 @@ function verifyApiKeyOrAdvanceUserToken(req, res, next) {
   });
 }
 
+// Mang từ repo DichVuCong_GPTAgent_Backend (config/middleware.js), giữ nguyên logic.
+// Xác thực partner API key qua TTDK (trung tâm quản lý key - mô hình KMS).
+// Kết quả hợp lệ được cache ngắn để không gọi TTDK ở mọi request; TTDK lỗi thì chặn (fail closed).
+const PARTNER_KEY_CHECK_PATH = '/SystemApiKey/partner/checkApiKey';
+const PARTNER_KEY_HOST_ENV = 'TTDK_KMS_API_HOST';
+const PARTNER_KEY_VALID_CACHE_MS = 5 * 60 * 1000;
+const PARTNER_KEY_INVALID_CACHE_MS = 30 * 1000;
+const PARTNER_KEY_CHECK_TIMEOUT_MS = 10000;
+const PARTNER_KEY_MAX_LENGTH = 2048;
+const PARTNER_KEY_CACHE_MAX_SIZE = 5000;
+const PARTNER_KEY_SUCCESS_STATUS = 200;
+const PARTNER_KEY_ERRORS = {
+  INVALID_PARTNER_API_KEY: 'INVALID_PARTNER_API_KEY',
+  PARTNER_KEY_SERVICE_UNAVAILABLE: 'PARTNER_KEY_SERVICE_UNAVAILABLE',
+};
+const partnerKeyCache = new Map();
+
+function _partnerKeyCacheId(apikey) {
+  return crypto.createHash('sha256').update(apikey).digest('hex');
+}
+
+function _getCachedPartnerKey(cacheId) {
+  const cached = partnerKeyCache.get(cacheId);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached;
+  }
+  partnerKeyCache.delete(cacheId);
+  return null;
+}
+
+function _setCachedPartnerKey(cacheId, isValid, partner) {
+  if (partnerKeyCache.size >= PARTNER_KEY_CACHE_MAX_SIZE) {
+    partnerKeyCache.delete(partnerKeyCache.keys().next().value);
+  }
+  const ttl = isValid ? PARTNER_KEY_VALID_CACHE_MS : PARTNER_KEY_INVALID_CACHE_MS;
+  partnerKeyCache.set(cacheId, { isValid: isValid, partner: partner, expiresAt: Date.now() + ttl });
+}
+
+async function _checkPartnerKeyWithTTDK(apikey) {
+  const response = await axios.post(`${process.env[PARTNER_KEY_HOST_ENV].replace(/\/+$/, '')}${PARTNER_KEY_CHECK_PATH}`, {}, {
+    headers: { apikey: apikey },
+    timeout: PARTNER_KEY_CHECK_TIMEOUT_MS,
+    maxRedirects: 0,
+    validateStatus: function () {
+      return true;
+    },
+  });
+  if (response.status >= 500) {
+    throw new Error(PARTNER_KEY_ERRORS.PARTNER_KEY_SERVICE_UNAVAILABLE);
+  }
+  const isValid = response.status === PARTNER_KEY_SUCCESS_STATUS && response.data?.statusCode === PARTNER_KEY_SUCCESS_STATUS;
+  return { isValid: isValid, partner: isValid ? response.data.data : undefined };
+}
+
+async function verifyPartnerApiKey(req, res, next) {
+  const _apikey = req.headers['apikey'] || req.query['apikey'];
+  if (typeof _apikey !== 'string' || _apikey.length === 0 || _apikey.length > PARTNER_KEY_MAX_LENGTH) {
+    return res.status(403).json({ success: false, error: PARTNER_KEY_ERRORS.INVALID_PARTNER_API_KEY });
+  }
+  if (!isNotEmptyStringValue(process.env[PARTNER_KEY_HOST_ENV])) {
+    console.error(`[verifyPartnerApiKey] Missing env ${PARTNER_KEY_HOST_ENV}`);
+    return res.status(503).json({ success: false, error: PARTNER_KEY_ERRORS.PARTNER_KEY_SERVICE_UNAVAILABLE });
+  }
+  const cacheId = _partnerKeyCacheId(_apikey);
+  let result = _getCachedPartnerKey(cacheId);
+  if (!result) {
+    try {
+      result = await _checkPartnerKeyWithTTDK(_apikey);
+    } catch (error) {
+      console.error(`[verifyPartnerApiKey] TTDK check failed: ${error.message}`);
+      return res.status(503).json({ success: false, error: PARTNER_KEY_ERRORS.PARTNER_KEY_SERVICE_UNAVAILABLE });
+    }
+    _setCachedPartnerKey(cacheId, result.isValid, result.partner);
+  }
+  if (!result.isValid) {
+    return res.status(403).json({ success: false, error: PARTNER_KEY_ERRORS.INVALID_PARTNER_API_KEY });
+  }
+  req.currentPartner = result.partner;
+  return next();
+}
+
 module.exports = {
   ipWhitelistMiddleware,
+  verifyPartnerApiKey,
   responseMiddleware,
   checkSystemApiKey,
   verifyToken,

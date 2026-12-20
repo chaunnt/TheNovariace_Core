@@ -53,7 +53,7 @@ const TOOL_DEFINITIONS = [
     name: 'call_api',
     title: 'Gọi API',
     description:
-      'Gọi API thật của hệ thống. Chỉ truyền path (vd /ZWorldUser/user/getInventoryItems), server tự gắn base URL và apikey hệ thống. ' +
+      'Gọi API thật của hệ thống. Chỉ truyền path (vd /ZWorldUser/user/getInventoryItems), server tự gắn base URL và apikey của connector. ' +
       'Chỉ gọi được các endpoint có trong search_api. Phải hỏi xác nhận người dùng trước khi gọi API đăng nhập / gửi OTP / tra cứu có giới hạn lượt.',
     inputSchema: {
       type: 'object',
@@ -176,8 +176,10 @@ async function toolCallApi(args, context) {
   }
 
   const headers = { 'content-type': 'application/json', accept: 'application/json' };
-  if (MCPConfig.api.systemApiKey) {
-    headers.apikey = MCPConfig.api.systemApiKey;
+  // Key của connector đã được mcpRouter xác thực: key hệ thống -> SYSTEM_API_KEY, partner key -> chính partner key đó.
+  const forwardedApiKey = context && typeof context.forwardedApiKey === 'string' ? context.forwardedApiKey : MCPConfig.api.systemApiKey;
+  if (forwardedApiKey) {
+    headers.apikey = forwardedApiKey;
   }
   // Chuyển tiếp header credential (dev cấu hình sẵn trong MCP client) xuống API nội bộ.
   // Global (MCP_FORWARDED_HEADERS) + header riêng của đúng module chứa endpoint này -> không ảnh hưởng module khác.
