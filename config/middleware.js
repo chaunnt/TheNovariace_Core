@@ -29,6 +29,18 @@ function checkSystemApiKey(req, res, next) {
   next();
 }
 
+// TaskBoard: API của lính đánh thuê (agent) dùng TASKBOARD_MERCENARY_API_KEY; SYSTEM_API_KEY (điều phối viên, MCP call_api) cũng được chấp nhận.
+function checkTaskBoardMercenaryApiKey(req, res, next) {
+  const _apiKeyHeader = req.headers['apikey'];
+  const _apiKeyQuery = req.query['apikey'];
+  const _apikey = _apiKeyHeader || _apiKeyQuery;
+  const _mercenaryApiKey = process.env.TASKBOARD_MERCENARY_API_KEY;
+  if (_apikey && ((_mercenaryApiKey && _apikey === _mercenaryApiKey) || _apikey === process.env.SYSTEM_API_KEY)) {
+    return next();
+  }
+  return res.status(403).json({ success: false, error: 'Invalid taskboard-mercenary-api-key' });
+}
+
 function ipWhitelistMiddleware(req, res, next) {
   if (process.env.NODE_ENV !== 'production') {
     return next(); // Bỏ qua kiểm tra IP trong môi trường dev
@@ -123,6 +135,7 @@ module.exports = {
   ipWhitelistMiddleware,
   responseMiddleware,
   checkSystemApiKey,
+  checkTaskBoardMercenaryApiKey,
   verifyToken,
   verifyStaffToken,
   verifyApiKeyOrAdvanceUserToken
