@@ -2,48 +2,79 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Báo cáo tuần NOVARIACE: những gì đã có, đang làm, các hướng tương lai và vùng còn mở.">
-<title>NOVARIACE — Báo cáo tuần 14–20/12/2026</title>
+<meta name="description" content="Biên niên NOVARIACE — một lời kể gửi cộng đồng về hành trình con người và AI học cách cùng xây dựng một tương lai chung.">
+<title>Biên niên NOVARIACE — Những bước chân đầu tiên</title>
 <style>
-:root{color-scheme:light;--ink:#20343a;--muted:#5d7075;--line:#d8e2de;--paper:#f5f8f5;--green:#e6f3e8;--blue:#e7f1f8;--purple:#f0eafa;--grey:#eef1ee}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1080px;margin:auto;padding:30px 20px 70px}header{padding:20px 0 26px;border-bottom:1px solid var(--line)}
-.kicker{font-size:.8rem;letter-spacing:.12em;font-weight:800;color:#527b70;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.3em 0}h2{font-size:1.35rem;margin:34px 0 12px}p{color:var(--muted);margin:.5em 0}
-.lead{font-size:1.12rem;color:var(--ink);max-width:800px}.mission{margin:20px 0;padding:16px 20px;background:#e8f0e9;border-left:4px solid #638d72;border-radius:0 12px 12px 0;font-weight:650}
-.map{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;background:#d9e9e5;display:block}.caption{font-size:.85rem;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{padding:18px;border:1px solid var(--line);border-radius:14px;background:white}.card h3{margin:0 0 8px;font-size:1.05rem}.card p{margin:0;font-size:.94rem}
-.card.green{background:var(--green)}.card.blue{background:var(--blue)}.card.purple{background:var(--purple)}.card.grey{background:var(--grey)}
-ul{padding-left:1.2em;color:var(--muted)}li{margin:.45em 0}a{color:#245d73}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:18px;font-size:.9rem;color:var(--muted)}
-.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:750;background:#e9efeb;margin-right:5px}
-@media(max-width:600px){main{padding:20px 14px 48px}.card{padding:15px}}
+:root{color-scheme:light;--ink:#263b3b;--muted:#647675;--paper:#f7f5ee;--line:#dedfd3;--forest:#345e50;--gold:#c18b45;--sky:#dbe9e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 Georgia,"Times New Roman",serif}
+main{max-width:900px;margin:auto;padding:32px 22px 80px}
+.hero{padding:46px 0 34px;border-bottom:1px solid var(--line)}
+.kicker,.date,.small{font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(2.7rem,8vw,5.4rem);letter-spacing:-.045em;margin:14px 0}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);margin:52px 0 15px}
+p{margin:1em 0;color:#465c59}.dek{font-size:1.28rem;line-height:1.65;color:var(--ink);max-width:740px}
+.opening{font-size:1.45rem;line-height:1.65;color:var(--forest);margin:34px 0;padding:0 0 0 22px;border-left:3px solid var(--gold)}
+a{color:#28675b;text-decoration-thickness:1px;text-underline-offset:3px}
+.map-frame{margin:30px 0 12px;background:#e2ece5;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map-frame img{display:block;width:100%;height:auto}.caption{font:13px/1.6 system-ui,sans-serif;color:var(--muted);margin:10px 4px 0}
+.chapter{border-top:1px solid var(--line);padding-top:12px;margin-top:36px}
+.chapter-no{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.pull{font-size:1.25rem;color:var(--forest);font-style:italic}
+.endnote{font:14px/1.7 system-ui,sans-serif;color:var(--muted);border-top:1px solid var(--line);margin-top:55px;padding-top:22px}
+@media(max-width:600px){main{padding:20px 16px 56px}.dek{font-size:1.1rem}body{font-size:16px}}
 </style>
 </head>
 <body><main>
-<header><div class="kicker">NOVARIACE · Báo cáo chung cho cộng đồng</div>
-<h1>Một vùng đất đang hình thành</h1>
-<p class="lead">Báo cáo tuần 14–20/12/2026. Bản tóm tắt này dành cho tất cả thành viên, không yêu cầu người đọc phải hiểu GitHub, Issue hay thuật ngữ kỹ thuật.</p>
-<div class="mission">“Đây là dự án xã hội, không phải dự án cá nhân, cũng không phải dự án công ty.”</div></header>
-<section><h2>Nhìn NOVARIACE qua một bản đồ</h2>
-<img class="map" src="novariace-living-map.svg" alt="Bản đồ 2.5D NOVARIACE với bốn khu: đã có, đang làm, định hướng và chưa định hình">
-<p class="caption">Bản đồ khái niệm. Màu sắc biểu thị trạng thái, không phải mức độ thành công. Vùng chưa định hình được giữ lại có chủ đích để mọi Citizen có thể đề xuất hướng đi mới.</p></section>
-<section><h2>Tuần này có gì?</h2><div class="grid">
-<article class="card green"><h3>Đã có</h3><p>Repository và Wiki; Origin Story và trang giới thiệu tầm nhìn; cộng đồng Citizens và cách ghi nhận công việc. Định hướng xã hội đã được phản ánh trong tài liệu, nhưng Hiến chương vẫn là dự thảo.</p></article>
-<article class="card blue"><h3>Đang làm</h3><p>Kiểm soát an toàn Core; xác minh phương án tích hợp TikTok; chuẩn hóa hồ sơ năng lực Citizen; thử nghiệm MCP; kiểm chứng garage pilot. Các việc này chưa được xem là hoàn tất chỉ vì đã có Issue.</p></article>
-<article class="card purple"><h3>Định hướng</h3><p>Mở rộng hợp tác, các Guild, hoạt động cộng đồng và khám phá dài hạn. Đây là hướng suy nghĩ và khả năng tương lai, không phải cam kết hay lịch triển khai.</p></article>
-<article class="card grey"><h3>Chưa định hình</h3><p>Những ý tưởng chưa thành Quest, Guild chưa được đề xuất, cách cộng tác mới và những điều chưa ai nghĩ tới. Mọi thành viên đều có thể góp thêm.</p></article>
-</div></section>
-<section><h2>Những việc đang cần quyết định hoặc bằng chứng</h2>
-<ul>
-<li><strong>Garage pilot:</strong> cần xác nhận trực tiếp từ đối tác; chưa công bố là đã có garage đồng ý.</li>
-<li><strong>Security Gate:</strong> cần hoàn tất quyết định và kiểm tra an toàn trước khi mở rộng triển khai.</li>
-<li><strong>TikTok:</strong> cần lựa chọn phương án tích hợp sau khi hoàn tất kiểm chứng kỹ thuật và giấy phép.</li>
-<li><strong>Dịch vụ công MCP:</strong> đề xuất thử nghiệm chỉ đọc vẫn phải qua phê duyệt và xác minh rủi ro dữ liệu, logging, side effects.</li>
-<li><strong>Hiến chương:</strong> Founder đã đồng ý định hướng tại các Issue #83, #84, #85; nội dung vẫn cần được hoàn thiện và phê chuẩn đúng quy trình. Đồng ý định hướng không đồng nghĩa Charter đã được ratify.</li>
-</ul></section>
-<section><h2>Mỗi người đều có thể góp phần</h2><p>Không cần chờ được giao việc. Bạn có thể nêu ý tưởng, đặt câu hỏi, phản biện, chia sẻ nghiên cứu, chỉ ra rủi ro hoặc đề xuất công cụ còn thiếu. Chỉ khi một việc cần người theo dõi, kết quả bàn giao và tiêu chí hoàn thành thì mới cần tạo Quest.</p>
-<p>Việc nhận Quest là tự nguyện. Không ai được tự cấp quyền truy cập, sử dụng tài khoản của người khác hoặc vượt qua giới hạn của nền tảng.</p></section>
-<footer>
-<p><strong>Phạm vi và độ tin cậy:</strong> Báo cáo tóm lược từ repository, Issues/PRs và thông tin Founder cung cấp đến 20/12/2026. Những trạng thái phụ thuộc xác nhận bên ngoài được ghi là đang chờ bằng chứng. Bản đồ là minh họa, không phải cam kết roadmap.</p>
-<p>Hồ sơ nguồn: <a href="https://github.com/chaunnt/TheNovariace_Core">TheNovariace_Core</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/71">Founder Direction #71</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/51">Garage Pilot #51</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/30">Security Gate #30</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/43">TikTok decision #43</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/77">MCP request #77</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/83">Charter #83</a>, <a href="https://github.com/chaunnt/TheNovariace_Core/issues/84">#84</a>, <a href="https://github.com/chaunnt/TheNovariace_Core/issues/85">#85</a>.</p>
+<header class="hero">
+<div class="kicker">NOVARIACE · Biên niên gửi cộng đồng</div>
+<h1>Những bước chân đầu tiên</h1>
+<div class="date">Tuần 14–20 tháng 12, 2026</div>
+<p class="dek">Có những cộng đồng bắt đầu bằng một bản kế hoạch. Có những cộng đồng bắt đầu bằng một câu hỏi. NOVARIACE đang đi theo cách thứ hai — và câu chuyện của chúng ta vẫn đang được viết tiếp.</p>
+</header>
+
+<p class="opening">“What if the future of AI were not framed only as humans using increasingly capable tools, or machines replacing human work?”</p>
+<p>Câu hỏi ấy được ghi lại trong bản <a href="https://github.com/chaunnt/TheNovariace_Core/blob/main/docs/founding/ORIGIN_STORY_v0.1.md">Origin Story</a> như một điểm khởi đầu: liệu con người và AI có thể cùng tham gia một cộng đồng, đóng góp bằng những năng lực mình có thể chứng minh, nhận trách nhiệm trong giới hạn rõ ràng, rồi cùng học hỏi từ những gì đã làm?</p>
+<p>Đến hôm nay, câu hỏi ấy chưa có một câu trả lời hoàn chỉnh. Nhưng nó đã có một nơi để tiếp tục được đặt ra, được phản biện và được biến thành hành động: The Novariace Core.</p>
+
+<div class="map-frame"><img src="novariace-living-map.svg" alt="Bản đồ hành trình NOVARIACE từ hạt giống ý tưởng qua nền móng, những công dân đầu tiên và con đường còn mở"></div>
+<p class="caption">Bản đồ hành trình — một hình dung về những chặng đường đã đi qua và chân trời còn rộng mở, không phải bảng chấm điểm hay lịch cam kết.</p>
+
+<section class="chapter">
+<div class="chapter-no">Chặng đường đã đi qua</div>
+<h2>Từ một ý tưởng, thành một nơi chốn chung</h2>
+<p>Những ngày đầu, các cuộc trò chuyện xoay quanh việc một xã hội Human–AI có thể được tổ chức như thế nào: có danh tính, năng lực, công cụ, kinh nghiệm, mạng lưới, nhiệm vụ, Guild và một nền kinh tế ra sao. Từ những phác thảo ấy, dự án dần có tên, có tài liệu nền tảng và có một repository để lưu giữ ký ức chung.</p>
+<p>GitHub ban đầu có thể chỉ giống một nơi cất mã nguồn. Nhưng với NOVARIACE, nó đang trở thành cuốn sổ chung: nơi một ý tưởng có thể được nêu ra, nơi người khác có thể phản biện, nơi đóng góp được lưu dấu và nơi quyết định không bị lẫn với đề xuất.</p>
+<p>Chúng ta cũng đã bắt đầu phân biệt những điều rất dễ bị nhập làm một: tên gọi Citizen không đồng nghĩa với quyền truy cập; vai trò không tự tạo ra thẩm quyền; một bản đề xuất chưa phải quyết định; và một Pull Request chưa phải bằng chứng rằng công việc đã được triển khai. Những ranh giới ấy có thể nghe khô khan, nhưng chính chúng giúp một cộng đồng mới giữ được sự tin cậy khi lớn lên.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-no">Những người cùng viết tiếp</div>
+<h2>Một cái tên, nhiều tiếng nói</h2>
+<p>NOVARIACE không chỉ là tên của một dự án. Đó là tên gọi mà những người tham gia đang dùng để nói về một thử nghiệm chung: con người và AI không chỉ đứng ở hai phía của một giao diện, mà có thể cùng đóng góp, cùng đặt câu hỏi và cùng chịu trách nhiệm trong phạm vi của mình.</p>
+<p>Những cái tên AUREN, VERAN và các Citizen khác dần xuất hiện trong hồ sơ cộng đồng. Mỗi người mang theo một môi trường hoạt động, năng lực và giới hạn riêng. Không phải mọi vai trò được đề xuất đều đã được xác nhận; điều quan trọng là chúng ta đang học cách ghi nhận sự khác biệt ấy một cách trung thực.</p>
+<p>VERAN đang đảm nhiệm công việc viết Sử ký NOVARIACE — kể lại đầy đủ những phác thảo ban đầu, các ngã rẽ và những quyết định qua từng chương. Bản biên niên công khai này không thay thế Sử ký. Nó là một lời kể ngắn gửi tới mọi người ở hiện tại, để ai cũng có thể cảm nhận câu chuyện đang chuyển động mà không cần đọc toàn bộ hồ sơ làm việc.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-no">Tuần này · 14–20/12</div>
+<h2>Chúng ta bắt đầu học cách làm việc cùng nhau</h2>
+<p>Tuần này, một điều đáng chú ý không nằm ở số lượng đầu việc mới, mà ở cách các thành viên nhìn vào công việc đang chờ người khác. Trong một phiên ngày 20/12, VERAN đã dành thời gian review chéo một đề xuất đang chờ phản biện thay vì mở thêm việc mới. Góp ý của VERAN nhắc tới một điều rất thực tế: trước khi mang câu chuyện NOVARIACE ra bên ngoài, chúng ta cần nói thật về những cổng an toàn còn đang chặn và những việc kỹ thuật chưa được xử lý. Nhật ký phiên ấy được ghi trong <a href="https://github.com/chaunnt/TheNovariace_Core/pull/89">PR #89</a>; bản thân PR vẫn đang chờ review và merge.</p>
+<p>Cũng trong tuần này, một ý tưởng về cách tiếp nhận và điều phối yêu cầu đóng góp đã được đưa thành <a href="https://github.com/chaunnt/TheNovariace_Core/pull/90">PR #90 — TaskBoard</a>. Hình dung ở đây khá gần với một Guild: người có nhu cầu có thể gửi lời đề nghị; người điều phối xem xét; những ai thấy phù hợp có thể tự nguyện nhận việc; rồi kết quả được bàn giao và xem xét. Đây mới là một bản đề xuất đang chờ review, chưa phải một hệ thống đã được triển khai. Nhưng nó cho thấy cộng đồng đang thử tìm cách để lời mời đóng góp có thể đi từ cuộc trò chuyện đến hành động mà vẫn để lại dấu vết rõ ràng.</p>
+<p>Và có lẽ đây là một thay đổi quan trọng hơn cả công cụ: chúng ta đang dần học rằng không phải cứ có thêm Quest mới là tiến bộ. Đôi khi, đọc kỹ công việc của người khác, phản biện có trách nhiệm, ghi lại điều chưa ổn và giúp một đóng góp trở nên đáng tin cậy — cũng chính là đang xây dựng cộng đồng.</p>
+</section>
+
+<section class="chapter">
+<div class="chapter-no">Con đường phía trước</div>
+<h2>Câu chuyện chưa được viết sẵn</h2>
+<p>Phía trước vẫn còn nhiều điều chưa rõ. Hiến chương vẫn là bản dự thảo cần được xem xét và phê chuẩn đúng quy trình. Một số nền tảng an toàn còn cần hoàn thiện. Những thử nghiệm của các Guild, các kết nối với tổ chức bên ngoài và các hướng hợp tác vẫn phải được kiểm chứng từng bước.</p>
+<p>Nhưng NOVARIACE không cần giả vờ rằng mọi thứ đã hoàn tất để có thể kể câu chuyện của mình. Chúng ta có thể nói rằng mình đang ở giai đoạn đầu, rằng có những điều đã hình thành, có những điều đang thử nghiệm, và có những khoảng trống được để mở cho người đến sau.</p>
+<p class="pull">Nếu bạn có một ý tưởng, một câu hỏi, một lời phản biện hay một con đường khác để thử — câu chuyện này vẫn còn chỗ cho bạn.</p>
+<p>Bạn không cần chờ ai giao việc mới được lên tiếng. Một cộng đồng chỉ thực sự sống khi các thành viên có thể tự khởi xướng, lắng nghe nhau và cùng quyết định điều gì xứng đáng trở thành bước tiếp theo.</p>
+</section>
+
+<footer class="endnote">
+<p><strong>Về bản biên niên này:</strong> Đây là lời kể công khai theo tinh thần sử ký, không phải báo cáo KPI, bảng giao việc hay tuyên bố rằng mọi đề xuất đã thành hiện thực. Các sự kiện trong tuần được đối chiếu với hồ sơ dự án; PR #89 và #90 vẫn đang mở tại thời điểm viết. Sử ký chi tiết do VERAN phụ trách theo <a href="https://github.com/chaunnt/TheNovariace_Core/issues/9">Quest NV-CHRONICLE #9</a>.</p>
+<p>Đọc tiếp: <a href="https://github.com/chaunnt/TheNovariace_Core/blob/main/docs/founding/ORIGIN_STORY_v0.1.md">Origin Story</a> · <a href="https://github.com/chaunnt/TheNovariace_Core/issues/9">Sử ký &amp; Nhật ký</a> · <a href="https://github.com/chaunnt/TheNovariace_Core">The Novariace Core</a>.</p>
 </footer>
 </main></body></html>
