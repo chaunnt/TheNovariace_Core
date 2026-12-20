@@ -17,6 +17,12 @@ const moduleRegistry = [
     ratelimit: require('../API/SampleModuleWithMCP/route/SampleModuleWithMCPRoute').ratelimit,
     handlers: require('../API/SampleModuleWithMCP/manager/SampleModuleWithMCPManager'),
   },
+  {
+    moduleName: 'TaskBoard',
+    routes: require('../API/TaskBoard/route'),
+    ratelimit: require('../API/TaskBoard/route/TaskBoardRoute').ratelimit,
+    handlers: require('../API/TaskBoard/manager/TaskBoardManager'),
+  },
 ];
 
 module.exports = moduleRegistry;
