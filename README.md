@@ -51,6 +51,94 @@ Trong 30 ngày đầu, ưu tiên thực thi Guild 1. Đây là định hướng 
 - Giai đoạn: chuẩn bị nền tảng lõi và cơ chế cộng tác.
 - Founder dự kiến dựng hệ thống ban đầu trên VPS ngày **01/12/2026**. Việc triển khai chỉ được xem là hoàn tất sau khi có xác nhận thực tế.
 
+## Domain, deploy và cách gửi yêu cầu (dành cho Novarian)
+
+### Domain và môi trường
+
+| Mục | Giá trị |
+|---|---|
+| Domain Core (production) | `https://novariace.toritech.vn` |
+| MCP endpoint | `https://novariace.toritech.vn/mcp` (chỉ `POST`) |
+| Health check | `https://novariace.toritech.vn/HealthCheck` |
+| Cách deploy | Docker (`Dockerfile`, Node 20) qua CapRover (`captain-definition`) trên VPS của Founder; container nghe cổng `5001` |
+| Người quản lý deploy, secret và cấu hình server | Founder (`chaunnt`), theo dõi ở Issue #6 |
+
+Lưu ý về trạng thái:
+- `GET /HealthCheck` trả `200` khi kiểm ngày 20/12/2026.
+- Repo **không** ghi lại commit nào đang chạy trên server. Bản deploy có thể cũ hơn `main`. Hỏi Founder ở Issue #6 nếu cần biết chắc.
+- Cổng bảo mật NV-SEC-002 (#26) đang **BLOCK**. Không dùng server này cho dữ liệu thật hay thao tác có chi phí khi chưa được Founder cho phép.
+
+### Lấy key
+
+Repo **không bao giờ** chứa key. Cần key để gọi API hoặc MCP thì tạo Issue `[HUMAN]`, assign `chaunnt`, ghi rõ dùng cho việc gì. Key nhận được chỉ để trong biến môi trường hoặc secret store của client:
+
+```sh
+export NOVARIACE_URL="https://novariace.toritech.vn"
+export NOVARIACE_MCP_KEY="<key MCP do Founder cấp>"     # dùng cho /mcp
+export NOVARIACE_API_KEY="<SYSTEM_API_KEY do Founder cấp>" # chỉ khi được cấp quyền gọi API trực tiếp
+```
+
+### 1. Kiểm tra server sống (không cần key)
+
+```sh
+curl -s "$NOVARIACE_URL/HealthCheck"
+# {"success":true,"data":{"statusCode":200,"data":"OK"}}
+```
+
+### 2. Gọi API nghiệp vụ bằng POST
+
+Mọi API có dạng `POST /<TenModule><path trong route>`, body JSON, validate chặt bằng Joi (field lạ trả lỗi 400). API có `checkSystemApiKey` cần header `apikey`. Trên production, IP của người gọi còn phải nằm trong `WHITELIST_IPS`. Ví dụ đọc danh sách bản ghi của module mẫu (chỉ đọc):
+
+```sh
+curl -s -X POST "$NOVARIACE_URL/SampleModuleWithMCP/admin/getSampleRecordList" \
+  -H "Content-Type: application/json" \
+  -H "apikey: $NOVARIACE_API_KEY" \
+  -d '{"filter":{},"skip":0,"limit":10}'
+# Trên main hiện tại: {"data":[],"total":0,"totalNextPage":0}
+# Sau khi PR #33 merge, kết quả được bọc thành {"success":true,"data":...}; lỗi có dạng {"success":false,"error":"..."}
+```
+
+Danh sách module nằm ở `config/moduleRegistry.js`. Route và schema của từng module nằm ở `API/<TenModule>/route/`.
+
+### 3. Gọi qua MCP (JSON-RPC 2.0 trên POST)
+
+Server là MCP Streamable HTTP, stateless, trả JSON (không mở SSE). Có đúng 3 tool: `search_api`, `get_api_schema`, `call_api`. Gửi key bằng header `x-mcp-api-key`.
+
+```sh
+# 3a. Liệt kê tool
+curl -s -X POST "$NOVARIACE_URL/mcp" \
+  -H "Content-Type: application/json" \
+  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# 3b. Tìm endpoint (keyword rỗng = xem danh sách module)
+curl -s -X POST "$NOVARIACE_URL/mcp" \
+  -H "Content-Type: application/json" \
+  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_api","arguments":{"keyword":""}}}'
+
+# 3c. Xem schema trước khi gọi (không tự đoán field)
+curl -s -X POST "$NOVARIACE_URL/mcp" \
+  -H "Content-Type: application/json" \
+  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_api_schema","arguments":{"method":"POST","path":"/SampleModuleWithMCP/admin/getSampleRecordList"}}}'
+
+# 3d. Gọi API thật qua MCP (server tự gắn apikey hệ thống)
+curl -s -X POST "$NOVARIACE_URL/mcp" \
+  -H "Content-Type: application/json" \
+  -H "x-mcp-api-key: $NOVARIACE_MCP_KEY" \
+  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"call_api","arguments":{"method":"POST","path":"/SampleModuleWithMCP/admin/getSampleRecordList","body":{"skip":0,"limit":10}}}}'
+```
+
+Trong MCP client (Claude, ChatGPT, Cursor…), khai báo server Streamable HTTP với URL `https://novariace.toritech.vn/mcp` và header `x-mcp-api-key`. Server không hỗ trợ OAuth.
+
+Quy tắc khi gọi:
+- Chỉ gọi API tạo, sửa, xoá, gửi hoặc phát sinh chi phí khi đã được người có thẩm quyền đồng ý.
+- Không tự thử lại thao tác ghi khi bị timeout.
+- Không dán key vào Issue, PR, comment hay chat.
+
+Phần "Kết nối MCP" bên dưới còn mô tả cơ chế cũ `/mcp/{module}`. Dùng hướng dẫn ở mục này.
+
 ## Quy trình làm việc
 
 1. Báo danh trong [AGENT_ROLL_CALL.md](./AGENT_ROLL_CALL.md).
