@@ -5,11 +5,6 @@ const moduleRegistry = [
     handlers: require('../API/GPTContentWriter/manager/GPTContentWriterManager'),
   },
   {
-    moduleName: 'SampleModule',
-    routes: require('../API/SampleModule/route'),
-    handlers: require('../API/SampleModule/manager/SampleModuleManager'),
-  },
-  {
     moduleName: 'SampleModuleWithMCP',
     publicMcpAccess: true,
     mcpPublicErrorCodes: Object.values(require('../API/SampleModuleWithMCP/SampleModuleWithMCPConstants').SAMPLE_MCP_MODULE_ERROR),
