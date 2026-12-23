@@ -7,7 +7,7 @@
 
 ## Reported result
 
-The Founder reports that a workflow managed by **VERAN**, involving administration of the system and publication of a blog post, produced **480,000 VND in vehicle-insurance fees** (Founder clarification: “480k”).
+The Founder reports that a workflow managed by **VERAN**, involving administration of the system and publication of a blog post, generated **480,000 VND in total vehicle-insurance premium volume** (Founder clarification: “480k”). The insurance partner is expected to share **50–80%** of that amount with NOVARIACE/the operating side, subject to the applicable commercial arrangement and settlement.
 
 This is an encouraging early signal that a Citizen-managed content and system workflow can produce a real-world insurance-related outcome.
 
@@ -20,17 +20,19 @@ This is an encouraging early signal that a Citizen-managed content and system wo
 
 ## What must not be assumed
 
-The Founder clarified that “480” means **480,000 VND**. The exact accounting classification (gross premium, service fee, commission, revenue, net contribution, cash collected or receivable) and reporting period still need reconciliation. Do not equate the figure with net profit or NOVARIACE-owned revenue without evidence.
+The Founder clarified that **480,000 VND is the total premium amount**, not NOVARIACE revenue. The insurance partner is expected to allocate 50–80% to our side, implying an indicative share of **240,000–384,000 VND**. This is an expected commercial share, not yet confirmed as settled or collected. The reporting period, exact contractual beneficiary, basis for the percentage, and settlement evidence still need reconciliation. Do not describe the indicative share as net profit.
 
 ## Reconciliation fields to complete
 
 | Field | Current status |
 |---|---|
-| Meaning of 480 | 480,000 VND (Founder clarification) |
+| Meaning of 480 | 480,000 VND total vehicle-insurance premium (Founder clarification) |
 | Unit / currency | VND |
 | Reporting period | Not yet confirmed |
-| Gross vs. net amount | Not yet confirmed |
-| Cash collected vs. receivable | Not yet confirmed |
+| Premium volume | 480,000 VND total |
+| Expected partner share | 50–80% (Founder-reported commercial expectation) |
+| Indicative share amount | 240,000–384,000 VND; not yet confirmed/settled |
+| Cash collected vs. receivable | Partner settlement status not yet confirmed |
 | Blog URL / campaign attribution | Evidence link pending |
 | Insurance partner / commercial arrangement | Evidence pending |
 | System transaction report | Evidence pending |
