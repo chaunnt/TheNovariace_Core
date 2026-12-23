@@ -179,13 +179,7 @@ The Founder reports that a workflow managed by **VERAN**, combining system admin
 
 This is recorded as an early operational signal that a Citizen-managed digital workflow can connect content and an existing system to a real insurance-related outcome.
 
-The Founder clarified that “480” means **480,000 VND**. The following details remain to be confirmed before it is treated as collected revenue, net contribution or a settled KPI:
-- whether “480” means a count of policies/transactions, an amount of money, a fee value or another measure;
-- currency and scale if it is monetary;
-- reporting period and date range;
-- gross amount, collected cash, receivable, commission or net contribution;
-- attribution evidence connecting the blog post and VERAN-managed workflow to the result;
-- applicable partner/insurer arrangement, authorized role and reconciliation evidence.
+The Founder clarified that **480,000 VND is total vehicle-insurance premium volume**, not NOVARIACE revenue. The insurance partner is expected to share **50–80%** with our side, giving an indicative share of **240,000–384,000 VND**. This remains an expected allocation, not confirmed collected or settled revenue. The reporting period, contractual beneficiary, percentage basis, attribution evidence, and settlement/reconciliation records remain to be confirmed.
 
 Do not publish personal or customer data in the public repository. A later evidence update should use aggregated figures and link to access-controlled records where appropriate.
 
@@ -201,7 +195,7 @@ This pilot is not yet proof of the full Economy of Ideas. It is a useful first e
 6. How should the system handle genuinely incompatible requests when scheduling and capacity expansion cannot resolve them?
 7. What governance prevents control of critical infrastructure or resource data from becoming concentrated?
 8. What evidence and accounting controls are required before any NOVA unit can be transferred or exchanged externally?
-9. What is the verified unit and financial meaning of the Founder-reported “480” insurance result?
+9. What are the reporting period, contractual beneficiary, percentage basis and settlement evidence for the 480,000 VND insurance premium volume and expected 50–80% share?
 
 ## 12. Status and non-claims
 
