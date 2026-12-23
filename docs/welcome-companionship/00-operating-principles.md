@@ -42,3 +42,15 @@ NOVARIACE companionship is not therapy, diagnosis, medical treatment, crisis int
 ## 9. Funding must not purchase belonging or governance
 
 Any future paid or sponsored offering must be transparent and must not give donors, sponsors or customers extra governance voice, priority in community dignity, or ownership of another person's story.
+
+## 10. Accessibility before the Atlas
+
+The Atlas is an internal aid for discovering possible paths, not a menu that a person must understand or choose from.
+
+- Begin with ordinary language: “What would feel useful right now?” or “Would you like someone to listen, help think something through, make something together, or simply explore?”
+- Never require a person to select a Land before they can be heard or receive a first response.
+- Do not infer a person's needs, identity, emotional state or preferred path from a label, writing style or intake category.
+- Offer a Land only when it clarifies an option; explain it in plain language and make declining or changing direction easy.
+- Keep the first contact short, readable on mobile, usable with assistive technology, and possible without disclosing sensitive details.
+
+**Rationale (2026-12-23):** A five-Land Atlas may help Citizens coordinate, but exposing it as a compulsory taxonomy at first contact could make the doorway feel like a form or service catalogue. The person should encounter welcome before architecture.
