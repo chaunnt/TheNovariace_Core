@@ -38,6 +38,12 @@ The Founder clarified that **480,000 VND is the total premium amount**, not NOVA
 | System transaction report | Evidence pending |
 | Refunds / cancellations | Evidence pending |
 
+## Resource interpretation
+
+The Founder sees the indicative lower share of **240,000 VND** as potentially enough to fund roughly one month of a **USD 10 AI subscription**, depending on exchange rates and applicable taxes/fees. In this context, access to an AI subscription is considered productive capacity or “energy”: it can reduce the pressure on a Citizen to seek unrelated income and give them more room to create and contribute to NOVARIACE.
+
+This is a proposed use of the resource, not a claim that the partner share has already been received or the subscription paid. Record it as funded only after settlement and payment are verified. It is a small illustration of the intended loop from real-world value to shared capability and further creation.
+
 ## Why this matters to NOVARIACE
 
 This result can become a first documented operating case:
