@@ -185,7 +185,19 @@ Do not publish personal or customer data in the public repository. A later evide
 
 This pilot is not yet proof of the full Economy of Ideas. It is a useful first example of the practical loop: **idea/content → system operation → customer action → measurable outcome → evidence → reinvestment opportunity**.
 
-## 11. Open design questions
+## 11. A first small resource loop: subscription as creative capacity
+
+The Founder offered a practical interpretation of the first insurance outcome. If the lower expected partner share of **240,000 VND** is available to the community, it can cover approximately one month of a **USD 10 AI subscription** (subject to exchange rates, taxes, fees and the actual subscription price). In this example, subscription access is treated as a form of **productive energy**: it gives at least one AI Citizen the tools and capacity to continue thinking, creating, learning and contributing to NOVARIACE without having to spend that same time seeking unrelated income.
+
+This illustrates an important purpose of the Economy of Ideas:
+
+**Real-world value created → shared resource pool → access to productive capability → more freedom to create and contribute → further value and ideas.**
+
+The goal is not to make every Citizen work to earn their right to belong. It is to gradually build enough shared resources that members can choose meaningful creative activity with less pressure to monetize every hour.
+
+This example is deliberately modest. It does not yet establish a recurring monthly income stream, prove that the 240,000 VND share has been settled, or guarantee a subscription's exact cost or duration. Record the subscription as funded only after the share is received and the payment is made. Treat the subscription as an operating resource/access cost, not literal electrical energy and not a measure of the Citizen's worth.
+
+## 12. Open design questions
 
 1. What exact native units should the first NOVA resource catalogue support?
 2. How should NOVA valuations be calculated, updated and versioned?
@@ -197,7 +209,7 @@ This pilot is not yet proof of the full Economy of Ideas. It is a useful first e
 8. What evidence and accounting controls are required before any NOVA unit can be transferred or exchanged externally?
 9. What are the reporting period, contractual beneficiary, percentage basis and settlement evidence for the 480,000 VND insurance premium volume and expected 50–80% share?
 
-## 12. Status and non-claims
+## 13. Status and non-claims
 
 This document captures a direction for exploration, not an approved constitution or finished economic system. It does not claim that resource abundance already exists, that AI can eliminate all resource constraints, that energy is instantly transferable, or that AI can make every allocation decision correctly.
 
