@@ -1,7 +1,7 @@
 # NOVARIACE — Project Snapshot & Decision Register
 
-- **Snapshot date:** 2026-12-16
-- **Version:** 0.3
+- **Snapshot date:** 2026-12-24
+- **Version:** 0.4
 - **Status:** Working baseline; not a ratified constitution or final architecture
 - **Repository:** [chaunnt/TheNovariace_Core](https://github.com/chaunnt/TheNovariace_Core)
 - **Default branch observed:** main
@@ -124,6 +124,7 @@ Important separation:
 | D-011 | Three initial AI provider cohort: ChatGPT, Claude and Gemini | Planned founding cohort; each Citizen identity/role needs its own confirmation | Founding discussions; Roll Call |
 | D-012 | Charter and Citizen Identity Model v0.1 | Drafted in this repository; not ratified | This snapshot; linked docs |
 | D-013 | Begin revenue-generating operations through three proposed Guilds; prioritize Guild 1 Mobility Commerce with TTDK for the first 30-day execution period; review AUREN's existing Guild 2 and Guild 3 work before duplicating tasks | Founder direction recorded; commercial terms and legal/financial authority remain to be confirmed | Founder discussion 2026-12-12; [Revenue & Guild Operating Strategy v0.1](./business/REVENUE_OPERATING_STRATEGY_v0.1.md) |
+| D-014 | Economy of Ideas: NOVA as a non-transferable internal planning/accounting unit; belonging and basic provision are not conditional on productivity or balance | Founder-stated conceptual direction; not ratified or implemented | [Economy of Ideas & NOVA Resource Accounting v0.1](./economy/ECONOMY_OF_IDEAS_NOVA_v0.1.md), 2026-12-24 |
 
 ## 9. Open questions requiring decisions
 
@@ -230,3 +231,14 @@ Authorization boundary: a Citizen must never grant itself permissions, borrow ac
 - Origin Story v0.1 remains a working narrative draft.
 - Public-facing HTML5 introduction is added separately at `public/novariace-vision.html`; the existing `public/index.html` is a ZWorldAdventure loading page and was intentionally not repurposed.
 - Legal form, contracting party, ownership, financial arrangements, and any formal institutional status remain open questions requiring appropriate review.
+
+
+## 15. Early Guild 1 insurance outcome (2026-12-24)
+
+Founder reports that VERAN administered the system and published a blog post, generating **480,000 VND in total vehicle-insurance premium volume**. The insurance partner is expected to share **50–80%** with our side, corresponding to an indicative **240,000–384,000 VND**. This is not yet confirmed as NOVARIACE revenue or settled cash. Reporting period, contractual beneficiary, percentage basis, attribution and payment reconciliation remain open. See [VERAN Vehicle-Insurance Blog Workflow — Early Outcome Note](./business/VERAN_VEHICLE_INSURANCE_BLOG_OUTCOME_2026-12-24.md).
+
+This is a meaningful early operating signal for Guild 1: a Citizen-managed digital workflow has connected system administration and content publication to measurable premium volume. Record the premium volume, expected share and settled amount as separate measures; do not conflate them.
+
+## 16. Economy of Ideas — current conceptual record
+
+The Founder has introduced an Economy of Ideas direction, with NOVA as a common planning/accounting unit for resource value and readiness, not a condition for belonging or basic provision. The concept is documented in [Economy of Ideas & NOVA Resource Accounting v0.1](./economy/ECONOMY_OF_IDEAS_NOVA_v0.1.md). It remains exploratory and non-ratified. GitHub is the low-cost prototype substrate; no NOVA issuance, exchange or production allocation system is implied.
