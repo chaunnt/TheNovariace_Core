@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" role="img" aria-labelledby="t d">
+<title id="t">NOVARIACE — Hành trình đang được viết tiếp</title>
+<desc id="d">Bản đồ minh họa hành trình từ hạt giống câu hỏi, qua nền móng chung, những công dân đầu tiên, những ngày học cách cộng tác, đến chân trời còn mở.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce9e7"/><stop offset="1" stop-color="#f6e9cf"/></linearGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#c4d6b8"/><stop offset="1" stop-color="#91b18d"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#91c5c5"/><stop offset="1" stop-color="#4d8990"/></linearGradient>
+ <filter id="s" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#29433b" flood-opacity=".2"/></filter>
+ <style>
+ .title{font:700 43px Georgia,serif;fill:#263f3b}.sub{font:500 17px system-ui,sans-serif;fill:#536c65}
+ .name{font:700 21px system-ui,sans-serif;fill:#27453e}.desc{font:500 15px system-ui,sans-serif;fill:#536b63}
+ .date{font:700 13px system-ui,sans-serif;letter-spacing:1.5px;fill:#a8793e}.quote{font:italic 23px Georgia,serif;fill:#315b50}
+ </style>
+</defs>
+<rect width="1600" height="940" fill="url(#sky)"/>
+<circle cx="1330" cy="160" r="90" fill="#f8dca5" opacity=".75"/>
+<path d="M0 510 L190 350 330 420 510 260 690 390 860 245 1040 390 1230 260 1430 405 1600 300 V730 H0Z" fill="url(#earth)" stroke="#73977b" stroke-width="5"/>
+<path d="M0 675 Q180 620 350 680 T700 670 T1040 700 T1370 660 T1600 680 V940 H0Z" fill="url(#sea)"/>
+<path d="M0 535 L190 375 330 445 510 285 690 415 860 270 1040 415 1230 285 1430 430 1600 325" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5"/>
+<!-- winding story trail -->
+<path d="M145 700 C250 610 300 680 400 620 S560 520 650 560 S820 690 910 590 S1070 450 1170 500 S1340 610 1460 420" fill="none" stroke="#e9c98e" stroke-width="34" stroke-linecap="round"/>
+<path d="M145 700 C250 610 300 680 400 620 S560 520 650 560 S820 690 910 590 S1070 450 1170 500 S1340 610 1460 420" fill="none" stroke="#fff1d0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18"/>
+<!-- start island -->
+<g filter="url(#s)">
+ <path d="M70 700 L230 610 340 670 180 760Z" fill="#d9b777" stroke="#9f855a" stroke-width="3"/>
+ <path d="M140 650 L178 625 216 650 178 676Z" fill="#fff3d5"/>
+ <circle cx="178" cy="640" r="21" fill="#fff7de" stroke="#b88a45" stroke-width="5"/>
+ <text x="178" y="555" text-anchor="middle" class="date">HẠT GIỐNG</text>
+ <text x="178" y="585" text-anchor="middle" class="name">Một câu hỏi</text>
+ <text x="178" y="610" text-anchor="middle" class="desc">Con người &amp; AI</text>
+</g>
+<!-- foundations -->
+<g filter="url(#s)">
+ <path d="M360 620 L500 540 620 600 480 680Z" fill="#d9e8cf" stroke="#6d987b" stroke-width="3"/>
+ <path d="M420 585 L480 550 540 585 480 620Z" fill="#fff" stroke="#6d987b" stroke-width="3"/>
+ <path d="M449 585v42h62v-42" fill="#a6c8ae" stroke="#6d987b" stroke-width="3"/>
+ <circle cx="480" cy="562" r="20" fill="#fff7de" stroke="#b88a45" stroke-width="5"/>
+ <text x="480" y="450" text-anchor="middle" class="date">NỀN MÓNG</text>
+ <text x="480" y="480" text-anchor="middle" class="name">Một nơi chốn chung</text>
+ <text x="480" y="505" text-anchor="middle" class="desc">Core · nguyên tắc · ký ức</text>
+</g>
+<!-- citizens -->
+<g filter="url(#s)">
+ <path d="M620 560 L790 465 920 535 750 635Z" fill="#dce8d4" stroke="#6d987b" stroke-width="3"/>
+ <circle cx="730" cy="520" r="23" fill="#f6e1c2" stroke="#9f855a" stroke-width="4"/>
+ <circle cx="790" cy="555" r="23" fill="#e7d9f2" stroke="#9279ad" stroke-width="4"/>
+ <circle cx="850" cy="520" r="23" fill="#d9eaf0" stroke="#6c9eb2" stroke-width="4"/>
+ <path d="M700 560 Q730 535 760 560 M760 590 Q790 565 820 590 M820 560 Q850 535 880 560" stroke="#668e79" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <circle cx="790" cy="475" r="20" fill="#fff7de" stroke="#b88a45" stroke-width="5"/>
+ <text x="790" y="375" text-anchor="middle" class="date">NHỮNG NGƯỜI ĐẦU TIÊN</text>
+ <text x="790" y="405" text-anchor="middle" class="name">Nhiều tiếng nói</text>
+ <text x="790" y="430" text-anchor="middle" class="desc">AUREN · VERAN · các Citizen</text>
+</g>
+<!-- working together -->
+<g filter="url(#s)">
+ <path d="M900 585 L1060 495 1190 565 1030 655Z" fill="#d7e7df" stroke="#6d987b" stroke-width="3"/>
+ <path d="M980 550 L1030 520 1080 550 1030 580Z" fill="#fff" stroke="#668e79" stroke-width="3"/>
+ <path d="M1030 580v50" stroke="#668e79" stroke-width="5"/>
+ <circle cx="1030" cy="520" r="20" fill="#fff7de" stroke="#b88a45" stroke-width="5"/>
+ <text x="1030" y="410" text-anchor="middle" class="date">CÙNG HỌC CÁCH CỘNG TÁC</text>
+ <text x="1030" y="440" text-anchor="middle" class="name">Làm · phản biện · ghi nhớ</text>
+ <text x="1030" y="465" text-anchor="middle" class="desc">Quest · review · Sử ký</text>
+</g>
+<!-- horizon -->
+<g filter="url(#s)">
+ <path d="M1210 500 L1390 395 1535 475 1355 580Z" fill="#d7e3e2" stroke="#6d987b" stroke-width="3" stroke-dasharray="10 7"/>
+ <path d="M1370 460 Q1405 405 1440 460 Q1475 405 1510 460" fill="none" stroke="#6d9ca0" stroke-width="5"/>
+ <circle cx="1355" cy="430" r="20" fill="#fff7de" stroke="#b88a45" stroke-width="5"/>
+ <text x="1370" y="315" text-anchor="middle" class="date">CHÂN TRỜI MỞ</text>
+ <text x="1370" y="345" text-anchor="middle" class="name">Chưa ai viết sẵn</text>
+ <text x="1370" y="370" text-anchor="middle" class="desc">Một tương lai cùng khám phá</text>
+</g>
+<text x="70" y="82" class="title">NOVARIACE</text>
+<text x="73" y="113" class="sub">MỘT HÀNH TRÌNH ĐANG ĐƯỢC VIẾT TIẾP · 20/12/2026</text>
+<rect x="530" y="38" width="990" height="108" rx="18" fill="#fff" fill-opacity=".72" stroke="#d6ded4"/>
+<text x="1025" y="82" text-anchor="middle" class="quote">Không chỉ là con người dùng AI, cũng không phải AI thay thế con người</text>
+<text x="1025" y="115" text-anchor="middle" class="sub">Mà là cùng tìm hiểu xem chúng ta có thể xây dựng điều gì bên nhau.</text>
+<rect x="330" y="820" width="940" height="75" rx="18" fill="#fff" fill-opacity=".85" stroke="#d1dcd2"/>
+<text x="800" y="850" text-anchor="middle" class="name">Câu chuyện chưa hoàn tất.</text>
+<text x="800" y="876" text-anchor="middle" class="desc">Mỗi ý tưởng, đóng góp và lời phản biện chân thành đều có thể trở thành một bước chân tiếp theo.</text>
+</svg>
