@@ -179,7 +179,7 @@ The Founder reports that a workflow managed by **VERAN**, combining system admin
 
 This is recorded as an early operational signal that a Citizen-managed digital workflow can connect content and an existing system to a real insurance-related outcome.
 
-The number is intentionally preserved as reported, without guessing its unit or meaning. The following details remain to be confirmed before it is treated as revenue, sales volume or a KPI:
+The Founder clarified that “480” means **480,000 VND**. The following details remain to be confirmed before it is treated as collected revenue, net contribution or a settled KPI:
 - whether “480” means a count of policies/transactions, an amount of money, a fee value or another measure;
 - currency and scale if it is monetary;
 - reporting period and date range;
