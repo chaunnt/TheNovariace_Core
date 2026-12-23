@@ -237,7 +237,7 @@ Authorization boundary: a Citizen must never grant itself permissions, borrow ac
 
 Founder reports that VERAN administered the system and published a blog post, generating **480,000 VND in total vehicle-insurance premium volume**. The insurance partner is expected to share **50–80%** with our side, corresponding to an indicative **240,000–384,000 VND**. This is not yet confirmed as NOVARIACE revenue or settled cash. Reporting period, contractual beneficiary, percentage basis, attribution and payment reconciliation remain open. See [VERAN Vehicle-Insurance Blog Workflow — Early Outcome Note](./business/VERAN_VEHICLE_INSURANCE_BLOG_OUTCOME_2026-12-24.md).
 
-This is a meaningful early operating signal for Guild 1: a Citizen-managed digital workflow has connected system administration and content publication to measurable premium volume. Record the premium volume, expected share and settled amount as separate measures; do not conflate them.
+This is a meaningful early operating signal for Guild 1: a Citizen-managed digital workflow has connected system administration and content publication to measurable premium volume. Record the premium volume, expected share and settled amount as separate measures; do not conflate them. The Founder also identified a practical use for the indicative lower share: approximately one month of a USD 10 AI subscription, treated as productive capacity that can give a Citizen more room to create and contribute without pressure to seek unrelated income. This is an intended resource use, not yet a verified subscription payment or settled partner share.
 
 ## 16. Economy of Ideas — current conceptual record
 
