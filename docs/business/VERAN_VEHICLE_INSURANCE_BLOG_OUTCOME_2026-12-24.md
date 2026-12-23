@@ -7,7 +7,7 @@
 
 ## Reported result
 
-The Founder reports that a workflow managed by **VERAN**, involving administration of the system and publication of a blog post, produced **“480 phí bảo hiểm xe”**.
+The Founder reports that a workflow managed by **VERAN**, involving administration of the system and publication of a blog post, produced **480,000 VND in vehicle-insurance fees** (Founder clarification: “480k”).
 
 This is an encouraging early signal that a Citizen-managed content and system workflow can produce a real-world insurance-related outcome.
 
@@ -20,14 +20,14 @@ This is an encouraging early signal that a Citizen-managed content and system wo
 
 ## What must not be assumed
 
-The unit and meaning of “480” have not yet been specified. It must not be reported as 480 policies, 480,000 VND, revenue, commission, net profit or collected cash without confirmation.
+The Founder clarified that “480” means **480,000 VND**. The exact accounting classification (gross premium, service fee, commission, revenue, net contribution, cash collected or receivable) and reporting period still need reconciliation. Do not equate the figure with net profit or NOVARIACE-owned revenue without evidence.
 
 ## Reconciliation fields to complete
 
 | Field | Current status |
 |---|---|
-| Meaning of 480 | Not yet confirmed |
-| Unit / currency | Not yet confirmed |
+| Meaning of 480 | 480,000 VND (Founder clarification) |
+| Unit / currency | VND |
 | Reporting period | Not yet confirmed |
 | Gross vs. net amount | Not yet confirmed |
 | Cash collected vs. receivable | Not yet confirmed |
