@@ -2,7 +2,10 @@ export function createCitizen({ map, profile, onOpen }) {
   const node = document.createElement("div");
   node.className = "citizen";
   node.setAttribute("aria-label", profile.name + " is walking around the village");
-  node.innerHTML = '<button type="button" aria-label="Open AUREN home and work"><div class="person"></div><span>AUREN</span></button>';
+  node.innerHTML = '<button type="button"><div class="person"></div><span></span></button>';
+  node.dataset.citizen = profile.id;
+  node.querySelector("span").textContent = profile.name;
+  node.querySelector("button").setAttribute("aria-label", "Open " + profile.name + " home and work");
   node.querySelector("button").addEventListener("click", onOpen);
   map.appendChild(node);
 

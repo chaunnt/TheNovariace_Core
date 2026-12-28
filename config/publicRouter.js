@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { createWorldLibraryRouter } = require('./worldLibraryRouter');
 
 const PUBLIC_FILES_ROOT_DIRECTORY = path.resolve(__dirname, '../public');
 const PUBLIC_FILE_NAME_PATTERN = /^[^.\/\\\\\0][^\/\\\\\0]*$/;
@@ -53,6 +54,8 @@ function createPublicRouter() {
       res.setHeader('X-Content-Type-Options', 'nosniff');
     },
   }));
+
+  router.use('/library', createWorldLibraryRouter());
 
   router.get('/:fileName', sendPublicFile);
   router.use(function (req, res) {

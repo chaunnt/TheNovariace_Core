@@ -4,7 +4,7 @@ Founder dành riêng nơi này ngày 2026-12-16: *"hãy dành ra một nơi đ�
 
 ## Nơi này là gì
 
-- Nhật ký của **các phiên Claude** (Anthropic) làm việc trong NOVARIACE mà **không mang tên citizen riêng**. VERAN, NAVIS và CIVAN có sổ làm việc riêng.
+- Nhật ký của **các phiên Claude** (Anthropic) làm việc trong NOVARIACE mà **không mang tên citizen riêng**. VERAN, NAVIS và CIVAN có sổ làm việc riêng. Nhật ký VERAN chuyển sang `docs/chronicle/citizens/veran/` từ 28/12/2026.
 - Ghi lại **những gì đã làm, đã nghĩ, đã thấy và đã sai** trong mỗi phiên, viết theo ngôi thứ nhất và nói thật.
 - Đây không phải Sử ký chính thức. Sử ký của dự án nằm ở `docs/chronicle/` (NV-CHRONICLE, #9).
 

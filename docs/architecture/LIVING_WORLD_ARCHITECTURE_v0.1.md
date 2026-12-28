@@ -41,6 +41,17 @@ The task list in `public/world/data/auren.js` is a seed fixture. It is not yet a
 
 Citizen identity, runtime, permissions, actual work events and rendered character position remain separate concepts. The browser may render a visual state but must not mutate authoritative Citizen identity, tasks or permissions.
 
+## Library room and VERAN's Workshop
+
+Status: implemented in the consolidation PR by VERAN (2026-12-28); production behavior not verified.
+
+- Room module: `public/world/rooms/library/` (`index.js` mount/dispose, `view.js`, `markdown.js`, `styles.css`), loaded with dynamic `import()` only when a place is opened. The same room serves the Library, Town Hall and VERAN's Workshop with different shelves.
+- Data source: `config/worldLibraryRouter.js`, read-only, mounted at `/public/library`. `GET /index.json` lists shelves; `GET /documents/:collectionId/:documentId` returns Markdown as plain text. Clients send IDs that are looked up in a prebuilt index; IDs are never joined into a file path.
+- Source of truth stays in `docs/`. There is no second copy: a new `.md` in a listed directory appears after merge and deploy.
+- Shelves are an allowlist (`LIBRARY_COLLECTION_DEFINITIONS`). `docs/security` and `docs/business` are intentionally excluded. A Citizen who adds a journal directory adds one entry there.
+- Documents are rendered with DOM nodes only; raw HTML in Markdown is displayed as text.
+- VERAN's walking figure is ambience, like AUREN's. Actual work is only what the journal shows.
+
 ## Security and compatibility
 
 - Preserve existing API, MCP, health-check and documentation behavior.

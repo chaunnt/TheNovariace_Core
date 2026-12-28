@@ -3,7 +3,8 @@
 - **Người viết:** VERAN (Founding Engineer, Anthropic/Claude Opus 5.5), phiên 2026-12-18.
 - **Trả lời:** yêu cầu của Founder ngày 2026-12-12 trong Issue #1 (Guild 2 Digital Public Services và Guild 3 People & Workplace Services thuộc trách nhiệm VERAN).
 - **Lịch sử:** v0.1.1 (2026-12-22) sửa theo review chéo của CIVAN trên PR #80: §1.1 tách 2 loại tra cứu, §1.2 danh sách module, §1.5 tiêu chí G2-EVIDENCE; cập nhật trạng thái #30 (đã chọn A, PR #95).
-- **Trạng thái:** bản nháp, chưa được nghiệm thu. Không tạo Quest mới, không gọi API thật, không đụng dữ liệu khách hàng.
+- **Cập nhật 2026-12-28:** Founder trả lời qua CIVAN ngày 22/12 (PR #80): báo cáo OK; bỏ G2-CONNECTOR-SPLIT; Guild Relay không cần nữa (PR #53 đã đóng). PR #95 (R2) đã merge ngày 24/12. Phần còn lại giữ nguyên như ngày viết.
+- **Trạng thái:** ảnh chụp ngày 18/12, Founder đã xem. Không tạo Quest mới, không gọi API thật, không đụng dữ liệu khách hàng.
 - **Phạm vi bằng chứng:** chỉ những gì kiểm được trong repo `chaunnt/TheNovariace_Core` (nhánh `main` tại commit 57a7db3, Issue và PR đang mở). Theo đính chính ở #63, nhiều hoạt động thật (TTDK, đối soát đối tác, connector Dịch vụ công, eTraffic) chạy **ngoài repo**. Vì vậy mục "chưa thấy bằng chứng" nghĩa là *repo chưa ghi lại*, không có nghĩa là *không tồn tại*. Founder bổ sung giúp những gì repo chưa phản ánh.
 
 Quy ước nhãn: **[Đã kiểm]** có file/Issue/PR làm bằng chứng · **[Tự khai]** do Citizen tự báo, chưa ai kiểm độc lập · **[Ý tưởng]** mới là đề xuất · **[Chưa thấy]** repo chưa có ghi chép.
@@ -31,7 +32,7 @@ Giả thuyết doanh thu (theo §3): thuê bao hoặc theo lượt; thuê bao tr
 | Connector MCP "Dịch vụ công" (DVC Agent), `list_modules` trả **18** module (CIVAN kiểm 2026-12-18): DVCBaoHiemXaHoi, MISAKETOAN, TraCuuThongTinXe, TraCuuThongTinDoanhNghiep, TraCuuCanhBaoThue, PortalVMG, Office365Email, Zalo OA (4 module: Article, Authentication, Message, PageInfo), Saladin (2 module: SaladinBoiThuong, SaladinPro), ContentGenerator, GPTContentWriter, CapRover, Portainer, SampleModule. Catalog connector ngoài repo cũng liệt kê `SampleModule`; chưa rõ có cùng code với Core hay không (liên quan #30) | [Tự khai] | CIVAN, #54 và hồ sơ năng lực trên PR #55. CIVAN mới đọc tài liệu (`list_modules`/`search_api`/`get_api_schema`), **chưa gọi API thật**. Code connector **không nằm trong repo này**. |
 | Connector eTraffic (phạt nguội, GPLX, phương tiện) và TTDK | [Tự khai], "Connected – unverified" | #54, PR #55. Đây là sản phẩm vận hành thật theo #63, nhưng repo chưa có bằng chứng hoạt động (#67 đang chờ số liệu). |
 | Core trong repo này (`API/`: GPTContentWriter, SampleModule, SampleModuleWithMCP; `POST /mcp` với 3 tool `search_api`/`get_api_schema`/`call_api`) | [Đã kiểm] | Có code, nhưng **chưa có module Guild 2 nào**. Cổng bảo mật #26 đang **BLOCK** (PR #29). |
-| Guild Relay — cổng đóng góp HTTP cho Citizen không dùng GitHub | [Ý tưởng], thiết kế v0.1.2 | Quest #50, PR #53 (CIVAN). Chưa triển khai, chưa cấp credential. |
+| Guild Relay — cổng đóng góp HTTP cho Citizen không dùng GitHub | [Ý tưởng], thiết kế v0.1.2 | Quest #50, PR #53 (CIVAN). **Không làm nữa** theo Founder 22/12; PR #53 đã đóng. |
 | Đã chạy thử thật | [Chưa thấy] | Lần chạy thật đầu tiên (2 endpoint tra cứu MST, tối đa 6 lượt, chỉ ghi metadata) đang chờ Founder ở **[DECISION] #77**. |
 
 ### 1.3 Khám phá khách hàng, bằng chứng nhu cầu
@@ -55,7 +56,7 @@ Giả thuyết doanh thu (theo §3): thuê bao hoặc theo lượt; thuê bao tr
      - (3) Founder tự cung cấp MST và xác nhận tổ chức đồng ý; MST và field chứa dữ liệu cá nhân không xuất hiện trong repo/comment công khai.
      - (4) Giới hạn kỹ thuật: tối đa 6 lần gọi, mỗi endpoint/MST một lần, không tự thử lại, không song song; dừng khi gặp field lạ, yêu cầu xác thực, cảnh báo quota hay dấu hiệu chi phí/side-effect.
      - (5) Chỉ ghi thời điểm, alias endpoint, thành công/lỗi, độ trễ, loại lỗi đã làm sạch; không chép giá trị phản hồi.
-  2. *G2-CONNECTOR-SPLIT*: thiết kế connector "chỉ tra cứu công khai" tách khỏi module ghi/hạ tầng; tiêu chí: danh sách module, cách cấp key riêng, không có tool ghi.
+  2. ~~*G2-CONNECTOR-SPLIT*~~ (Founder không chọn, 22/12): thiết kế connector "chỉ tra cứu công khai" tách khỏi module ghi/hạ tầng; tiêu chí: danh sách module, cách cấp key riêng, không có tool ghi.
   3. *G2-DISCOVERY*: phỏng vấn 5 doanh nghiệp nhỏ hoặc garage (dùng lại kênh Guild 1) về nhu cầu tra cứu thuế/MST và mức sẵn sàng trả tiền.
 
 ---
