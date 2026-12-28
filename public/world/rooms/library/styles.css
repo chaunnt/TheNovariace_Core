@@ -12,7 +12,7 @@
 .room-library__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #456759}
 [data-room="library"] a{color:var(--mint)}
 .room-library__page{overflow-wrap:anywhere}
-.room-library__page p{color:inherit;margin:12px 0}
+.room-library__page p{color:inherit;margin:12px 0}\n.room-library__page h1{font-size:1.8rem;color:var(--cream);line-height:1.2;margin:20px 0 14px}\n.room-library__page h2{font-size:1.4rem;color:var(--gold);line-height:1.3;margin:28px 0 10px}
 .room-library__page :is(h3,h4,h5,h6){color:var(--gold);line-height:1.35;margin:26px 0 8px}
 .room-library__page h3{font-size:1.45rem;margin-top:18px}
 .room-library__page h4{font-size:1.15rem}
