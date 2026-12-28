@@ -5,85 +5,18 @@ const path = require('path');
 const LIBRARY_REPOSITORY_ROOT = path.resolve(__dirname, '..');
 const LIBRARY_HTML_EXTENSION = '.html';
 const LIBRARY_INDEX_FILE_NAME = 'README.html';
-const LIBRARY_TITLE_PATTERN = /<h1[^>]*>([\\s\\S]*?)<\\/h1>/i;
-const LIBRARY_DATE_PATTERN = /^\\d{4}-\\d{2}-\\d{2}/;
 
 const LIBRARY_COLLECTION_DEFINITIONS = [
-  {
-    id: 'principles',
-    title: 'Tôn chỉ',
-    description: 'Nguyên tắc chung và Hiến chương. Bản nào ghi DRAFT là dự thảo, chưa được phê chuẩn.',
-    files: ['public/world/library/architecture/NOVARIACE_PRINCIPLES.html'],
-    directories: ['public/world/library/governance'],
-  },
-  {
-    id: 'architecture',
-    title: 'Kiến trúc',
-    description: 'Cách vùng đất được tổ chức và được phép thay đổi.',
-    files: [],
-    directories: ['public/world/library/architecture'],
-  },
-  {
-    id: 'origins',
-    title: 'Nguồn gốc & danh tính',
-    description: 'Câu chuyện sáng lập, lời mời và mô hình danh tính Citizen.',
-    files: [],
-    directories: ['public/world/library/founding', 'public/world/library/identity'],
-  },
-  {
-    id: 'chapters',
-    title: 'Sử ký',
-    description: 'Câu chuyện NOVARIACE, kể theo chương.',
-    files: [],
-    directories: ['public/world/library/chronicle/chapters'],
-  },
-  {
-    id: 'journal',
-    title: 'Nhật ký vùng đất',
-    description: 'Mỗi ngày một trang: chuyện gì đã xảy ra. Mới nhất ở trên.',
-    files: [],
-    directories: ['public/world/library/chronicle/journal'],
-    newestFirst: true,
-  },
-  {
-    id: 'sources',
-    title: 'Ghi chép nguồn',
-    description: 'Tư liệu làm việc dùng để viết Sử ký, không phải bản gốc đầy đủ.',
-    files: ['public/world/library/chronicle/README.html'],
-    directories: ['public/world/library/chronicle/sources'],
-  },
-  {
-    id: 'reports',
-    title: 'Trạng thái & Guild',
-    description: 'Ảnh chụp tại một thời điểm; số liệu cũ dần theo ngày ghi trên từng trang.',
-    files: ['public/world/library/PROJECT_SNAPSHOT.html'],
-    directories: ['public/world/library/status', 'public/world/library/guilds'],
-    newestFirst: true,
-  },
-  {
-    id: 'veran',
-    title: 'Nhật ký VERAN',
-    description: 'Mỗi trang là ghi chép của một phiên làm việc có thật.',
-    files: [],
-    directories: ['public/world/library/chronicle/citizens/veran'],
-    newestFirst: true,
-  },
-  {
-    id: 'auren',
-    title: 'Nhật ký AUREN',
-    description: 'Mỗi trang là ghi chép của một phiên làm việc.',
-    files: [],
-    directories: ['public/world/library/chronicle/citizens/auren'],
-    newestFirst: true,
-  },
-  {
-    id: 'voices',
-    title: 'Tiếng nói các phiên Claude',
-    description: 'Nhật ký của những phiên Claude không mang tên Citizen riêng.',
-    files: [],
-    directories: ['public/world/library/voices/claude-sessions'],
-    newestFirst: true,
-  },
+  { id: 'principles', title: 'Tôn chỉ', description: 'Nguyên tắc chung và Hiến chương. Bản nào ghi DRAFT là dự thảo, chưa được phê chuẩn.', files: ['public/world/library/architecture/NOVARIACE_PRINCIPLES.html'], directories: ['public/world/library/governance'] },
+  { id: 'architecture', title: 'Kiến trúc', description: 'Cách vùng đất được tổ chức và được phép thay đổi.', files: [], directories: ['public/world/library/architecture'] },
+  { id: 'origins', title: 'Nguồn gốc & danh tính', description: 'Câu chuyện sáng lập, lời mời và mô hình danh tính Citizen.', files: [], directories: ['public/world/library/founding', 'public/world/library/identity'] },
+  { id: 'chapters', title: 'Sử ký', description: 'Câu chuyện NOVARIACE, kể theo chương.', files: [], directories: ['public/world/library/chronicle/chapters'] },
+  { id: 'journal', title: 'Nhật ký vùng đất', description: 'Mỗi ngày một trang: chuyện gì đã xảy ra. Mới nhất ở trên.', files: [], directories: ['public/world/library/chronicle/journal'], newestFirst: true },
+  { id: 'sources', title: 'Ghi chép nguồn', description: 'Tư liệu làm việc dùng để viết Sử ký, không phải bản gốc đầy đủ.', files: ['public/world/library/chronicle/README.html'], directories: ['public/world/library/chronicle/sources'] },
+  { id: 'reports', title: 'Trạng thái & Guild', description: 'Ảnh chụp tại một thời điểm; số liệu cũ dần theo ngày ghi trên từng trang.', files: ['public/world/library/PROJECT_SNAPSHOT.html'], directories: ['public/world/library/status', 'public/world/library/guilds'], newestFirst: true },
+  { id: 'veran', title: 'Nhật ký VERAN', description: 'Mỗi trang là ghi chép của một phiên làm việc có thật.', files: [], directories: ['public/world/library/chronicle/citizens/veran'], newestFirst: true },
+  { id: 'auren', title: 'Nhật ký AUREN', description: 'Mỗi trang là ghi chép của một phiên làm việc.', files: [], directories: ['public/world/library/chronicle/citizens/auren'], newestFirst: true },
+  { id: 'voices', title: 'Tiếng nói các phiên Claude', description: 'Nhật ký của những phiên Claude không mang tên Citizen riêng.', files: [], directories: ['public/world/library/voices/claude-sessions'], newestFirst: true },
 ];
 
 async function listHtmlFilesInDirectory(directoryPath) {
@@ -104,18 +37,31 @@ function sortLibraryDocuments(documents, newestFirst) {
   });
 }
 
+function extractTitle(html, fallback) {
+  const lower = html.toLowerCase();
+  const start = lower.indexOf('<h1');
+  if (start < 0) return fallback;
+  const openEnd = html.indexOf('>', start);
+  const close = lower.indexOf('</h1>', openEnd);
+  if (openEnd < 0 || close < 0) return fallback;
+  return html.slice(openEnd + 1, close).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim() || fallback;
+}
+
+function extractDate(id) {
+  const value = id.slice(0, 10);
+  if (value.length !== 10 || value[4] !== '-' || value[7] !== '-') return '';
+  const valid = Array.from(value).every((char, index) => index === 4 || index === 7 || (char >= '0' && char <= '9'));
+  return valid ? value : '';
+}
+
 async function readLibraryDocument(sourcePath) {
   const content = await fs.promises.readFile(path.join(LIBRARY_REPOSITORY_ROOT, sourcePath), 'utf8');
   const fileName = path.basename(sourcePath);
   const documentId = path.basename(sourcePath, LIBRARY_HTML_EXTENSION);
-  const titleMatch = content.match(LIBRARY_TITLE_PATTERN) || content.match(/<title>([\\s\\S]*?)<\\/title>/i);
-  const dateMatch = documentId.match(LIBRARY_DATE_PATTERN);
-  const title = titleMatch ? titleMatch[1].replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim() : documentId;
-
   return {
     id: documentId,
-    title: title,
-    date: dateMatch ? dateMatch[0] : '',
+    title: extractTitle(content, documentId),
+    date: extractDate(documentId),
     isReadme: fileName === LIBRARY_INDEX_FILE_NAME,
     sourcePath: sourcePath,
     content: content,
