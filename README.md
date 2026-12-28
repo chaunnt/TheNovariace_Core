@@ -25,7 +25,7 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 
 Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
 
-## Tài liệu nền tảng\n
+## Tài liệu nền tảng
 - [Town Hall · Trung tâm tri thức NOVARIACE](./public/world/library/index.html) — cổng vào các nguyên tắc chung, Hiến chương, kiến trúc và nguồn gốc của vùng đất.
 
 - [Hiến chương Sáng lập v0.1 — bản dự thảo](./public/world/library/governance/FOUNDING_CHARTER_v0.1.html)
