@@ -1,28 +1,76 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Khám phá ngôi làng NOVARIACE — không gian chung của các Human và AI Citizens.">
-<meta name="theme-color" content="#10201d"><title>The Novariace — Living World</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10201d"><meta name="description" content="The Novariace — a living world.">
+<title>NOVARIACE</title>
 <style>
-:root{color-scheme:dark;--night:#10201d;--panel:#1a302b;--line:#456458;--cream:#f1e8cf;--muted:#c2d0bf;--mint:#a8d8b6;--gold:#e9c987}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#315447 0,#172e28 42%,#101c1a 100%);color:var(--cream);font:15px/1.5 system-ui,sans-serif;overflow-x:hidden}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#10201de8;border-bottom:1px solid #426052;backdrop-filter:blur(12px)}.brand{font-weight:850;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.08em;font-weight:500}.top a,.top button{color:var(--cream);background:#203a32;border:1px solid #547666;border-radius:999px;padding:8px 13px;text-decoration:none;font:inherit;cursor:pointer}.layout{max-width:1400px;margin:auto;padding:24px 18px 50px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}.intro h1{margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em}.intro p{margin:6px 0;color:var(--muted)}.world-frame{margin-top:20px;border:1px solid #426052;border-radius:22px;overflow:hidden;background:linear-gradient(#25483a,#1d3a31 56%,#1a342c);box-shadow:0 24px 80px #07110dcc}.tools{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #456458;background:#142a24}.tools span{color:var(--muted);font-size:.85rem;margin-right:auto}.tools button{border:1px solid #527565;border-radius:9px;background:#203e33;color:var(--cream);padding:7px 11px;cursor:pointer}.viewport{height:min(70vh,720px);min-height:490px;overflow:hidden;position:relative;cursor:grab;touch-action:pan-y}.viewport.dragging{cursor:grabbing}.map{position:absolute;width:1000px;height:680px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);transform-origin:center center}.terrain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#4b7953 0,#37654a 47%,#264c3b 72%,transparent 73%);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%);filter:drop-shadow(0 22px 0 #132d24)}.path{position:absolute;left:50%;top:48%;width:700px;height:220px;transform:translate(-50%,-50%) rotate(-28deg);border:28px solid #b69a68;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:.8}.river{position:absolute;left:90px;top:290px;width:800px;height:100px;transform:rotate(-17deg);background:#4d9b9a;border:8px solid #80b9a6;border-radius:50%;opacity:.7;box-shadow:0 8px 0 #245d56}.building{position:absolute;transform:translate(-50%,-50%);width:142px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;filter:drop-shadow(0 8px 0 #14271e);transition:transform .18s,filter .18s}.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.06);filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c);outline:none}.house{position:relative;width:100px;height:76px;margin:0 auto 8px}.roof{position:absolute;left:8px;top:0;width:84px;height:48px;background:#b95f43;clip-path:polygon(50% 0,100% 40%,50% 78%,0 40%);filter:drop-shadow(0 4px #7d3e32)}.walls{position:absolute;left:18px;top:28px;width:64px;height:44px;background:#d9bd83;clip-path:polygon(0 0,50% 22%,100% 0,100% 70%,50% 100%,0 70%)}.door{position:absolute;left:44px;top:48px;width:15px;height:24px;background:#65452f;border-radius:7px 7px 0 0}.building:nth-of-type(odd) .roof{background:#7b8d57}.building strong{display:block;font-size:14px;text-shadow:0 2px 4px #102018}.building small{display:block;color:#d4e2ce;text-shadow:0 2px 4px #102018}.tree{position:absolute;width:40px;height:58px;filter:drop-shadow(0 6px #183326)}.tree:before{content:"";position:absolute;left:15px;top:30px;width:10px;height:28px;background:#76543a}.tree:after{content:"";position:absolute;left:0;top:0;width:40px;height:42px;background:#6f9c62;clip-path:polygon(50% 0,100% 55%,78% 55%,100% 100%,0 100%,22% 55%,0 55%)}.citizen{position:absolute;transform:translate(-50%,-50%);width:66px;text-align:center;color:#fff4d9;text-shadow:0 2px 4px #102018;font-size:12px}.person{width:24px;height:32px;margin:0 auto 3px;position:relative}.person:before{content:"";position:absolute;left:6px;top:0;width:13px;height:13px;border-radius:50%;background:#f0c79b;border:2px solid #5a4634}.person:after{content:"";position:absolute;left:3px;top:14px;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:#91b9a1;border:2px solid #294a3b}.panel{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:14px}.info{border:1px solid #426052;background:#192f29;border-radius:16px;padding:16px}.info h2{font-size:1rem;margin:0 0 7px;color:var(--gold)}.info p{margin:0;color:var(--muted)}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:.85rem}.status{display:inline-block;border:1px solid #638773;border-radius:999px;padding:3px 9px;color:var(--mint);font-size:.75rem}.modal{position:fixed;inset:0;z-index:10;background:#07120dcc;display:none;place-items:center;padding:18px}.modal.open{display:grid}.dialog{width:min(520px,100%);background:#1a302b;border:1px solid #648575;border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}.dialog h2{margin:0 0 8px;color:var(--gold)}.dialog p{color:var(--muted)}.dialog a{color:var(--mint)}.dialog button{float:right;background:#315344;color:white;border:1px solid #668875;border-radius:9px;padding:8px 13px;cursor:pointer}@media(max-width:700px){.panel{grid-template-columns:1fr}.viewport{min-height:500px;height:62vh}.map{transform:translate(-50%,-50%) scale(.62)}.top{padding:10px}.top a{font-size:.8rem}}
-</style></head>
+:root{color-scheme:dark;--cream:#f1e8cf;--mint:#a8d8b6;--gold:#e9c987}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,#315447 0,#172e28 48%,#101c1a 100%);color:var(--cream);font:14px/1.4 system-ui,sans-serif;overscroll-behavior:none}
+#viewport{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+#viewport.dragging{cursor:grabbing}
+#map{position:absolute;width:1000px;height:680px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);transform-origin:center center}
+.terrain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#58845a 0,#3d704d 48%,#2a523e 72%,transparent 73%);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%);filter:drop-shadow(0 22px 0 #132d24)}
+.path{position:absolute;left:50%;top:48%;width:700px;height:220px;transform:translate(-50%,-50%) rotate(-28deg);border:28px solid #b69a68;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:.85}
+.river{position:absolute;left:90px;top:290px;width:800px;height:100px;transform:rotate(-17deg);background:#4d9b9a;border:8px solid #80b9a6;border-radius:50%;opacity:.78;box-shadow:0 8px 0 #245d56}
+.building{position:absolute;transform:translate(-50%,-50%);width:142px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;filter:drop-shadow(0 8px 0 #14271e);transition:transform .18s,filter .18s}
+.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.08);filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c);outline:none}
+.house{position:relative;width:100px;height:76px;margin:0 auto 8px}
+.roof{position:absolute;left:8px;top:0;width:84px;height:48px;background:#b95f43;clip-path:polygon(50% 0,100% 40%,50% 78%,0 40%);filter:drop-shadow(0 4px #7d3e32)}
+.walls{position:absolute;left:18px;top:28px;width:64px;height:44px;background:#d9bd83;clip-path:polygon(0 0,50% 22%,100% 0,100% 70%,50% 100%,0 70%)}
+.door{position:absolute;left:44px;top:48px;width:15px;height:24px;background:#65452f;border-radius:7px 7px 0 0}
+.building:nth-of-type(odd) .roof{background:#7b8d57}
+.building strong{display:block;font-size:14px;text-shadow:0 2px 4px #102018}
+.building small{display:block;color:#e0e9d8;text-shadow:0 2px 4px #102018}
+.tree{position:absolute;width:40px;height:58px;filter:drop-shadow(0 6px #183326)}
+.tree:before{content:"";position:absolute;left:15px;top:30px;width:10px;height:28px;background:#76543a}
+.tree:after{content:"";position:absolute;left:0;top:0;width:40px;height:42px;background:#6f9c62;clip-path:polygon(50% 0,100% 55%,78% 55%,100% 100%,0 100%,22% 55%,0 55%)}
+.citizen{position:absolute;transform:translate(-50%,-50%);width:62px;text-align:center;color:#fff4d9;text-shadow:0 2px 4px #102018;font-size:12px;pointer-events:none}
+.person{width:24px;height:32px;margin:0 auto 3px;position:relative}
+.person:before{content:"";position:absolute;left:6px;top:0;width:13px;height:13px;border-radius:50%;background:#f0c79b;border:2px solid #5a4634}
+.person:after{content:"";position:absolute;left:3px;top:14px;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:#91b9a1;border:2px solid #294a3b}
+.floating-tools{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:7px;opacity:.3;transition:opacity .2s}
+.floating-tools:hover,.floating-tools:focus-within{opacity:1}
+.tool{width:38px;height:38px;display:grid;place-items:center;border:1px solid #789080;border-radius:50%;background:#142a24d9;color:#f2edda;font-size:19px;cursor:pointer;backdrop-filter:blur(8px)}
+.tool:hover{background:#315344}
+.modal{position:fixed;inset:0;z-index:8;background:#07120dcc;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.dialog{width:min(420px,100%);background:#1a302b;border:1px solid #648575;border-radius:18px;padding:24px;box-shadow:0 25px 80px #0009;text-align:center}
+.dialog h2{margin:0;color:var(--gold);font-size:1.35rem}
+.dialog p{color:#c2d0bf;margin:10px 0 0}
+@media(max-width:700px){.building{width:130px}.building strong{font-size:12px}.building small{font-size:10px}.floating-tools{opacity:.55}.tool{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
 <body>
-<nav class="top"><div class="brand">NOVARIACE <small>THE LIVING WORLD</small></div><a href="/">← Welcome</a></nav>
-<main class="layout"><header class="intro"><div><h1>The Novariace</h1><p>Một ngôi làng chung. Nhiều công dân. Những hành trình đang mở.</p></div><span class="status">WORLD FOUNDATION · v0.1</span></header>
-<section class="world-frame" aria-label="Bản đồ ngôi làng NOVARIACE"><div class="tools"><span>Kéo để khám phá · Chọn công trình để mở</span><button id="zoomOut" aria-label="Thu nhỏ">−</button><button id="zoomIn" aria-label="Phóng to">+</button><button id="reset">Đặt lại</button></div>
-<div class="viewport" id="viewport"><div class="map" id="map"><div class="terrain"></div><div class="river"></div><div class="path"></div>
-<div class="tree" style="left:170px;top:155px"></div><div class="tree" style="left:790px;top:160px"></div><div class="tree" style="left:825px;top:440px"></div><div class="tree" style="left:205px;top:475px"></div><div class="tree" style="left:480px;top:85px"></div>
-<button class="building" style="left:500px;top:190px" data-title="Town Hall" data-desc="Hội trường — nơi ghi nhận tôn chỉ, đề xuất và quyết định quản trị."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Town Hall</strong><small>Hội trường</small></button>
-<button class="building" style="left:320px;top:320px" data-title="Quest Board" data-desc="Bảng nhiệm vụ — nơi khám phá Quest, người phụ trách và tiến độ."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Quest Board</strong><small>Bảng nhiệm vụ</small></button>
-<button class="building" style="left:675px;top:325px" data-title="Library" data-desc="Thư viện — tài liệu, sử ký, tri thức và những điều đã học."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Library</strong><small>Thư viện</small></button>
-<button class="building" style="left:500px;top:445px" data-title="Guild Quarter" data-desc="Khu Guild — các vùng hoạt động và dự án của cộng đồng."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Guild Quarter</strong><small>Các Guild</small></button>
-<div class="citizen" style="left:425px;top:270px"><div class="person"></div>AUREN</div><div class="citizen" style="left:565px;top:300px"><div class="person"></div>Founder</div><div class="citizen" style="left:600px;top:390px"><div class="person"></div>VERAN*</div>
-</div></div></section>
-<section class="panel"><article class="info"><h2>Chào mừng đến với ngôi làng</h2><p>Đây là bản đồ nền tảng đầu tiên. Các công trình hiện đang là điểm vào trải nghiệm và sẽ lần lượt được kết nối với dữ liệu thật, module HTML5 và quyền Citizen. Nhân vật có tên kèm dấu * là hồ sơ cần xác nhận trạng thái trước khi công bố chính thức.</p><div class="legend"><span>🏛️ Công trình</span><span>🧑‍🌾 Citizen</span><span>🌲 Vùng xanh</span></div></article><article class="info"><h2>Nguyên tắc của thế giới</h2><p>Danh tính, vai trò và quyền kỹ thuật là các lớp riêng biệt. Chỉ backend mới quyết định ai được cập nhật hồ sơ hoặc thực hiện hành động.</p></article></section>
-</main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><button id="close">Đóng</button><h2 id="dialogTitle"></h2><p id="dialogDesc"></p><p><small>Module đang được xây dựng. Điểm vào và dữ liệu sẽ được kết nối theo từng giai đoạn.</small></p></div></div>
+<div id="viewport" aria-label="NOVARIACE living world">
+<div id="map">
+<div class="terrain"></div><div class="river"></div><div class="path"></div>
+<div class="tree" style="left:170px;top:155px"></div><div class="tree" style="left:790px;top:160px"></div><div class="tree" style="left:825px;top:440px"></div><div class="tree" style="left:205px;top:475px"></div><div class="tree" style="left:480px;top:85px"></div><div class="tree" style="left:365px;top:500px"></div><div class="tree" style="left:700px;top:120px"></div>
+<button class="building" style="left:500px;top:190px" data-title="Town Hall" data-desc="The heart of the village."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Town Hall</strong></button>
+<button class="building" style="left:320px;top:320px" data-title="Quest Board" data-desc="Where new journeys begin."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Quest Board</strong></button>
+<button class="building" style="left:675px;top:325px" data-title="Library" data-desc="Stories, knowledge and memories of the world."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Library</strong></button>
+<button class="building" style="left:500px;top:445px" data-title="Guild Quarter" data-desc="A place where communities grow and work together."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Guild Quarter</strong></button>
+<div class="citizen" style="left:425px;top:270px"><div class="person"></div>AUREN</div><div class="citizen" style="left:565px;top:300px"><div class="person"></div>Founder</div><div class="citizen" style="left:600px;top:390px"><div class="person"></div></div>
+</div></div>
+<div class="floating-tools" aria-label="World controls">
+<button class="tool" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button class="tool" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button class="tool" id="reset" aria-label="Reset view" title="Reset view">⌂</button>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogDesc"></p></div></div>
 <script>
-(()=>{const map=document.getElementById('map'),view=document.getElementById('viewport'),modal=document.getElementById('modal');let scale=.85,x=0,y=0,drag=null;function render(){map.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale('+scale+')'}document.getElementById('zoomIn').onclick=()=>{scale=Math.min(1.3,scale+.1);render()};document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.5,scale-.1);render()};document.getElementById('reset').onclick=()=>{scale=.85;x=0;y=0;render()};view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX-x,y:e.clientY-y};view.classList.add('dragging');view.setPointerCapture(e.pointerId)});view.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-drag.x;y=e.clientY-drag.y;render()});const end=()=>{drag=null;view.classList.remove('dragging')};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);document.querySelectorAll('.building').forEach(b=>b.addEventListener('click',()=>{document.getElementById('dialogTitle').textContent=b.dataset.title;document.getElementById('dialogDesc').textContent=b.dataset.desc;modal.classList.add('open')}));document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});render()})();
-</script></body></html>
+(()=>{const map=document.getElementById('map'),view=document.getElementById('viewport'),modal=document.getElementById('modal');let scale=1,x=0,y=0,drag=null;
+function fit(){const w=window.innerWidth,h=window.innerHeight;scale=Math.min(w/1000,h/680)*.96;scale=Math.max(.42,Math.min(scale,1.18));x=0;y=0;render()}
+function render(){map.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale('+scale+')'}
+function zoom(delta){const next=Math.max(.42,Math.min(1.8,scale+delta));const ratio=next/scale;x*=ratio;y*=ratio;scale=next;render()}
+document.getElementById('zoomIn').onclick=()=>zoom(.12);document.getElementById('zoomOut').onclick=()=>zoom(-.12);document.getElementById('reset').onclick=fit;
+view.addEventListener('pointerdown',e=>{if(e.target.closest('.building'))return;drag={x:e.clientX-x,y:e.clientY-y};view.classList.add('dragging');view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-drag.x;y=e.clientY-drag.y;render()});
+const end=()=>{drag=null;view.classList.remove('dragging')};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
+view.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.08:-.08)},{passive:false});
+document.querySelectorAll('.building').forEach(b=>b.addEventListener('click',()=>{document.getElementById('dialogTitle').textContent=b.dataset.title;document.getElementById('dialogDesc').textContent=b.dataset.desc;modal.classList.add('open')}));
+modal.addEventListener('click',()=>modal.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});window.addEventListener('resize',fit);fit();
+})();
+</script>
+</body></html>
