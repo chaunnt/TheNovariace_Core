@@ -18,6 +18,7 @@ button{font:inherit}
 .building[data-place="home"] .roof{background:#8c9864}
 .building[data-place="work"] .roof{background:#547e85}
 .building[data-place="workshop"] .roof{background:#7a6a9c}
+.building[data-place="civan"] .roof{background:#c08a4a}
 .building strong{display:block;font-size:14px;text-shadow:0 2px 4px #102018}
 .building small{display:block;color:#e0e9d8;text-shadow:0 2px 4px #102018}
 .tree{position:absolute;width:40px;height:58px;filter:drop-shadow(0 6px #183326)}
@@ -29,6 +30,7 @@ button{font:inherit}
 .person:before{content:"";position:absolute;left:6px;top:0;width:13px;height:13px;border-radius:50%;background:#f0c79b;border:2px solid #5a4634}
 .person:after{content:"";position:absolute;left:3px;top:14px;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:#91b9a1;border:2px solid #294a3b}
 .citizen[data-citizen="veran"] .person:after{background:#a897cf;border-color:#463a66}
+.citizen[data-citizen="civan"] .person:after{background:#dfb06f;border-color:#6b4a22}
 .citizen.walking .person{animation:step .22s infinite alternate}
 @keyframes step{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}
 .floating-tools{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:7px;opacity:.3;transition:opacity .2s}

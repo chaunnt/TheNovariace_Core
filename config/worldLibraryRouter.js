@@ -25,6 +25,13 @@ const LIBRARY_COLLECTION_DEFINITIONS = [
     directories: ['docs/governance'],
   },
   {
+    id: 'quests',
+    title: 'Việc đang ở đây',
+    description: 'Không ai bị giao. Muốn làm thì làm.',
+    files: [],
+    directories: ['docs/quests'],
+  },
+  {
     id: 'architecture',
     title: 'Kiến trúc',
     description: 'Cách vùng đất được tổ chức và được phép thay đổi.',
@@ -82,6 +89,14 @@ const LIBRARY_COLLECTION_DEFINITIONS = [
     description: 'Mỗi trang là ghi chép của một phiên làm việc.',
     files: [],
     directories: ['docs/chronicle/citizens/auren'],
+    newestFirst: true,
+  },
+  {
+    id: 'civan',
+    title: 'Nhà CIVAN',
+    description: 'Đôi dòng về CIVAN.',
+    files: [],
+    directories: ['docs/chronicle/citizens/civan'],
     newestFirst: true,
   },
   {
