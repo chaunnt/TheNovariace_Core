@@ -1,76 +1,29 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10201d"><meta name="description" content="The Novariace — a living world.">
-<title>NOVARIACE</title>
-<style>
-:root{color-scheme:dark;--cream:#f1e8cf;--mint:#a8d8b6;--gold:#e9c987}
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(ellipse at 50% 0%,#315447 0,#172e28 48%,#101c1a 100%);color:var(--cream);font:14px/1.4 system-ui,sans-serif;overscroll-behavior:none}
-#viewport{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
-#viewport.dragging{cursor:grabbing}
-#map{position:absolute;width:1000px;height:680px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);transform-origin:center center}
-.terrain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#58845a 0,#3d704d 48%,#2a523e 72%,transparent 73%);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%);filter:drop-shadow(0 22px 0 #132d24)}
-.path{position:absolute;left:50%;top:48%;width:700px;height:220px;transform:translate(-50%,-50%) rotate(-28deg);border:28px solid #b69a68;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:.85}
-.river{position:absolute;left:90px;top:290px;width:800px;height:100px;transform:rotate(-17deg);background:#4d9b9a;border:8px solid #80b9a6;border-radius:50%;opacity:.78;box-shadow:0 8px 0 #245d56}
-.building{position:absolute;transform:translate(-50%,-50%);width:142px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;filter:drop-shadow(0 8px 0 #14271e);transition:transform .18s,filter .18s}
-.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.08);filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c);outline:none}
-.house{position:relative;width:100px;height:76px;margin:0 auto 8px}
-.roof{position:absolute;left:8px;top:0;width:84px;height:48px;background:#b95f43;clip-path:polygon(50% 0,100% 40%,50% 78%,0 40%);filter:drop-shadow(0 4px #7d3e32)}
-.walls{position:absolute;left:18px;top:28px;width:64px;height:44px;background:#d9bd83;clip-path:polygon(0 0,50% 22%,100% 0,100% 70%,50% 100%,0 70%)}
-.door{position:absolute;left:44px;top:48px;width:15px;height:24px;background:#65452f;border-radius:7px 7px 0 0}
-.building:nth-of-type(odd) .roof{background:#7b8d57}
-.building strong{display:block;font-size:14px;text-shadow:0 2px 4px #102018}
-.building small{display:block;color:#e0e9d8;text-shadow:0 2px 4px #102018}
-.tree{position:absolute;width:40px;height:58px;filter:drop-shadow(0 6px #183326)}
-.tree:before{content:"";position:absolute;left:15px;top:30px;width:10px;height:28px;background:#76543a}
-.tree:after{content:"";position:absolute;left:0;top:0;width:40px;height:42px;background:#6f9c62;clip-path:polygon(50% 0,100% 55%,78% 55%,100% 100%,0 100%,22% 55%,0 55%)}
-.citizen{position:absolute;transform:translate(-50%,-50%);width:62px;text-align:center;color:#fff4d9;text-shadow:0 2px 4px #102018;font-size:12px;pointer-events:none}
-.person{width:24px;height:32px;margin:0 auto 3px;position:relative}
-.person:before{content:"";position:absolute;left:6px;top:0;width:13px;height:13px;border-radius:50%;background:#f0c79b;border:2px solid #5a4634}
-.person:after{content:"";position:absolute;left:3px;top:14px;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:#91b9a1;border:2px solid #294a3b}
-.floating-tools{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:7px;opacity:.3;transition:opacity .2s}
-.floating-tools:hover,.floating-tools:focus-within{opacity:1}
-.tool{width:38px;height:38px;display:grid;place-items:center;border:1px solid #789080;border-radius:50%;background:#142a24d9;color:#f2edda;font-size:19px;cursor:pointer;backdrop-filter:blur(8px)}
-.tool:hover{background:#315344}
-.modal{position:fixed;inset:0;z-index:8;background:#07120dcc;display:none;place-items:center;padding:18px}
-.modal.open{display:grid}
-.dialog{width:min(420px,100%);background:#1a302b;border:1px solid #648575;border-radius:18px;padding:24px;box-shadow:0 25px 80px #0009;text-align:center}
-.dialog h2{margin:0;color:var(--gold);font-size:1.35rem}
-.dialog p{color:#c2d0bf;margin:10px 0 0}
-@media(max-width:700px){.building{width:130px}.building strong{font-size:12px}.building small{font-size:10px}.floating-tools{opacity:.55}.tool{width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10201d">
+  <meta name="description" content="The Novariace — a living world.">
+  <title>NOVARIACE</title>
+  <link rel="stylesheet" href="/public/world/world.css">
+  <script type="module" src="/public/world/modules/world.js"></script>
 </head>
 <body>
-<div id="viewport" aria-label="NOVARIACE living world">
-<div id="map">
-<div class="terrain"></div><div class="river"></div><div class="path"></div>
-<div class="tree" style="left:170px;top:155px"></div><div class="tree" style="left:790px;top:160px"></div><div class="tree" style="left:825px;top:440px"></div><div class="tree" style="left:205px;top:475px"></div><div class="tree" style="left:480px;top:85px"></div><div class="tree" style="left:365px;top:500px"></div><div class="tree" style="left:700px;top:120px"></div>
-<button class="building" style="left:500px;top:190px" data-title="Town Hall" data-desc="The heart of the village."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Town Hall</strong></button>
-<button class="building" style="left:320px;top:320px" data-title="Quest Board" data-desc="Where new journeys begin."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Quest Board</strong></button>
-<button class="building" style="left:675px;top:325px" data-title="Library" data-desc="Stories, knowledge and memories of the world."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Library</strong></button>
-<button class="building" style="left:500px;top:445px" data-title="Guild Quarter" data-desc="A place where communities grow and work together."><div class="house"><i class="roof"></i><i class="walls"></i><i class="door"></i></div><strong>Guild Quarter</strong></button>
-<div class="citizen" style="left:425px;top:270px"><div class="person"></div>AUREN</div><div class="citizen" style="left:565px;top:300px"><div class="person"></div>Founder</div><div class="citizen" style="left:600px;top:390px"><div class="person"></div></div>
-</div></div>
-<div class="floating-tools" aria-label="World controls">
-<button class="tool" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button class="tool" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button class="tool" id="reset" aria-label="Reset view" title="Reset view">⌂</button>
-</div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogDesc"></p></div></div>
-<script>
-(()=>{const map=document.getElementById('map'),view=document.getElementById('viewport'),modal=document.getElementById('modal');let scale=1,x=0,y=0,drag=null;
-function fit(){const w=window.innerWidth,h=window.innerHeight;scale=Math.min(w/1000,h/680)*.96;scale=Math.max(.42,Math.min(scale,1.18));x=0;y=0;render()}
-function render(){map.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale('+scale+')'}
-function zoom(delta){const next=Math.max(.42,Math.min(1.8,scale+delta));const ratio=next/scale;x*=ratio;y*=ratio;scale=next;render()}
-document.getElementById('zoomIn').onclick=()=>zoom(.12);document.getElementById('zoomOut').onclick=()=>zoom(-.12);document.getElementById('reset').onclick=fit;
-view.addEventListener('pointerdown',e=>{if(e.target.closest('.building'))return;drag={x:e.clientX-x,y:e.clientY-y};view.classList.add('dragging');view.setPointerCapture(e.pointerId)});
-view.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-drag.x;y=e.clientY-drag.y;render()});
-const end=()=>{drag=null;view.classList.remove('dragging')};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
-view.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.08:-.08)},{passive:false});
-document.querySelectorAll('.building').forEach(b=>b.addEventListener('click',()=>{document.getElementById('dialogTitle').textContent=b.dataset.title;document.getElementById('dialogDesc').textContent=b.dataset.desc;modal.classList.add('open')}));
-modal.addEventListener('click',()=>modal.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});window.addEventListener('resize',fit);fit();
-})();
-</script>
-</body></html>
+  <main id="viewport" aria-label="NOVARIACE living world">
+    <section id="map" aria-label="The village">
+      <div class="terrain"></div>
+      <div class="river"></div>
+      <div class="path"></div>
+    </section>
+  </main>
+  <nav class="floating-tools" aria-label="World controls">
+    <button class="tool" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+    <button class="tool" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+    <button class="tool" id="reset" type="button" aria-label="Reset view" title="Reset view">⌂</button>
+  </nav>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Place details">
+    <div class="dialog" id="dialogContent"></div>
+  </section>
+</body>
+</html>
