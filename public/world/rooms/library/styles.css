@@ -12,7 +12,7 @@
 .room-library__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #456759}
 [data-room="library"] a{color:var(--mint)}
 .room-library__page{overflow-wrap:anywhere}
-.room-library__page p{color:inherit;margin:12px 0}
+.room-library__page p{color:inherit;margin:12px 0}\n.room-library__page h1{font-size:1.8rem;color:var(--cream);line-height:1.2;margin:20px 0 14px}\n.room-library__page h2{font-size:1.4rem;color:var(--gold);line-height:1.3;margin:28px 0 10px}
 .room-library__page :is(h3,h4,h5,h6){color:var(--gold);line-height:1.35;margin:26px 0 8px}
 .room-library__page h3{font-size:1.45rem;margin-top:18px}
 .room-library__page h4{font-size:1.15rem}
@@ -28,3 +28,20 @@
 .room-library__table table{border-collapse:collapse;font-size:14px}
 .room-library__table :is(th,td){border:1px solid #456759;padding:7px 10px;text-align:left;vertical-align:top;min-width:90px;overflow-wrap:break-word}
 .room-library__table th{background:#203a32;color:#f3e5bf}
+
+/* Standalone HTML5 knowledge pages; scoped so they never alter the world shell. */
+body:has(> main > article){margin:0;background:#101c1a;color:#e8eee9;font:16px/1.7 Georgia,serif}
+body:has(> main > article)>main{max-width:980px;margin:0 auto;padding:clamp(22px,5vw,64px)}
+body:has(> main > article)>main>article{overflow-wrap:anywhere}
+body:has(> main > article)>main>article h1{font:700 clamp(2rem,5vw,3.2rem)/1.2 system-ui,sans-serif;color:#f2e8d7;margin:1.1em 0 .6em}
+body:has(> main > article)>main>article h2{font:650 1.55rem/1.3 system-ui,sans-serif;color:#e4c995;margin:2em 0 .6em}
+body:has(> main > article)>main>article h3{font:650 1.2rem/1.35 system-ui,sans-serif;color:#e4c995;margin:1.7em 0 .5em}
+body:has(> main > article)>main>article p,body:has(> main > article)>main>article li{color:#d5dfd7}
+body:has(> main > article)>main>article a{color:#e4c995}
+body:has(> main > article)>main>article blockquote{margin:18px 0;padding:8px 18px;border-left:3px solid #c6a979;background:#1b3028}
+body:has(> main > article)>main>article pre{overflow:auto;padding:16px;border-radius:10px;background:#091310;color:#d6e5dc}
+body:has(> main > article)>main>article hr{border:0;border-top:1px solid #30483d;margin:28px 0}
+body:has(> main > article)>main>article .table-wrap{overflow:auto;margin:18px 0}
+body:has(> main > article)>main>article table{border-collapse:collapse;width:100%;font:14px/1.55 system-ui,sans-serif}
+body:has(> main > article)>main>article th,body:has(> main > article)>main>article td{border:1px solid #344b40;padding:9px 11px;text-align:left;vertical-align:top}
+body:has(> main > article)>main>article th{background:#20372e;color:#f0dfbd}
