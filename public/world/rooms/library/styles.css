@@ -8,11 +8,13 @@
 .room-library__book:hover{border-color:var(--gold)}
 .room-library__book strong{display:block;font-weight:600;color:#f3e5bf}
 .room-library__book small{color:#a8c2b0}
-[data-room="library"] :is(button,a,pre,.room-library__table):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[data-room="library"] :is(button,a,pre):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .room-library__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #456759}
 [data-room="library"] a{color:var(--mint)}
 .room-library__page{overflow-wrap:anywhere}
-.room-library__page p{color:inherit;margin:12px 0}\n.room-library__page h1{font-size:1.8rem;color:var(--cream);line-height:1.2;margin:20px 0 14px}\n.room-library__page h2{font-size:1.4rem;color:var(--gold);line-height:1.3;margin:28px 0 10px}
+.room-library__page p{color:inherit;margin:12px 0}
+.room-library__page h1{font-size:1.8rem;color:var(--cream);line-height:1.2;margin:20px 0 14px}
+.room-library__page h2{font-size:1.4rem;color:var(--gold);line-height:1.3;margin:28px 0 10px}
 .room-library__page :is(h3,h4,h5,h6){color:var(--gold);line-height:1.35;margin:26px 0 8px}
 .room-library__page h3{font-size:1.45rem;margin-top:18px}
 .room-library__page h4{font-size:1.15rem}
@@ -24,10 +26,10 @@
 .room-library__page pre{overflow:auto;background:#10231e;border-radius:10px;padding:14px}
 .room-library__page pre code{padding:0;background:none}
 .room-library__page hr{border:0;border-top:1px solid #456759;margin:22px 0}
-.room-library__table{overflow-x:auto;margin:14px 0}
-.room-library__table table{border-collapse:collapse;font-size:14px}
-.room-library__table :is(th,td){border:1px solid #456759;padding:7px 10px;text-align:left;vertical-align:top;min-width:90px;overflow-wrap:break-word}
-.room-library__table th{background:#203a32;color:#f3e5bf}
+.room-library__page .table-wrap{overflow-x:auto;margin:14px 0}
+.room-library__page table{border-collapse:collapse;font-size:14px}
+.room-library__page :is(th,td){border:1px solid #456759;padding:7px 10px;text-align:left;vertical-align:top;min-width:90px;overflow-wrap:break-word}
+.room-library__page th{background:#203a32;color:#f3e5bf}
 
 /* Standalone HTML5 knowledge pages; scoped so they never alter the world shell. */
 body:has(> main > article){margin:0;background:#101c1a;color:#e8eee9;font:16px/1.7 Georgia,serif}

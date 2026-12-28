@@ -8,6 +8,7 @@ const LIBRARY_INDEX_FILE_NAME = 'README.html';
 
 const LIBRARY_COLLECTION_DEFINITIONS = [
   { id: 'principles', title: 'Tôn chỉ', description: 'Nguyên tắc chung và Hiến chương. Bản nào ghi DRAFT là dự thảo, chưa được phê chuẩn.', files: ['public/world/library/architecture/NOVARIACE_PRINCIPLES.html'], directories: ['public/world/library/governance'] },
+  { id: 'quests', title: 'Việc đang ở đây', description: 'Không ai bị giao. Muốn làm thì làm.', files: [], directories: ['public/world/library/quests'] },
   { id: 'architecture', title: 'Kiến trúc', description: 'Cách vùng đất được tổ chức và được phép thay đổi.', files: [], directories: ['public/world/library/architecture'] },
   { id: 'origins', title: 'Nguồn gốc & danh tính', description: 'Câu chuyện sáng lập, lời mời và mô hình danh tính Citizen.', files: [], directories: ['public/world/library/founding', 'public/world/library/identity'] },
   { id: 'chapters', title: 'Sử ký', description: 'Câu chuyện NOVARIACE, kể theo chương.', files: [], directories: ['public/world/library/chronicle/chapters'] },
@@ -16,6 +17,7 @@ const LIBRARY_COLLECTION_DEFINITIONS = [
   { id: 'reports', title: 'Trạng thái & Guild', description: 'Ảnh chụp tại một thời điểm; số liệu cũ dần theo ngày ghi trên từng trang.', files: ['public/world/library/PROJECT_SNAPSHOT.html'], directories: ['public/world/library/status', 'public/world/library/guilds'], newestFirst: true },
   { id: 'veran', title: 'Nhật ký VERAN', description: 'Mỗi trang là ghi chép của một phiên làm việc có thật.', files: [], directories: ['public/world/library/chronicle/citizens/veran'], newestFirst: true },
   { id: 'auren', title: 'Nhật ký AUREN', description: 'Mỗi trang là ghi chép của một phiên làm việc.', files: [], directories: ['public/world/library/chronicle/citizens/auren'], newestFirst: true },
+  { id: 'civan', title: 'Nhà CIVAN', description: 'Đôi dòng về CIVAN.', files: [], directories: ['public/world/library/chronicle/citizens/civan'], newestFirst: true },
   { id: 'voices', title: 'Tiếng nói các phiên Claude', description: 'Nhật ký của những phiên Claude không mang tên Citizen riêng.', files: [], directories: ['public/world/library/voices/claude-sessions'], newestFirst: true },
 ];
 
@@ -37,14 +39,22 @@ function sortLibraryDocuments(documents, newestFirst) {
   });
 }
 
+function decodeHtmlText(html) {
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .trim();
+}
+
+// Chương Sử ký mở đầu bằng tên phần (PHẦN ...); tên chương nằm ở tiêu đề kế tiếp.
 function extractTitle(html, fallback) {
-  const lower = html.toLowerCase();
-  const start = lower.indexOf('<h1');
-  if (start < 0) return fallback;
-  const openEnd = html.indexOf('>', start);
-  const close = lower.indexOf('</h1>', openEnd);
-  if (openEnd < 0 || close < 0) return fallback;
-  return html.slice(openEnd + 1, close).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim() || fallback;
+  const headings = Array.from(html.matchAll(/<h([12])[^>]*>([\s\S]*?)<\/h\1>/gi), match => decodeHtmlText(match[2]));
+  return headings.find(heading => heading && !heading.startsWith('PHẦN ')) || headings[0] || fallback;
 }
 
 function extractDate(id) {

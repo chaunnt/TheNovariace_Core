@@ -38,8 +38,15 @@ describe('Thư viện vùng đất chung: /public/library', function () {
         expect(response.status, item.sourcePath).to.equal(200);
         expect(response.headers['content-type']).to.match(/^text\/html/);
         expect(response.body).to.include('<article>');
+        expect(response.body, 'bảng Markdown chưa chuyển: ' + item.sourcePath).to.not.match(/\|\s*:?-{3,}:?\s*\|/);
+        expect(item.title, item.sourcePath).to.not.match(/^PHẦN |&(lt|gt|amp|quot|#39);/);
       }
     }
+  });
+
+  it('Quest Board và nhà CIVAN có trong thư viện', async function () {
+    const index = JSON.parse((await getFromTestServer(server, '/public/library/index.json')).body);
+    expect(index.collections.map(collection => collection.id)).to.include.members(['quests', 'civan']);
   });
 
   it('không đưa tài liệu an ninh hay kinh doanh vào thư viện chung', async function () {

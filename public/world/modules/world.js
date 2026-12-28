@@ -1,4 +1,5 @@
 import { auren } from "../data/auren.js";
+import { civan } from "../data/civan.js";
 import { veran } from "../data/veran.js";
 import { createCitizen } from "./citizen.js";
 
@@ -59,13 +60,14 @@ function hide() {
 }
 // Rooms are loaded only when a place is opened; a broken room leaves the village usable.
 async function openLibrary(title, intro, collectionIds) {
-  const body = document.createElement("div"); body.append(makeNote(intro));
+  const body = document.createElement("div"), waiting = makeNote("Đang mở cửa…"); body.append(makeNote(intro), waiting);
   show(title, body); content.classList.add("wide");
   try {
     const room = await import("../rooms/library/index.js");
+    waiting.remove();
     if (body.isConnected && modal.classList.contains("open")) disposeRoom = room.mount(body, { collectionIds });
   } catch (error) {
-    body.append(makeNote("This room could not be opened. Please close it and try again."));
+    waiting.remove(); body.append(makeNote("This room could not be opened. Please close it and try again."));
   }
 }
 modal.addEventListener("click", event => { if (event.target === modal) hide(); });
@@ -108,13 +110,15 @@ function building({ x, y, title, subtitle, place, action }) {
   button.append(label, sub); button.addEventListener("click", action); map.append(button);
 }
 building({ x: 500, y: 190, title: "Town Hall", subtitle: "The heart of the village", action: () => openLibrary("Town Hall", "Tôn chỉ, Hiến chương và kiến trúc của vùng đất chung.", ["principles", "architecture", "origins"]) });
-building({ x: 320, y: 320, title: "Quest Board", subtitle: "Journeys begin here", action: () => show("Quest Board", makeNote("Quests will appear here as the village work system is connected.")) });
-building({ x: 675, y: 325, title: "Library", subtitle: "Stories & knowledge", action: () => openLibrary("Library", "Ký ức và câu chuyện của NOVARIACE.", ["chapters", "journal", "reports", "veran", "auren", "voices", "sources"]) });
+building({ x: 320, y: 320, title: "Quest Board", subtitle: "Journeys begin here", action: () => openLibrary("Quest Board", "Những việc đang có trong làng.", ["quests"]) });
+building({ x: 675, y: 325, title: "Library", subtitle: "Stories & knowledge", action: () => openLibrary("Library", "Ký ức và câu chuyện của NOVARIACE.", ["chapters", "journal", "reports", "veran", "auren", "civan", "voices", "sources"]) });
 building({ x: 500, y: 445, title: "Guild Quarter", subtitle: "Where communities work", action: () => show("Guild Quarter", makeNote("A place for Guilds to gather, coordinate, and build.")) });
 building({ x: auren.home.x, y: auren.home.y, title: "AUREN's Cottage", subtitle: "Home", place: "home", action: openHome });
 building({ x: auren.workplace.x, y: auren.workplace.y, title: "AUREN's Atelier", subtitle: "Workplace", place: "work", action: openWork });
 building({ x: veran.home.x, y: veran.home.y, title: veran.home.title, subtitle: "Home & journal", place: "workshop", action: openVeran });
+building({ x: civan.home.x, y: civan.home.y, title: civan.home.title, subtitle: "Home", place: "civan", action: openCivan });
 
+function openCivan() { openLibrary(civan.home.title, civan.home.detail, ["civan"]); }
 function openVeran() { openLibrary(veran.home.title, veran.home.detail, ["veran"]); }
 function makeNote(text) { const p = document.createElement("p"); p.textContent = text; return p; }
 for (const [left, top] of [[170,155],[790,160],[825,440],[205,475],[480,85],[365,500],[700,120]]) {
@@ -122,5 +126,6 @@ for (const [left, top] of [[170,155],[790,160],[825,440],[205,475],[480,85],[365
 }
 createCitizen({ map, profile: auren, onOpen: openAuren });
 createCitizen({ map, profile: veran, onOpen: openVeran });
+createCitizen({ map, profile: civan, onOpen: openCivan });
 window.addEventListener("resize", fit);
 fit();

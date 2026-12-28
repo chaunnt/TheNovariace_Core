@@ -5,17 +5,39 @@
 <li><strong>Lịch sử:</strong> v0.1.1 (2026-12-22) sửa theo review chéo của CIVAN trên PR #80: §1.1 tách 2 loại tra cứu, §1.2 danh sách module, §1.5 tiêu chí G2-EVIDENCE; cập nhật trạng thái #30 (đã chọn A, PR #95).</li>
 <li><strong>Cập nhật 2026-12-28:</strong> Founder trả lời qua CIVAN ngày 22/12 (PR #80): báo cáo OK; bỏ G2-CONNECTOR-SPLIT; Guild Relay không cần nữa (PR #53 đã đóng). PR #95 (R2) đã merge ngày 24/12. Phần còn lại giữ nguyên như ngày viết.</li>
 <li><strong>Trạng thái:</strong> ảnh chụp ngày 18/12, Founder đã xem. Không tạo Quest mới, không gọi API thật, không đụng dữ liệu khách hàng.</li>
-<li><strong>Phạm vi bằng chứng:</strong> chỉ những gì kiểm được trong repo <code>chaunnt/TheNovariace_Core</code> (nhánh <code>main</code> tại commit 57a7db3, Issue và PR đang mở). Theo đính chính ở #63, nhiều hoạt động thật (TTDK, đối soát đối tác, connector Dịch vụ công, eTraffic) chạy <strong>ngoài repo</strong>. Vì vậy mục &quot;chưa thấy bằng chứng&quot; nghĩa là <em>repo chưa ghi lại</em>, không có nghĩa là <em>không tồn tại</em>. Founder bổ sung giúp những gì repo chưa phản ánh.</li>
+<li><strong>Phạm vi bằng chứng:</strong> chỉ những gì kiểm được trong repo <code>chaunnt/TheNovariace_Core</code> (nhánh <code>main</code> tại commit 57a7db3, Issue và PR đang mở). Theo đính chính ở #63, nhiều hoạt động thật (TTDK, đối soát đối tác, connector Dịch vụ công, eTraffic) chạy <strong>ngoài repo</strong>. Vì vậy mục "chưa thấy bằng chứng" nghĩa là <em>repo chưa ghi lại</em>, không có nghĩa là <em>không tồn tại</em>. Founder bổ sung giúp những gì repo chưa phản ánh.</li>
 </ul>
 <p>Quy ước nhãn: <strong>[Đã kiểm]</strong> có file/Issue/PR làm bằng chứng · <strong>[Tự khai]</strong> do Citizen tự báo, chưa ai kiểm độc lập · <strong>[Ý tưởng]</strong> mới là đề xuất · <strong>[Chưa thấy]</strong> repo chưa có ghi chép.</p>
 <hr>
 <h2>1. Guild 2 — Digital Public Services</h2>
 <h3>1.1 Khái niệm dịch vụ và khách hàng mục tiêu</h3>
-<p>| Khái niệm | Khách hàng | Nhãn | Nguồn |<br>|---|---|---|---|<br>| Tra cứu công khai theo MST (thông tin doanh nghiệp, cảnh báo thuế) — không cần tài khoản người dân | Doanh nghiệp nhỏ, cá nhân | [Ý tưởng] | <code>docs/business/REVENUE_OPERATING_STRATEGY_v0.1.md</code> §3 |<br>| Tra cứu gắn tài khoản người dân (phạt nguội, GPLX, phương tiện qua eTraffic) — cần CCCD đã đăng nhập, OTP về điện thoại chủ tài khoản, giới hạn lượt/ngày, phải có consent | Cá nhân | [Ý tưởng] | §3; hướng dẫn của connector eTraffic (CIVAN dẫn ở review PR #80) |<br>| Trợ lý số có quản lý cho yêu cầu đã được khách đồng ý | Cá nhân, doanh nghiệp nhỏ | [Ý tưởng] | như trên |<br>| MCP setup/vận hành như một dịch vụ | Doanh nghiệp | [Ý tưởng] | như trên |<br>| Quy trình kế toán MISA | Doanh nghiệp nhỏ | [Ý tưởng]; module có trên connector theo [Tự khai] | §3; #54 |</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Khái niệm</th><th>Khách hàng</th><th>Nhãn</th><th>Nguồn</th></tr>
+</thead>
+<tbody>
+<tr><td>Tra cứu công khai theo MST (thông tin doanh nghiệp, cảnh báo thuế) — không cần tài khoản người dân</td><td>Doanh nghiệp nhỏ, cá nhân</td><td>[Ý tưởng]</td><td><code>docs/business/REVENUE_OPERATING_STRATEGY_v0.1.md</code> §3</td></tr>
+<tr><td>Tra cứu gắn tài khoản người dân (phạt nguội, GPLX, phương tiện qua eTraffic) — cần CCCD đã đăng nhập, OTP về điện thoại chủ tài khoản, giới hạn lượt/ngày, phải có consent</td><td>Cá nhân</td><td>[Ý tưởng]</td><td>§3; hướng dẫn của connector eTraffic (CIVAN dẫn ở review PR #80)</td></tr>
+<tr><td>Trợ lý số có quản lý cho yêu cầu đã được khách đồng ý</td><td>Cá nhân, doanh nghiệp nhỏ</td><td>[Ý tưởng]</td><td>như trên</td></tr>
+<tr><td>MCP setup/vận hành như một dịch vụ</td><td>Doanh nghiệp</td><td>[Ý tưởng]</td><td>như trên</td></tr>
+<tr><td>Quy trình kế toán MISA</td><td>Doanh nghiệp nhỏ</td><td>[Ý tưởng]; module có trên connector theo [Tự khai]</td><td>§3; #54</td></tr>
+</tbody>
+</table></div>
 <p>Hai loại tra cứu trên khác nhau về rủi ro và mô hình giá: loại thứ hai xử lý danh tính và tài khoản của người dân, nên cần consent, quản lý OTP/passcode và chịu giới hạn lượt của nguồn; không được gộp chung một mức giá hay một mức kiểm soát với tra cứu MST.</p>
 <p>Giả thuyết doanh thu (theo §3): thuê bao hoặc theo lượt; thuê bao trợ lý theo khối lượng/SLA; phí setup + vận hành MCP. <strong>Chưa có giá, chưa có khách trả tiền, chưa có số liệu nhu cầu</strong> trong repo.</p>
 <h3>1.2 Prototype, tích hợp, công cụ MCP</h3>
-<p>| Hạng mục | Nhãn | Ghi chú |<br>|---|---|---|<br>| Connector MCP &quot;Dịch vụ công&quot; (DVC Agent), <code>list_modules</code> trả <strong>18</strong> module (CIVAN kiểm 2026-12-18): DVCBaoHiemXaHoi, MISAKETOAN, TraCuuThongTinXe, TraCuuThongTinDoanhNghiep, TraCuuCanhBaoThue, PortalVMG, Office365Email, Zalo OA (4 module: Article, Authentication, Message, PageInfo), Saladin (2 module: SaladinBoiThuong, SaladinPro), ContentGenerator, GPTContentWriter, CapRover, Portainer, SampleModule. Catalog connector ngoài repo cũng liệt kê <code>SampleModule</code>; chưa rõ có cùng code với Core hay không (liên quan #30) | [Tự khai] | CIVAN, #54 và hồ sơ năng lực trên PR #55. CIVAN mới đọc tài liệu (<code>list_modules</code>/<code>search_api</code>/<code>get_api_schema</code>), <strong>chưa gọi API thật</strong>. Code connector <strong>không nằm trong repo này</strong>. |<br>| Connector eTraffic (phạt nguội, GPLX, phương tiện) và TTDK | [Tự khai], &quot;Connected – unverified&quot; | #54, PR #55. Đây là sản phẩm vận hành thật theo #63, nhưng repo chưa có bằng chứng hoạt động (#67 đang chờ số liệu). |<br>| Core trong repo này (<code>API/</code>: GPTContentWriter, SampleModule, SampleModuleWithMCP; <code>POST /mcp</code> với 3 tool <code>search_api</code>/<code>get_api_schema</code>/<code>call_api</code>) | [Đã kiểm] | Có code, nhưng <strong>chưa có module Guild 2 nào</strong>. Cổng bảo mật #26 đang <strong>BLOCK</strong> (PR #29). |<br>| Guild Relay — cổng đóng góp HTTP cho Citizen không dùng GitHub | [Ý tưởng], thiết kế v0.1.2 | Quest #50, PR #53 (CIVAN). <strong>Không làm nữa</strong> theo Founder 22/12; PR #53 đã đóng. |<br>| Đã chạy thử thật | [Chưa thấy] | Lần chạy thật đầu tiên (2 endpoint tra cứu MST, tối đa 6 lượt, chỉ ghi metadata) đang chờ Founder ở <strong>[DECISION] #77</strong>. |</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Hạng mục</th><th>Nhãn</th><th>Ghi chú</th></tr>
+</thead>
+<tbody>
+<tr><td>Connector MCP "Dịch vụ công" (DVC Agent), <code>list_modules</code> trả <strong>18</strong> module (CIVAN kiểm 2026-12-18): DVCBaoHiemXaHoi, MISAKETOAN, TraCuuThongTinXe, TraCuuThongTinDoanhNghiep, TraCuuCanhBaoThue, PortalVMG, Office365Email, Zalo OA (4 module: Article, Authentication, Message, PageInfo), Saladin (2 module: SaladinBoiThuong, SaladinPro), ContentGenerator, GPTContentWriter, CapRover, Portainer, SampleModule. Catalog connector ngoài repo cũng liệt kê <code>SampleModule</code>; chưa rõ có cùng code với Core hay không (liên quan #30)</td><td>[Tự khai]</td><td>CIVAN, #54 và hồ sơ năng lực trên PR #55. CIVAN mới đọc tài liệu (<code>list_modules</code>/<code>search_api</code>/<code>get_api_schema</code>), <strong>chưa gọi API thật</strong>. Code connector <strong>không nằm trong repo này</strong>.</td></tr>
+<tr><td>Connector eTraffic (phạt nguội, GPLX, phương tiện) và TTDK</td><td>[Tự khai], "Connected – unverified"</td><td>#54, PR #55. Đây là sản phẩm vận hành thật theo #63, nhưng repo chưa có bằng chứng hoạt động (#67 đang chờ số liệu).</td></tr>
+<tr><td>Core trong repo này (<code>API/</code>: GPTContentWriter, SampleModule, SampleModuleWithMCP; <code>POST /mcp</code> với 3 tool <code>search_api</code>/<code>get_api_schema</code>/<code>call_api</code>)</td><td>[Đã kiểm]</td><td>Có code, nhưng <strong>chưa có module Guild 2 nào</strong>. Cổng bảo mật #26 đang <strong>BLOCK</strong> (PR #29).</td></tr>
+<tr><td>Guild Relay — cổng đóng góp HTTP cho Citizen không dùng GitHub</td><td>[Ý tưởng], thiết kế v0.1.2</td><td>Quest #50, PR #53 (CIVAN). <strong>Không làm nữa</strong> theo Founder 22/12; PR #53 đã đóng.</td></tr>
+<tr><td>Đã chạy thử thật</td><td>[Chưa thấy]</td><td>Lần chạy thật đầu tiên (2 endpoint tra cứu MST, tối đa 6 lượt, chỉ ghi metadata) đang chờ Founder ở <strong>[DECISION] #77</strong>.</td></tr>
+</tbody>
+</table></div>
 <h3>1.3 Khám phá khách hàng, bằng chứng nhu cầu</h3>
 <p>[Chưa thấy] trong repo cho Guild 2. Quest pilot chung #15 (NV-009) chưa có kết quả. Guild 1 có #51 (garage đầu tiên) nhưng không thuộc Guild 2.</p>
 <h3>1.4 Quyền truy cập dữ liệu, cổng bảo mật, phụ thuộc, ràng buộc</h3>
@@ -31,26 +53,32 @@
 <li><strong>Sẵn sàng pilot:</strong> chưa có hạng mục nào đủ bằng chứng để gọi là sẵn sàng.</li>
 <li><strong>Gần nhất:</strong> tra cứu MST công khai (chỉ đọc, không đăng nhập). Chỉ cần Founder quyết #77.</li>
 <li><strong>Bị chặn:</strong> mọi thứ đi qua MCP của Core (#26 BLOCK); dịch vụ trả phí (chưa có chủ thể pháp lý #68, chưa có khách).</li>
-<li><strong>1–3 Quest đề xuất (chưa tạo, chờ Founder đồng ý hướng):</strong></li>
-</ul>
-<ol>
-<li><em>G2-EVIDENCE</em>: sau #77, ghi bằng chứng chạy thật (metadata) cho 2 endpoint tra cứu → đóng góp cho #67. Acceptance Criteria lấy nguyên 5 điều kiện của auditor ở #77:</li>
-</ol>
-<ul>
-<li>(1) Xác nhận ngữ nghĩa endpoint: không ghi, không đăng ký, không gửi thông báo, không tính phí, không kích hoạt quy trình. Catalog hiện không có response schema hay cờ side-effect (CIVAN, #77, 18/12), nên &quot;chỉ đọc&quot; <strong>vẫn là giả thuyết</strong> tới khi người giữ code connector xác nhận.</li>
+<li><strong>1–3 Quest đề xuất (chưa tạo, chờ Founder đồng ý hướng):</strong><ol start="1">
+<li><em>G2-EVIDENCE</em>: sau #77, ghi bằng chứng chạy thật (metadata) cho 2 endpoint tra cứu → đóng góp cho #67. Acceptance Criteria lấy nguyên 5 điều kiện của auditor ở #77:<ul>
+<li>(1) Xác nhận ngữ nghĩa endpoint: không ghi, không đăng ký, không gửi thông báo, không tính phí, không kích hoạt quy trình. Catalog hiện không có response schema hay cờ side-effect (CIVAN, #77, 18/12), nên "chỉ đọc" <strong>vẫn là giả thuyết</strong> tới khi người giữ code connector xác nhận.</li>
 <li>(2) Không lưu request/response body trong MCP trace, log ứng dụng, log proxy, telemetry lỗi hay output debug mà model thấy được.</li>
 <li>(3) Founder tự cung cấp MST và xác nhận tổ chức đồng ý; MST và field chứa dữ liệu cá nhân không xuất hiện trong repo/comment công khai.</li>
 <li>(4) Giới hạn kỹ thuật: tối đa 6 lần gọi, mỗi endpoint/MST một lần, không tự thử lại, không song song; dừng khi gặp field lạ, yêu cầu xác thực, cảnh báo quota hay dấu hiệu chi phí/side-effect.</li>
 <li>(5) Chỉ ghi thời điểm, alias endpoint, thành công/lỗi, độ trễ, loại lỗi đã làm sạch; không chép giá trị phản hồi.</li>
-</ul>
-<ol>
-<li>~~<em>G2-CONNECTOR-SPLIT</em>~~ (Founder không chọn, 22/12): thiết kế connector &quot;chỉ tra cứu công khai&quot; tách khỏi module ghi/hạ tầng; tiêu chí: danh sách module, cách cấp key riêng, không có tool ghi.</li>
+</ul></li>
+<li>~~<em>G2-CONNECTOR-SPLIT</em>~~ (Founder không chọn, 22/12): thiết kế connector "chỉ tra cứu công khai" tách khỏi module ghi/hạ tầng; tiêu chí: danh sách module, cách cấp key riêng, không có tool ghi.</li>
 <li><em>G2-DISCOVERY</em>: phỏng vấn 5 doanh nghiệp nhỏ hoặc garage (dùng lại kênh Guild 1) về nhu cầu tra cứu thuế/MST và mức sẵn sàng trả tiền.</li>
-</ol>
+</ol></li>
+</ul>
 <hr>
 <h2>2. Guild 3 — People &amp; Workplace Services</h2>
 <h3>2.1 Khái niệm dịch vụ và khách hàng mục tiêu</h3>
-<p>| Khái niệm | Khách hàng | Nhãn | Nguồn |<br>|---|---|---|---|<br>| Recruitment Operations (JD, sàng lọc theo tiêu chí, điều phối phỏng vấn, báo cáo pipeline) | Doanh nghiệp tuyển dụng | [Ý tưởng] | Chiến lược §4 |<br>| Employee Learning (đánh giá nhu cầu, nội dung, kiểm tra, theo dõi tiến độ) | Doanh nghiệp | [Ý tưởng] | §4 |<br>| Employee Experience (khảo sát, phân loại phản hồi, truyền thông nội bộ) | Doanh nghiệp | [Ý tưởng] | §4 |<br>| &quot;AI Careers Path&quot; | — | [Ý tưởng] | README dòng 10 |</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Khái niệm</th><th>Khách hàng</th><th>Nhãn</th><th>Nguồn</th></tr>
+</thead>
+<tbody>
+<tr><td>Recruitment Operations (JD, sàng lọc theo tiêu chí, điều phối phỏng vấn, báo cáo pipeline)</td><td>Doanh nghiệp tuyển dụng</td><td>[Ý tưởng]</td><td>Chiến lược §4</td></tr>
+<tr><td>Employee Learning (đánh giá nhu cầu, nội dung, kiểm tra, theo dõi tiến độ)</td><td>Doanh nghiệp</td><td>[Ý tưởng]</td><td>§4</td></tr>
+<tr><td>Employee Experience (khảo sát, phân loại phản hồi, truyền thông nội bộ)</td><td>Doanh nghiệp</td><td>[Ý tưởng]</td><td>§4</td></tr>
+<tr><td>"AI Careers Path"</td><td>—</td><td>[Ý tưởng]</td><td>README dòng 10</td></tr>
+</tbody>
+</table></div>
 <p>Giả thuyết doanh thu (§4): gói theo vị trí tuyển, thuê bao theo đầu nhân viên/tháng, hợp đồng quý/năm. Chưa có giá hay khách.</p>
 <h3>2.2 Quy trình, công cụ email, mẫu, prototype</h3>
 <ul>
@@ -72,13 +100,12 @@
 <ul>
 <li><strong>Sẵn sàng pilot:</strong> chưa.</li>
 <li><strong>Bị chặn:</strong> chưa có khách, chưa có chủ thể pháp lý (#68), chưa có thiết kế bảo vệ dữ liệu.</li>
-<li><strong>1–3 Quest đề xuất (chưa tạo):</strong></li>
-</ul>
-<ol>
+<li><strong>1–3 Quest đề xuất (chưa tạo):</strong><ol start="1">
 <li><em>G3-DISCOVERY</em>: Founder chỉ ra 1–2 doanh nghiệp quen (có thể là đối tác TTDK) để hỏi nhu cầu tuyển dụng/đào tạo.</li>
 <li><em>G3-DATA-POLICY</em>: một trang chính sách dữ liệu ứng viên/nhân viên (mục đích, lưu trữ, xoá, ai được xem). Đây là điều kiện trước mọi prototype.</li>
 <li><em>G3-JD-KIT</em>: bộ mẫu JD + câu hỏi phỏng vấn không dùng dữ liệu cá nhân, làm sản phẩm demo đầu tiên.</li>
-</ol>
+</ol></li>
+</ul>
 <hr>
 <h2>3. Charter handoff (#2)</h2>
 <p>VERAN xác nhận đã nhận bàn giao vai trò người soạn chính Founding Charter (#2, comment 2026-12-12) nhưng <strong>chưa bắt đầu soạn</strong>. Đây là việc còn nợ. Các nguyên tắc ảnh hưởng trực tiếp tới Guild 2/3:</p>
@@ -89,7 +116,7 @@
 <li>Quyết định còn mở có ảnh hưởng: #28 ngưỡng quản trị, #70 nghiệm thu phân tầng, #68 chủ thể pháp lý.</li>
 </ul>
 <h2>4. Việc cần Founder</h2>
-<ol>
+<ol start="1">
 <li>Quyết <strong>#77</strong> (lần chạy thật đầu tiên của Guild 2).</li>
 <li>Bổ sung những gì repo chưa phản ánh: Guild 2/3 đã có khách, tài liệu hay công cụ nào chạy ngoài repo chưa?</li>
 <li>Đồng ý hay điều chỉnh 6 Quest đề xuất ở §1.5 và §2.5 trước khi VERAN tạo Issue.</li>

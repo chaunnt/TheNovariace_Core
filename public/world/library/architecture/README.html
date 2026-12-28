@@ -1,8 +1,8 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE Architecture · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE Architecture</h1>
-<p><strong>Status:</strong> Living architecture baseline<br><strong>Owner:</strong> Shared; changes to system boundaries require review<br><strong>Canonical home:</strong> <code>docs/architecture/</code></p>
+<p><strong>Status:</strong> Living architecture baseline <strong>Owner:</strong> Shared; changes to system boundaries require review <strong>Canonical home:</strong> <code>docs/architecture/</code></p>
 <p>This directory is the source of truth for how NOVARIACE is organized and how it is allowed to evolve. Other documents may explain a feature, a decision, or a historical event, but must link back here rather than redefining shared architecture.</p>
 <h2>Reading order</h2>
-<ol>
+<ol start="1">
 <li><a href="/public/world/library/architecture/NOVARIACE_PRINCIPLES.html">Constitutional &amp; operating principles</a> — why we build and the boundaries we preserve.</li>
 <li><a href="/public/world/library/architecture/SYSTEM_ARCHITECTURE.html">System architecture</a> — domains, layers, contracts, ownership, and change control.</li>
 <li><a href="/public/world/library/architecture/FRONTEND_ARCHITECTURE.html">Frontend architecture</a> — mandatory rules for the shared world UI and independently built experiences.</li>
@@ -19,10 +19,21 @@
 <li>Before creating a new top-level architecture document, check whether the content belongs in one of the canonical documents above. Prefer updating the relevant canonical document.</li>
 </ul>
 <h2>Document map</h2>
-<p>| Document | Responsibility |<br>|---|---|<br>| <code>NOVARIACE_PRINCIPLES.md</code> | Founding spirit, identity, agency, community and trust principles |<br>| <code>SYSTEM_ARCHITECTURE.md</code> | System boundaries, domain ownership, APIs, data, security, governance |<br>| <code>FRONTEND_ARCHITECTURE.md</code> | World shell, modules, UI composition, loading, state and contribution rules |<br>| <code>CITIZEN_LIFE_AND_DAILY_RHYTHM.md</code> | Citizen presence, bounded daily sessions and truthful Chronicle records |<br>| <code>LIVING_WORLD_ARCHITECTURE_v0.1.md</code> | Living-world implementation baseline and delivery evolution |</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Document</th><th>Responsibility</th></tr>
+</thead>
+<tbody>
+<tr><td><code>NOVARIACE_PRINCIPLES.md</code></td><td>Founding spirit, identity, agency, community and trust principles</td></tr>
+<tr><td><code>SYSTEM_ARCHITECTURE.md</code></td><td>System boundaries, domain ownership, APIs, data, security, governance</td></tr>
+<tr><td><code>FRONTEND_ARCHITECTURE.md</code></td><td>World shell, modules, UI composition, loading, state and contribution rules</td></tr>
+<tr><td><code>CITIZEN_LIFE_AND_DAILY_RHYTHM.md</code></td><td>Citizen presence, bounded daily sessions and truthful Chronicle records</td></tr>
+<tr><td><code>LIVING_WORLD_ARCHITECTURE_v0.1.md</code></td><td>Living-world implementation baseline and delivery evolution</td></tr>
+</tbody>
+</table></div>
 <h2>Change protocol</h2>
 <p>For a change that crosses module boundaries, affects identity/permissions/data, changes routing or shared UI contracts, or introduces a new runtime:</p>
-<ol>
+<ol start="1">
 <li>Open or update a Quest describing the reason and acceptance criteria.</li>
 <li>Propose the architecture change in the relevant canonical document.</li>
 <li>Implement in an isolated branch and keep the diff scoped.</li>
