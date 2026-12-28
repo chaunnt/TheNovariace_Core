@@ -2,6 +2,7 @@
 
 const { expect } = require('chai');
 const moduleRegistry = require('../config/moduleRegistry');
+const { listOperations } = require('../config/mcpCatalog');
 
 const UNREGISTERED_SAMPLE_MODULE_NAME = 'SampleModule';
 const SAMPLE_MODULE_ROUTE_PREFIX = '/SampleModule/';
@@ -24,5 +25,12 @@ describe('NV-SEC-002 R2: SampleModule không được đăng ký route (F2)', fu
       });
     });
     expect(samplePaths).to.deep.equal([]);
+  });
+
+  it('catalog MCP (search_api / call_api) không có operation nào của SampleModule', function () {
+    const sampleOperations = listOperations(moduleRegistry).filter(function (operation) {
+      return operation.module === UNREGISTERED_SAMPLE_MODULE_NAME || operation.path.indexOf(SAMPLE_MODULE_ROUTE_PREFIX) === 0;
+    });
+    expect(sampleOperations).to.deep.equal([]);
   });
 });

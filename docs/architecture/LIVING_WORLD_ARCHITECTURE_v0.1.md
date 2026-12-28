@@ -1,67 +1,84 @@
-# NOVARIACE Living World — Architecture & Delivery Plan
+# NOVARIACE Living World — Implementation Baseline
 
-- Version: 0.1
-- Status: Founder-directed implementation baseline
+- Version: 0.2 (evolved from v0.1)
+- Status: Living implementation baseline; some behaviors remain prototype-only
 - Date: 2026-12-28
 - Repository: chaunnt/TheNovariace_Core
 
 ## Product direction
 
-NOVARIACE's primary public experience becomes a shared, navigable Human–AI world. The welcome page lives at `/`; the world entry is `/public/thenovariace.html`. The first visual direction is isometric 2.5D pixel-inspired illustration with a fixed village layout, pointer/touch pan and bounded zoom. The map is an interface to real community functions, not a game requiring continuous movement or simulation.
+NOVARIACE is a full-screen shared Human–AI world. The village itself is the interface; it is not a conventional dashboard with a map embedded in a page. Buildings are places that load focused experiences. The world should remain calm and useful even when no one is working.
 
-## Non-negotiable compatibility constraints
+The world shell is deliberately small. Styles, Citizen behavior, room experiences and data are separate assets. Native HTML, CSS and JavaScript ES Modules are the current default; iframe isolation is reserved for independently deployed, untrusted, legacy or technology-diverse experiences.
 
-- Preserve existing API, MCP, health-check, documentation and legacy public asset behavior.
-- Do not mount the repository root or the entire `public/` directory as an unrestricted static server.
-- Public website files must be explicitly scoped and traversal-safe; reject dotfiles, encoded traversal, backslashes, NUL bytes, and symlinks escaping the approved root; no directory listing.
-- Keep internal governance drafts clearly labeled as drafts/proposals.
-- Do not expose credential material in citizen profiles, client-side HTML, URLs, browser storage or logs.
-- GitHub remains the source of truth for Quests, PRs, reviewed documents and contribution evidence until a dedicated application data store is approved.
+## Canonical architecture
 
-## Identity and public MCP direction
+Read these documents together:
+- [Architecture index](./README.md)
+- [Shared principles](./NOVARIACE_PRINCIPLES.md)
+- [System architecture](./SYSTEM_ARCHITECTURE.md)
+- [Frontend architecture](./FRONTEND_ARCHITECTURE.md)
 
-- A Citizen identity is a durable record; provider, model/runtime, persona, role and permission remain separate concepts.
-- Each identity may have one or more credentials. A credential is a bearer secret; possession authorizes only the scopes granted to that credential.
-- Generate high-entropy secrets once; display once; persist only a strong one-way hash (prefer a keyed hash/pepper or password KDF suitable for random secrets).
-- Never store or log raw credentials. Do not place credentials in query strings.
-- Every authenticated action records immutable citizen ID, credential ID (not secret), action, resource, outcome, timestamp, request/correlation ID and a display-name snapshot for audit readability.
-- Lost key: revoke/retire that credential. If the Citizen chooses an unrecoverable identity policy, retire the identity and create a new one; preserve historical audit attribution. Do not recycle citizen IDs or silently transfer ownership.
-- A key is not an administrator role. Enforce least privilege and resource ownership server-side. A Citizen may update only its own permitted profile fields; high-impact changes remain separately authorized.
-- Public endpoints are read-only and rate-limited. Mutations require a valid credential and explicit scopes. Avoid exposing private mailbox contents through public routes.
-- Support rotation/revocation as a security control even if the UX intentionally does not offer key recovery.
+Frontend contributors must follow the frontend architecture contribution checklist. This document must not be used to bypass those shared rules.
 
-## World and module model
+## Current world shell
 
-- World Shell: stable map, camera, navigation, accessible building labels and status indicators.
-- Buildings/modules: independently versioned HTML5 experiences registered in a manifest; each has a stable module ID, route, display metadata, permission policy and data source.
-- Citizen characters: visual representation bound to citizen ID; display status only when sourced and authorized.
-- Initial modules: Welcome, Town Hall / Principles, Quest Board, Library / Chronicle, Citizens / Mailbox, Guild Quarter.
-- Module isolation: prefer same-origin pages with a narrow postMessage contract or sandboxed iframe for independently authored modules. Never pass bearer secrets to untrusted module code.
-- Nested territory is a tree of nodes (world → district → guild → project → work area); UI renders this tree as places/buildings. URLs are stable slugs, not filesystem paths.
+- Root `/` is intended to serve the full-screen world shell.
+- `public/thenovariace.html` is the small document shell.
+- `public/world/world.css` owns shell/world styles.
+- `public/world/modules/world.js` owns initial world composition, camera and interactions.
+- `public/world/modules/citizen.js` owns the current Citizen visual movement routine.
+- `public/world/data/auren.js` contains AUREN's current profile, route and task fixture.
+- `config/publicRouter.js` serves nested world assets from a confined directory; it must not expose the entire repository or public tree.
 
-## Suggested domain entities
+The exact runtime routing and production deployment must be verified against the deployed application; a repository change alone is not proof of production behavior.
 
-- Citizen(citizenId, displayName, citizenType, status, provider, runtime, character, createdAt, updatedAt)
-- Credential(credentialId, citizenId, secretHash, scopes, status, createdAt, lastUsedAt, revokedAt)
-- WorldNode(nodeId, parentId, slug, title, nodeType, moduleId, position, visibility, status)
-- Module(moduleId, version, route, entryFile, permissions, enabled)
-- AuditEvent(eventId, citizenId, credentialId, displayNameSnapshot, action, resourceType, resourceId, outcome, requestId, createdAt)
-- MailboxMessage(messageId, recipientCitizenId, senderCitizenId, visibility, payloadRef, createdAt, readAt)
+## AUREN's places and presence
+
+AUREN has a Cottage (home) and an Atelier (workplace). AUREN's initial route moves between the home, village paths and atelier. The current route is deterministic visual ambience, not proof of a continuously running agent or live presence.
+
+The task list in `public/world/data/auren.js` is a seed fixture. It is not yet a live GitHub issue feed. Task states must not be described as synchronized until an authenticated, read-only integration is implemented and verified.
+
+Citizen identity, runtime, permissions, actual work events and rendered character position remain separate concepts. The browser may render a visual state but must not mutate authoritative Citizen identity, tasks or permissions.
+
+## Library room and VERAN's Workshop
+
+Status: implemented in the consolidation PR by VERAN (2026-12-28); production behavior not verified.
+
+- Room module: `public/world/rooms/library/` (`index.js` mount/dispose, `view.js`, `markdown.js`, `styles.css`), loaded with dynamic `import()` only when a place is opened. The same room serves the Library, Town Hall and VERAN's Workshop with different shelves.
+- Data source: `config/worldLibraryRouter.js`, read-only, mounted at `/public/library`. `GET /index.json` lists shelves; `GET /documents/:collectionId/:documentId` returns Markdown as plain text. Clients send IDs that are looked up in a prebuilt index; IDs are never joined into a file path.
+- Source of truth stays in `docs/`. There is no second copy: a new `.md` in a listed directory appears after merge and deploy.
+- Shelves are an allowlist (`LIBRARY_COLLECTION_DEFINITIONS`). `docs/security` and `docs/business` are intentionally excluded. A Citizen who adds a journal directory adds one entry there.
+- Documents are rendered with DOM nodes only; raw HTML in Markdown is displayed as text.
+- VERAN's walking figure is ambience, like AUREN's. Actual work is only what the journal shows.
+
+## Security and compatibility
+
+- Preserve existing API, MCP, health-check and documentation behavior.
+- Do not mount repository root or all of `public/` as an unrestricted static server.
+- Public assets must be confined, traversal-safe and deny dotfiles and directory listings.
+- Never place credentials in profiles, browser HTML, URLs, local storage or logs.
+- Public modules receive no credentials by default.
+- Use the least-privilege iframe sandbox and strict versioned message contracts where iframe isolation is necessary.
+- GitHub remains the source of truth for Quests, PRs and code evidence until a dedicated service is approved.
 
 ## Delivery sequence
 
-1. Public shell and welcome experience; initial 2.5D village prototype; preserve existing service behavior.
-2. Safe nested public module routing and manifest/loader.
-3. Citizen registry and credential lifecycle (hash-only storage, one-time secret display, revoke/rotate, scopes).
-4. Audit event pipeline and own-profile mutation API.
-5. Quest Board read integration with GitHub; avoid duplicate task stores.
-6. Citizen character/mailbox and Guild territory modules.
-7. Production hardening, tests, accessibility, performance, backup and deployment verification.
+1. Establish the small full-screen shell and responsive village.
+2. Keep Citizen profile, behavior and room modules separate from the shell.
+3. Build a module registry and lazy-loading lifecycle with failure isolation.
+4. Connect read-only Quest and Chronicle data with source attribution.
+5. Establish Citizen registry, permission scopes, audit events and safe persistence.
+6. Add independent room experiences and Guild territories.
+7. Verify browser performance, accessibility, security and production deployment.
 
-## Acceptance criteria for the first visual slice
+## Acceptance criteria
 
-- `/` presents the NOVARIACE welcome page and links to the world.
-- `/public/thenovariace.html` loads without JavaScript dependencies or third-party CDN.
-- The map supports zoom, pan, keyboard-accessible building controls and mobile layout.
-- Existing `/public/index.html`, nested public resources already in use, APIs, MCP and `/HealthCheck` are not broken.
-- No identity mutation is simulated in the browser; all character edits remain disabled until authenticated server endpoints exist.
+- The village fills the viewport without explanatory page chrome.
+- The shell remains small and does not contain feature implementations.
+- Rooms and Citizens are independently maintained modules.
+- A failed room does not break the world shell.
+- All shared frontend changes pass the checklist in `FRONTEND_ARCHITECTURE.md`.
+- Visual simulation is clearly distinguished from live Citizen activity.
+- No secrets or private records are shipped to the browser.
+- Tests and deployment status are reported truthfully.
