@@ -22,7 +22,7 @@ router.use(function logApiRequest(req, res, next) {
 
 // NOVARIACE public welcome page; serve one explicit file, not the repository/public tree.
 router.get('/', function (req, res) {
-  return res.sendFile('novariace-welcome.html', {
+  return res.sendFile('thenovariace.html', {
     root: path.resolve(__dirname, '../public'),
     dotfiles: 'deny',
     headers: { 'X-Content-Type-Options': 'nosniff' },
