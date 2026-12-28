@@ -1,0 +1,51 @@
+:root{color-scheme:dark;--cream:#f1e8cf;--mint:#a8d8b6;--gold:#e9c987;--night:#142923;--panel:#1a302b}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,#315447 0,#172e28 48%,#101c1a 100%);color:var(--cream);font:14px/1.45 system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit}
+#viewport{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+#viewport.dragging{cursor:grabbing}
+#map{position:absolute;width:1000px;height:680px;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center}
+.terrain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#58845a 0,#3d704d 48%,#2a523e 72%,transparent 73%);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%);filter:drop-shadow(0 22px 0 #132d24)}
+.path{position:absolute;left:50%;top:48%;width:700px;height:220px;transform:translate(-50%,-50%) rotate(-28deg);border:28px solid #b69a68;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:.85}
+.river{position:absolute;left:90px;top:290px;width:800px;height:100px;transform:rotate(-17deg);background:#4d9b9a;border:8px solid #80b9a6;border-radius:50%;opacity:.78;box-shadow:0 8px 0 #245d56}
+.building{position:absolute;transform:translate(-50%,-50%);width:148px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;filter:drop-shadow(0 8px 0 #14271e);transition:transform .18s,filter .18s;z-index:2}
+.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.08);filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c);outline:none}
+.house-art{position:relative;width:100px;height:76px;margin:0 auto 8px}
+.roof{position:absolute;left:8px;top:0;width:84px;height:48px;background:#b95f43;clip-path:polygon(50% 0,100% 40%,50% 78%,0 40%);filter:drop-shadow(0 4px #7d3e32)}
+.walls{position:absolute;left:18px;top:28px;width:64px;height:44px;background:#d9bd83;clip-path:polygon(0 0,50% 22%,100% 0,100% 70%,50% 100%,0 70%)}
+.door{position:absolute;left:44px;top:48px;width:15px;height:24px;background:#65452f;border-radius:7px 7px 0 0}
+.building[data-place="home"] .roof{background:#8c9864}
+.building[data-place="work"] .roof{background:#547e85}
+.building strong{display:block;font-size:14px;text-shadow:0 2px 4px #102018}
+.building small{display:block;color:#e0e9d8;text-shadow:0 2px 4px #102018}
+.tree{position:absolute;width:40px;height:58px;filter:drop-shadow(0 6px #183326)}
+.tree:before{content:"";position:absolute;left:15px;top:30px;width:10px;height:28px;background:#76543a}
+.tree:after{content:"";position:absolute;left:0;top:0;width:40px;height:42px;background:#6f9c62;clip-path:polygon(50% 0,100% 55%,78% 55%,100% 100%,0 100%,22% 55%,0 55%)}
+.citizen{position:absolute;z-index:5;left:0;top:0;width:68px;text-align:center;color:#fff4d9;text-shadow:0 2px 4px #102018;font-size:12px;pointer-events:auto;will-change:transform}
+.citizen button{border:0;background:transparent;color:inherit;padding:4px;cursor:pointer;text-shadow:inherit}
+.person{width:24px;height:32px;margin:0 auto 3px;position:relative}
+.person:before{content:"";position:absolute;left:6px;top:0;width:13px;height:13px;border-radius:50%;background:#f0c79b;border:2px solid #5a4634}
+.person:after{content:"";position:absolute;left:3px;top:14px;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:#91b9a1;border:2px solid #294a3b}
+.citizen.walking .person{animation:step .22s infinite alternate}
+@keyframes step{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}
+.floating-tools{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:7px;opacity:.3;transition:opacity .2s}
+.floating-tools:hover,.floating-tools:focus-within{opacity:1}
+.tool{width:38px;height:38px;display:grid;place-items:center;border:1px solid #789080;border-radius:50%;background:#142a24d9;color:#f2edda;font-size:19px;cursor:pointer;backdrop-filter:blur(8px)}
+.tool:hover{background:#315344}
+.modal{position:fixed;inset:0;z-index:8;background:#07120dcc;display:none;place-items:center;padding:18px;backdrop-filter:blur(5px)}
+.modal.open{display:grid}
+.dialog{width:min(460px,100%);max-height:min(82vh,720px);overflow:auto;background:var(--panel);border:1px solid #648575;border-radius:18px;padding:24px;box-shadow:0 25px 80px #0009}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog h2{margin:0;color:var(--gold);font-size:1.35rem}
+.close{width:32px;height:32px;border:1px solid #668273;border-radius:50%;background:#10231e;color:var(--cream);cursor:pointer}
+.dialog p{color:#c2d0bf;margin:12px 0}
+.task-list{display:grid;gap:10px;margin-top:16px}
+.task{padding:12px;border:1px solid #456759;border-radius:12px;background:#203a32}
+.task strong{display:block;color:#f3e5bf;margin-bottom:4px}
+.task small{color:#a8c2b0}
+.status{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#365a49;color:#d4ebd8;font-size:11px}
+.status.planned{background:#544b34;color:#f0dca8}
+.room-mark{font-size:28px;margin:14px 0 4px}
+@media(max-width:700px){.building{width:130px}.building strong{font-size:12px}.building small{font-size:10px}.floating-tools{opacity:.55}.tool{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
