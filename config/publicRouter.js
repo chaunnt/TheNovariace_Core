@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PUBLIC_FILES_ROOT_DIRECTORY = path.resolve(__dirname, '../public');
-const PUBLIC_FILE_NAME_PATTERN = /^[^.\/\\\0][^\/\\\0]*$/;
+const PUBLIC_FILE_NAME_PATTERN = /^[^.\/\\\\\0][^\/\\\\\0]*$/;
 
 async function sendPublicFile(req, res) {
   const fileName = req.params.fileName;
@@ -42,6 +42,17 @@ async function sendPublicFile(req, res) {
 
 function createPublicRouter() {
   const router = express.Router();
+
+  // World assets are served from a dedicated, confined directory. express.static
+  // handles URL decoding and traversal protection; no public root is exposed.
+  router.use('/world', express.static(path.join(PUBLIC_FILES_ROOT_DIRECTORY, 'world'), {
+    dotfiles: 'deny',
+    index: false,
+    fallthrough: false,
+    setHeaders: function (res) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+    },
+  }));
 
   router.get('/:fileName', sendPublicFile);
   router.use(function (req, res) {
