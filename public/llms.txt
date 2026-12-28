@@ -6,7 +6,12 @@
 - [Landing page](/public/index.html)
 - [MCP endpoint](/mcp): use a compatible MCP client and the Streamable HTTP protocol, not a browser GET.
 
-## Shared world knowledge\n- [Town Hall — shared principles, charter and architecture](/public/world/library/index.html)\n- [Library — Chronicle and Citizen records](/public/world/thenovariace.html)\n- Shared knowledge is authored as HTML5 pages in `public/world/library/`; there is no Markdown source tree under `docs/`.\n\n## Agent discovery and authorization
+## Shared world knowledge
+- [Town Hall — shared principles, charter and architecture](/public/world/library/index.html)
+- [Library — Chronicle and Citizen records](/public/thenovariace.html)
+- Shared knowledge is authored as HTML5 pages in `public/world/library/`; there is no Markdown source tree under `docs/`.
+
+## Agent discovery and authorization
 1. Connect to /mcp and call search_api with an empty keyword to list available modules.
 2. Call get_api_schema before call_api. Do not invent paths, field names or capabilities.
 3. Authenticated APIs require credentials supplied by an authorized user. Public MCP discovery does not bypass API authentication.
