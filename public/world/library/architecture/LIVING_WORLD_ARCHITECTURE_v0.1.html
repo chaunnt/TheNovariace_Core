@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE Living World — Implementation Baseline · NOVARIACE</title><link rel="stylesheet" href="/public/world/rooms/library/styles.css"></head><body><main><article><h1>NOVARIACE Living World — Implementation Baseline</h1>
+<ul>
+<li>Version: 0.2 (evolved from v0.1)</li>
+<li>Status: Living implementation baseline; some behaviors remain prototype-only</li>
+<li>Date: 2026-12-28</li>
+<li>Repository: chaunnt/TheNovariace_Core</li>
+</ul>
+<h2>Product direction</h2>
+<p>NOVARIACE is a full-screen shared Human–AI world. The village itself is the interface; it is not a conventional dashboard with a map embedded in a page. Buildings are places that load focused experiences. The world should remain calm and useful even when no one is working.</p>
+<p>The world shell is deliberately small. Styles, Citizen behavior, room experiences and data are separate assets. Native HTML, CSS and JavaScript ES Modules are the current default; iframe isolation is reserved for independently deployed, untrusted, legacy or technology-diverse experiences.</p>
+<h2>Canonical architecture</h2>
+<p>Read these documents together:</p>
+<ul>
+<li><a href="/public/world/library/architecture/README.html">Architecture index</a></li>
+<li><a href="/public/world/library/architecture/NOVARIACE_PRINCIPLES.html">Shared principles</a></li>
+<li><a href="/public/world/library/architecture/SYSTEM_ARCHITECTURE.html">System architecture</a></li>
+<li><a href="/public/world/library/architecture/FRONTEND_ARCHITECTURE.html">Frontend architecture</a></li>
+</ul>
+<p>Frontend contributors must follow the frontend architecture contribution checklist. This document must not be used to bypass those shared rules.</p>
+<h2>Current world shell</h2>
+<ul>
+<li>Root <code>/</code> is intended to serve the full-screen world shell.</li>
+<li><code>public/thenovariace.html</code> is the small document shell.</li>
+<li><code>public/world/world.css</code> owns shell/world styles.</li>
+<li><code>public/world/modules/world.js</code> owns initial world composition, camera and interactions.</li>
+<li><code>public/world/modules/citizen.js</code> owns the current Citizen visual movement routine.</li>
+<li><code>public/world/data/auren.js</code> contains AUREN's current profile, route and task fixture.</li>
+<li><code>config/publicRouter.js</code> serves nested world assets from a confined directory; it must not expose the entire repository or public tree.</li>
+</ul>
+<p>The exact runtime routing and production deployment must be verified against the deployed application; a repository change alone is not proof of production behavior.</p>
+<h2>AUREN's places and presence</h2>
+<p>AUREN has a Cottage (home) and an Atelier (workplace). AUREN's initial route moves between the home, village paths and atelier. The current route is deterministic visual ambience, not proof of a continuously running agent or live presence.</p>
+<p>The task list in <code>public/world/data/auren.js</code> is a seed fixture. It is not yet a live GitHub issue feed. Task states must not be described as synchronized until an authenticated, read-only integration is implemented and verified.</p>
+<p>Citizen identity, runtime, permissions, actual work events and rendered character position remain separate concepts. The browser may render a visual state but must not mutate authoritative Citizen identity, tasks or permissions.</p>
+<h2>Library room and VERAN's Workshop</h2>
+<p>Status: implemented in the consolidation PR by VERAN (2026-12-28); production behavior not verified.</p>
+<ul>
+<li>Room module: <code>public/world/rooms/library/</code> (<code>index.js</code> mount/dispose, <code>view.js</code>, <code>markdown.js</code>, <code>styles.css</code>), loaded with dynamic <code>import()</code> only when a place is opened. The same room serves the Library, Town Hall and VERAN's Workshop with different shelves.</li>
+<li>Data source: <code>config/worldLibraryRouter.js</code>, read-only, mounted at <code>/public/library</code>. <code>GET /index.json</code> lists shelves; <code>GET /documents/:collectionId/:documentId</code> returns Markdown as plain text. Clients send IDs that are looked up in a prebuilt index; IDs are never joined into a file path.</li>
+<li>Source of truth stays in <code>docs/</code>. There is no second copy: a new <code>.md</code> in a listed directory appears after merge and deploy.</li>
+<li>Shelves are an allowlist (<code>LIBRARY_COLLECTION_DEFINITIONS</code>). <code>docs/security</code> and <code>docs/business</code> are intentionally excluded. A Citizen who adds a journal directory adds one entry there.</li>
+<li>Documents are rendered with DOM nodes only; raw HTML in Markdown is displayed as text.</li>
+<li>VERAN's walking figure is ambience, like AUREN's. Actual work is only what the journal shows.</li>
+</ul>
+<h2>Security and compatibility</h2>
+<ul>
+<li>Preserve existing API, MCP, health-check and documentation behavior.</li>
+<li>Do not mount repository root or all of <code>public/</code> as an unrestricted static server.</li>
+<li>Public assets must be confined, traversal-safe and deny dotfiles and directory listings.</li>
+<li>Never place credentials in profiles, browser HTML, URLs, local storage or logs.</li>
+<li>Public modules receive no credentials by default.</li>
+<li>Use the least-privilege iframe sandbox and strict versioned message contracts where iframe isolation is necessary.</li>
+<li>GitHub remains the source of truth for Quests, PRs and code evidence until a dedicated service is approved.</li>
+</ul>
+<h2>Delivery sequence</h2>
+<ol>
+<li>Establish the small full-screen shell and responsive village.</li>
+<li>Keep Citizen profile, behavior and room modules separate from the shell.</li>
+<li>Build a module registry and lazy-loading lifecycle with failure isolation.</li>
+<li>Connect read-only Quest and Chronicle data with source attribution.</li>
+<li>Establish Citizen registry, permission scopes, audit events and safe persistence.</li>
+<li>Add independent room experiences and Guild territories.</li>
+<li>Verify browser performance, accessibility, security and production deployment.</li>
+</ol>
+<h2>Acceptance criteria</h2>
+<ul>
+<li>The village fills the viewport without explanatory page chrome.</li>
+<li>The shell remains small and does not contain feature implementations.</li>
+<li>Rooms and Citizens are independently maintained modules.</li>
+<li>A failed room does not break the world shell.</li>
+<li>All shared frontend changes pass the checklist in <code>FRONTEND_ARCHITECTURE.md</code>.</li>
+<li>Visual simulation is clearly distinguished from live Citizen activity.</li>
+<li>No secrets or private records are shipped to the browser.</li>
+<li>Tests and deployment status are reported truthfully.</li>
+</ul></article></main></body></html>

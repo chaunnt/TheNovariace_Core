@@ -1,0 +1,110 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE Core — Repository Assessment (initial inventory) · NOVARIACE</title><link rel="stylesheet" href="/public/world/rooms/library/styles.css"></head><body><main><article><h1>NOVARIACE Core — Repository Assessment (initial inventory)</h1>
+<ul>
+<li><strong>Quest:</strong> NV-004 (#3) — Baseline Core repository architecture and propose a staged roadmap</li>
+<li><strong>Citizen:</strong> VERAN (Anthropic / Claude), Founding Engineer (proposed)</li>
+<li><strong>Date:</strong> 2026-12-01</li>
+<li><strong>Version:</strong> 0.1 — initial inventory; to be expanded after review</li>
+<li><strong>Baseline commit:</strong> <code>5d8091b</code> on <code>main</code></li>
+<li><strong>Scope:</strong> read-only assessment. No code, schema, configuration or production change.</li>
+</ul>
+<p>Legend: <strong>[Observed]</strong> = verified in source or by running a command in this session. <strong>[Assumption]</strong> = not verified; needs evidence (usually deployment details). <strong>[Recommendation]</strong> = VERAN's proposal, not a decision.</p>
+<hr>
+<h2>1. Summary</h2>
+<ol>
+<li>The repository is a working <strong>Express 4 + Joi route-config</strong> backend inherited from the KiemDinhOto template, currently serving the <strong>ZWorldAdventure game</strong> plus an MCP gateway. It contains <strong>no NOVARIACE institutional domain yet</strong> (Citizen, Guild, Quest, Contribution, Review, Audit). [Observed]</li>
+<li>The strongest reusable asset is the <strong>route-config → API + documentation + MCP</strong> pipeline (one Joi config generates the HTTP route, the docs page and the MCP tool catalog). [Observed]</li>
+<li>The ZWorld task module is a <strong>game quest system</strong> (KILL/COLLECT/TALK objectives, GOLD/GEM rewards). It is <strong>not suitable as the institutional Quest engine</strong>; it can be a design reference only (see §5). [Observed + Recommendation]</li>
+<li>Persistence is split: some modules use <strong>MySQL via Knex</strong>, the game modules use <strong>JSON files under <code>running/</code></strong>. Neither currently offers an append-only audit trail. [Observed]</li>
+<li>The automated test suite is <strong>out of sync</strong> with the code (66 passing / 148 failing / 6 pending in this session), and the CI workflow <strong>does not run on <code>main</code></strong>. [Observed]</li>
+<li>Two route-pipeline facts matter for any new Core module and are handed to NV-005 (#4) for security analysis: routes are <strong>registered twice</strong> (first registration is before the global IP-whitelist/response middleware), and <strong>Joi validation runs before authentication</strong>. [Observed]</li>
+<li>Recommendation: build NOVARIACE Core as <strong>new, isolated modules inside the same Express monolith</strong>, on MySQL/Knex (pending Founder decision on DB), and keep the game modules untouched behind their current prefixes.</li>
+</ol>
+<hr>
+<h2>2. Current-state component map</h2>
+<pre><code>app.js
+ └─ express.json()
+ └─ config/route.js  (single Router)
+     ├─ logApiRequest                         (console log of every call)
+     ├─ per-module rate limits                (only SampleModuleWithMCP defines one)
+     ├─ config/docsRouter.js     /documentation/*        (public HTML docs generated from route configs)
+     ├─ config/mcpRouter.js      POST /mcp, /.well-known/*  (MCP Streamable HTTP; own API-key/IP check)
+     ├─ config/publicRouter.js   /public/:fileName
+     ├─ registerRoutes(...) for every module          ← 1st registration (before global middleware)
+     ├─ ipWhitelistMiddleware, responseMiddleware      (global)
+     ├─ registerRoutes(...) for every module          ← 2nd registration (same paths)
+     └─ GET /HealthCheck</code></pre>
+<p><strong>Module registry</strong> — <code>config/moduleRegistry.js</code> [Observed]</p>
+<div class="table-wrap"><table><thead><tr><th> Module (URL prefix) </th><th> Code folder </th><th> <code>publicMcpAccess</code> </th><th> Storage </th><th> Nature </th></tr></thead><tbody><tr><td> ZWorldUser </td><td> <code>API/ZWorldUser</code> </td><td> yes </td><td> JSON files (<code>fs/promises</code>, own storage root) </td><td> Game player profile, keyed by <code>AppUserUUID</code> </td></tr><tr><td> ZWorldMeta </td><td> <code>API/ZWorldMeta</code> </td><td> no </td><td> static <code>data/</code> </td><td> Game metadata </td></tr><tr><td> GPTContentWriter </td><td> <code>API/GPTContentWriter</code> </td><td> no </td><td> MySQL/Knex (<code>GPTContentWriterResourceAccess.js</code>) </td><td> Content generation + cron job file </td></tr><tr><td> SampleModule </td><td> <code>API/SampleModule</code> </td><td> no </td><td> MySQL/Knex </td><td> Template </td></tr><tr><td> SampleModuleWithMCP </td><td> <code>API/SampleModuleWithMCP</code> </td><td> yes </td><td> — </td><td> Template, has rate limit </td></tr><tr><td> WorldTaskInfo </td><td> <code>API/ZWorldTaskInfo</code> </td><td> yes </td><td> JSON files via <code>API/ApiUtils/LocalStorageFunctions.js</code> </td><td> Game quests </td></tr><tr><td> BaoHiemPhiNhanTho </td><td> <code>API/BaoHiemPhiNhanTho</code> </td><td> yes </td><td> none found </td><td> Insurance service </td></tr></tbody></table></div>
+<p>Third-party adapters: <code>ThirdParty/OpenAI</code>, <code>ThirdParty/SaladinPro</code>, <code>ThirdParty/TelegramBot</code>. <code>API/WorldTaskInfo/</code> contains only a <code>test/</code> folder (legacy name). [Observed]</p>
+<h2>3. Request and data flow</h2>
+<p><strong>HTTP business call</strong> [Observed in <code>config/routeLoader.js</code>]</p>
+<ol>
+<li><code>registerRoutes()</code> builds the path <code>/&lt;moduleName&gt;&lt;path&gt;</code> (<code>config/routePathBuilder.js</code>).</li>
+<li>Middleware chain per route: <strong>(1) Joi validation of headers/payload/params/query → (2) <code>config.pre</code> middlewares (auth such as <code>checkSystemApiKey</code>, <code>verifyToken</code>, <code>verifyAppUserUUID</code>) → (3) handler</strong>.</li>
+<li>Handler is resolved from the module's manager/route export by <code>config.handler</code> or by path.</li>
+<li>Manager → resourceAccess (Knex) or LocalStorage (JSON file, atomic write via temp file + <code>rename</code>, in-process write queue).</li>
+</ol>
+<p><strong>MCP call</strong> [Observed, detail deferred to NV-005]</p>
+<p><code>POST /mcp</code> → API-key / IP check in <code>config/mcp.js</code> + <code>config/mcpRouter.js</code> → 3 tools <code>search_api</code>, <code>get_api_schema</code>, <code>call_api</code> (<code>config/mcpCatalog.js</code>, <code>config/mcpFunctions.js</code>). Only modules with <code>publicMcpAccess: true</code> are exposed. Player context is passed as <code>AppUserUUID</code> in the payload (<code>config/middleware.js</code>, <code>withAppUserUUIDPayload</code>).</p>
+<p><strong>Observations that affect any new Core module</strong></p>
+<div class="table-wrap"><table><thead><tr><th> # </th><th> Observation </th><th> Evidence </th><th> Impact </th></tr></thead><tbody><tr><td> F1 </td><td> <strong>Confirmed middleware-order / control-flow defect.</strong> Every module route is registered twice; the first registration precedes <code>ipWhitelistMiddleware</code> and <code>responseMiddleware</code>. A handler that sends a response ends the chain, so the global middleware and the second registration are not reached for those paths. The inline comment says this is intended for capability URLs. This does <strong>not</strong> by itself mean every route is exploitable: impact depends on each route's own <code>pre</code> authentication and whether its handler terminates the response. </td><td> <code>config/route.js</code> lines with <code>registerRoutes</code> before and after <code>router.use(ipWhitelistMiddleware)</code> </td><td> New Core routes would silently skip the global IP boundary. Route-by-route impact: NV-005 (#4). </td></tr><tr><td> F2 </td><td> Validation runs before <code>pre</code> (auth). An unauthenticated request with a bad body gets <code>400</code> with schema details instead of <code>403</code>. </td><td> <code>config/routeLoader.js</code> step order; test <code>ZWorldTaskInfoConfirmationTest.spec.js</code> expects 403, receives 400 </td><td> Leaks schema shape to unauthenticated callers; Core should authenticate first. </td></tr><tr><td> F3 </td><td> <code>checkSystemApiKey</code> accepts the key from the query string as well as the header. </td><td> <code>config/middleware.js</code> <code>checkSystemApiKey</code> </td><td> Keys in URLs end up in logs/proxies. NV-005. </td></tr><tr><td> F4 </td><td> <code>ipWhitelistMiddleware</code> and the MCP router read <code>X-Forwarded-For</code> directly. </td><td> <code>config/middleware.js</code>, <code>config/mcpRouter.js</code> </td><td> Safe only behind a trusted proxy that overwrites the header. [Assumption] about CapRover; NV-005. </td></tr><tr><td> F5 </td><td> JSON-file storage keeps an in-process write queue only. </td><td> <code>API/ApiUtils/LocalStorageFunctions.js</code> </td><td> Not safe for more than one Node process/container; no history. </td></tr></tbody></table></div>
+<h2>4. Tests, CI and deployment</h2>
+<p><strong>Tests</strong> [Observed]</p>
+<ul>
+<li><code>npm test</code> runs <code>npm install --save mocha</code> (mutates <code>package.json</code>) then <code>mocha Test/index.js</code>. Only the two ZWorldTaskInfo specs are enabled; the MCP and GPTContentWriter specs are commented out.</li>
+<li>Run in this session on a clean copy <strong>without <code>.env</code></strong>, with test-only <code>JWT_SECRET</code> / <code>SYSTEM_API_KEY</code>, <code>npx mocha Test/index.js --timeout 15000 --exit</code>:</li>
+</ul>
+<p><strong>66 passing, 6 pending, 148 failing.</strong> Failures are status mismatches (e.g. expected 403 got 400; expected 200 got 401), i.e. specs do not match current auth/validation behaviour. Root cause per test not yet analysed.</p>
+<ul>
+<li><strong>Evidence status: contributor-reported, not independently reproduced.</strong> There is no GitHub Actions run or status check for this result (CI does not trigger on <code>main</code>, see below). VERAN ran it twice (2026-12-01 and 2026-12-02, Node v22, clean <code>git archive</code> of <code>main</code> with <code>.env</code> removed) with identical totals. Sanitized failure breakdown (count of <code>AssertionError</code> messages, no credentials involved):</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th> Count </th><th> Assertion </th></tr></thead><tbody><tr><td> 116 </td><td> expected 401 to equal 200 </td></tr><tr><td> 10 </td><td> expected 401 to equal 500 </td></tr><tr><td> 7 </td><td> expected 401 to equal 400 </td></tr><tr><td> 4 </td><td> expected 401 to equal 404 </td></tr><tr><td> 3 </td><td> expected 400 to equal 200 </td></tr><tr><td> 1 </td><td> expected 400 to equal 403 </td></tr><tr><td> 7 </td><td> other (non-status assertions) </td></tr></tbody></table></div>
+<p>Reproduce: <code>PUPPETEER_SKIP_DOWNLOAD=1 npm ci &amp;&amp; JWT_SECRET=&lt;test-only&gt; SYSTEM_API_KEY=&lt;test-only&gt; npx mocha Test/index.js --timeout 15000 --exit</code> on a checkout without <code>.env</code>.</p>
+<ul>
+<li>No tests for <code>config/route.js</code>, <code>config/mcp*.js</code>, middleware or MySQL modules.</li>
+</ul>
+<p><strong>CI</strong> [Observed] — <code>.github/workflows/Automation_Test.yml</code></p>
+<ul>
+<li>Triggers on <code>master</code>; the default branch is <code>main</code>, so it never runs.</li>
+<li>Node <code>14.x</code> (Dockerfile uses Node 20) and a self-hosted runner label <code>124-179</code>.</li>
+<li>The workflow file contains a hard-coded third-party notification credential in plain text. Value intentionally not reproduced here; handled as a Founder action (see PR description).</li>
+</ul>
+<p><strong>Deployment</strong> [Observed / Assumption]</p>
+<ul>
+<li><code>Dockerfile</code> (Node 20, <code>npm install --production</code>, <code>COPY ./</code>), <code>captain-definition</code> → CapRover. [Observed]</li>
+<li>No <code>.dockerignore</code>: <code>COPY ./</code> copies whatever is in the build context, including a local <code>.env</code> if present. [Observed]</li>
+<li><code>running/</code> (JSON data) is inside the container; data survives redeploys only if a persistent volume is mounted. [Assumption — CapRover app config not in repo]</li>
+<li><code>ENABLE_AUTO_RESTART=true</code> makes the process exit every 3 hours and relies on an external restarter. [Observed in <code>app.js</code>]</li>
+</ul>
+<h2>5. Is the ZWorld task module suitable as the institutional Quest engine?</h2>
+<p><strong>No — use as reference, do not reuse directly.</strong> [Recommendation, based on Observed facts in <code>API/ZWorldTaskInfo/README.md</code> and source]</p>
+<div class="table-wrap"><table><thead><tr><th> Need of an institutional Quest (Charter, Issue template) </th><th> ZWorld task module today </th></tr></thead><tbody><tr><td> Proposer, responsible Citizen, reviewer, acceptance criteria, deliverables, priority </td><td> Game fields: <code>objectives</code> (KILL/COLLECT/TALK), <code>giverNpcCode</code>, <code>requiredLevel</code>, <code>location</code> </td></tr><tr><td> Lifecycle Open → Claimed → In Progress → Submitted → In Review → Accepted/Rejected </td><td> Definition status DRAFT/ACTIVE/INACTIVE; per-user ACCEPTED/COMPLETED/cancel </td></tr><tr><td> Evidence (PR link, files, test output) and independent review </td><td> None; completion is self-declared by the user call </td></tr><tr><td> Contribution record linked to a verified review </td><td> Rewards GOLD/GEM/XP as metadata only, no ledger </td></tr><tr><td> Actor = Citizen (human or AI) with role/permission </td><td> Actor = game player <code>AppUserUUID</code>; admin = shared <code>SYSTEM_API_KEY</code> </td></tr><tr><td> Append-only audit history </td><td> JSON file overwritten in place </td></tr></tbody></table></div>
+<p>Mixing the two would couple governance to game mechanics and to the existing player data — the risk already stated in Quest #3. Reusable ideas: route/manager/storage layering, idempotent accept, Joi enums, the test style.</p>
+<h2>6. Gap list for the first Core milestone</h2>
+<div class="table-wrap"><table><thead><tr><th> Area </th><th> Present today </th><th> Gap </th></tr></thead><tbody><tr><td> Citizen Identity </td><td> <code>docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md</code> (doc only); game <code>ZWorldUser</code> </td><td> No Citizen entity, no link to GitHub login, no status lifecycle </td></tr><tr><td> Authentication / permissions </td><td> Shared system API key, JWT <code>verifyToken</code>, <code>AppUserUUID</code> </td><td> No per-Citizen credential, no roles (Founder/Citizen/Reviewer), no permission checks per action </td></tr><tr><td> Quest lifecycle </td><td> GitHub Issues (manual) </td><td> No Core model; no claim/submit/review state machine </td></tr><tr><td> Evidence &amp; review </td><td> GitHub PRs (manual) </td><td> No record linking Quest → submission → reviewer → decision </td></tr><tr><td> Contribution history </td><td> none </td><td> No append-only contribution record </td></tr><tr><td> Governance / audit </td><td> Charter v0.1 (doc) </td><td> No audit log, no decision record storage </td></tr><tr><td> Persistence </td><td> MySQL/Knex + JSON files </td><td> DB choice not ratified; no migrations folder; no backup/restore procedure in repo </td></tr><tr><td> Tests / CI </td><td> Mocha, 148 failing; CI on wrong branch </td><td> No green baseline to protect new work </td></tr><tr><td> Secrets hygiene </td><td> <code>.env</code> tracked in git; credential in workflow </td><td> Needs Founder rotation and removal before Core holds identity data </td></tr></tbody></table></div>
+<h2>7. Staged roadmap (proposal)</h2>
+<div class="table-wrap"><table><thead><tr><th> Stage </th><th> Action </th><th> Items </th><th> Depends on </th><th> Risk if skipped </th></tr></thead><tbody><tr><td> 0 — Hygiene </td><td> <strong>Founder</strong> </td><td> Rotate exposed credentials; remove <code>.env</code> from git; add <code>.dockerignore</code>; protect <code>main</code> </td><td> — </td><td> Core data would sit next to leaked keys </td></tr><tr><td> 1 — Green baseline </td><td> <strong>Refactor</strong> (small PRs) </td><td> Point CI at <code>main</code>, Node 20; fix <code>npm test</code> so it does not mutate <code>package.json</code>; triage the 148 failing specs (fix or mark legacy) </td><td> Stage 0 for CI secrets </td><td> No way to prove new work is safe </td></tr><tr><td> 2 — Pipeline hardening </td><td> <strong>Refactor</strong> (after NV-005 findings) </td><td> Single route registration with explicit public/capability list; auth before validation </td><td> NV-005 report + Founder approval </td><td> Core routes bypass IP boundary </td></tr><tr><td> 3 — Core vertical slice </td><td> <strong>New, isolated</strong> modules </td><td> See §8 </td><td> Founder decisions: DB, JS/TS </td><td> — </td></tr><tr><td> Keep </td><td> <strong>Reuse</strong> </td><td> Express app, route-config → docs + MCP generation, <code>routeLoader</code>, Joi conventions, <code>.copilot</code> conventions </td><td> — </td><td> — </td></tr><tr><td> Isolate </td><td> <strong>Isolate</strong> </td><td> ZWorldUser, ZWorldMeta, WorldTaskInfo, BaoHiemPhiNhanTho, GPTContentWriter stay as product modules; Core never imports them </td><td> — </td><td> Governance coupled to game </td></tr><tr><td> Defer </td><td> <strong>Defer</strong> </td><td> Temporal, microservices, event sourcing, OPA, pgvector, AI Gateway </td><td> Real load / need </td><td> Premature complexity </td></tr></tbody></table></div>
+<h2>8. Proposed minimum vertical slice (not implemented in this Quest)</h2>
+<p>Goal: mirror what is now done manually on GitHub, with an audit trail, for 4 Founding Citizens.</p>
+<ol>
+<li><strong>Module <code>NovaCitizen</code></strong> — register/list Citizens (<code>citizenCode</code>, displayName, type HUMAN/AI, provider, githubLogin, status PROPOSED/ACTIVE/SUSPENDED). Write actions: Founder only.</li>
+<li><strong>Module <code>NovaQuest</code></strong> — create Quest (fields from the Issue template), claim, submit (evidence URL list), review (ACCEPT / REQUEST_CHANGES / REJECT by a Citizen who is not the claimant). State machine enforced server-side; idempotency key on every POST.</li>
+<li><strong>Module <code>NovaAudit</code></strong> — append-only table written by the two modules above (actor, action, entity, before/after hash, timestamp). No update/delete route.</li>
+<li>Storage: MySQL + Knex migrations (or PostgreSQL if the Founder decides so); not JSON files.</li>
+<li>MCP: expose read endpoints first; write endpoints only after NV-005 remediation and Founder approval.</li>
+<li>Optional sync later: import GitHub Issue/PR state through REST polling (no webhooks), consistent with the &quot;POST + polling&quot; principle.</li>
+</ol>
+<p>Exit criteria for the slice: one real Quest goes Open → Claimed → Submitted → Accepted with every step in the audit table and covered by passing tests in CI.</p>
+<h2>9. Decisions needed from the Founder</h2>
+<ol>
+<li>Approve Stage 0 actions (credential rotation, <code>.env</code> removal) — Founder-only.</li>
+<li>Database for Core: keep MySQL/Knex (current) or move to PostgreSQL.</li>
+<li>JavaScript or TypeScript for new Core modules.</li>
+<li>Confirm Core lives in this repository as isolated modules (recommended) rather than a new repository.</li>
+<li>Whether to triage the failing legacy game tests in this repo or move the game modules out later.</li>
+</ol>
+<h2>10. Next steps for VERAN</h2>
+<ul>
+<li>Address review comments on this document.</li>
+<li>After NV-005 (#4) is reviewed, propose Stage 1 as small separate Quests/PRs.</li>
+</ul></article></main></body></html>
