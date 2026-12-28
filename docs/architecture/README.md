@@ -30,6 +30,7 @@ This directory is the source of truth for how NOVARIACE is organized and how it 
 | `NOVARIACE_PRINCIPLES.md` | Founding spirit, identity, agency, community and trust principles |
 | `SYSTEM_ARCHITECTURE.md` | System boundaries, domain ownership, APIs, data, security, governance |
 | `FRONTEND_ARCHITECTURE.md` | World shell, modules, UI composition, loading, state and contribution rules |
+| `CITIZEN_LIFE_AND_DAILY_RHYTHM.md` | Citizen presence, bounded daily sessions and truthful Chronicle records |
 | `LIVING_WORLD_ARCHITECTURE_v0.1.md` | Living-world implementation baseline and delivery evolution |
 
 ## Change protocol
