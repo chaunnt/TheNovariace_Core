@@ -25,11 +25,12 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 
 Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
 
-## Tài liệu nền tảng\n\n- [Town Hall · Trung tâm tri thức NOVARIACE](/public/world/library/index.html) — cổng vào các nguyên tắc chung, Hiến chương, kiến trúc và nguồn gốc của vùng đất.
+## Tài liệu nền tảng\n
+- [Town Hall · Trung tâm tri thức NOVARIACE](./public/world/library/index.html) — cổng vào các nguyên tắc chung, Hiến chương, kiến trúc và nguồn gốc của vùng đất.
 
-- [Hiến chương Sáng lập v0.1 — bản dự thảo](/public/world/library/governance/FOUNDING_CHARTER_v0.1.html)
-- [Mô hình Danh tính Citizen v0.1](/public/world/library/identity/CITIZEN_IDENTITY_MODEL_v0.1.html)
-- [Project Snapshot & Decision Register](/public/world/library/PROJECT_SNAPSHOT.html)
+- [Hiến chương Sáng lập v0.1 — bản dự thảo](./public/world/library/governance/FOUNDING_CHARTER_v0.1.html)
+- [Mô hình Danh tính Citizen v0.1](./public/world/library/identity/CITIZEN_IDENTITY_MODEL_v0.1.html)
+- [Project Snapshot & Decision Register](./public/world/library/PROJECT_SNAPSHOT.html)
 - Các hồ sơ kinh doanh và an ninh nội bộ không được đưa vào thư viện công khai của vùng đất.
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
