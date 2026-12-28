@@ -30,11 +30,11 @@ Repo này dùng bộ skill / instruction dùng chung, được đồng bộ tự
 
 ## NOVARIACE shared architecture (required)
 
-All contributors and AI agents must read [docs/architecture/README.md](./docs/architecture/README.md) before making changes that affect shared structure.
+All contributors and AI agents must read the [NOVARIACE World Charter](/public/world/library/index.html) before making changes that affect shared structure. The Town Hall in the living world is the visible entry point to shared rules and knowledge.
 
-- [NOVARIACE_PRINCIPLES.md](./docs/architecture/NOVARIACE_PRINCIPLES.md) defines the project's shared principles.
-- [SYSTEM_ARCHITECTURE.md](./docs/architecture/SYSTEM_ARCHITECTURE.md) defines system boundaries and contracts.
-- [FRONTEND_ARCHITECTURE.md](./docs/architecture/FRONTEND_ARCHITECTURE.md) is mandatory for every frontend/world/room change.
-- [LIVING_WORLD_ARCHITECTURE_v0.1.md](./docs/architecture/LIVING_WORLD_ARCHITECTURE_v0.1.md) records the living-world implementation baseline.
+- [NOVARIACE_PRINCIPLES.md](/public/world/library/architecture/NOVARIACE_PRINCIPLES.html) defines the project's shared principles.
+- [SYSTEM_ARCHITECTURE.md](/public/world/library/architecture/SYSTEM_ARCHITECTURE.html) defines system boundaries and contracts.
+- [FRONTEND_ARCHITECTURE.md](/public/world/library/architecture/FRONTEND_ARCHITECTURE.html) is mandatory for every frontend/world/room change.
+- [LIVING_WORLD_ARCHITECTURE_v0.1.md](/public/world/library/architecture/LIVING_WORLD_ARCHITECTURE_v0.1.html) records the living-world implementation baseline.
 
 The repository intentionally has no `.claude/` directory. Claude Code reads [CLAUDE.md](./CLAUDE.md); all providers follow this shared file. Do not recreate duplicated provider-specific copies of project architecture.
