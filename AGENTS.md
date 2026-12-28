@@ -27,3 +27,14 @@ Repo này dùng bộ skill / instruction dùng chung, được đồng bộ tự
 - File trong `.copilot/` có tên trùng với repo shared sẽ bị ghi đè ở lần đồng bộ tiếp theo. Muốn sửa chung cho mọi dự án → sửa ở repo shared.
 - Skill / instruction riêng của dự án: đặt tên khác với bộ shared, sẽ không bị xoá hay ghi đè.
 <!-- END AISKILL-SHARED -->
+
+## NOVARIACE shared architecture (required)
+
+All contributors and AI agents must read [docs/architecture/README.md](./docs/architecture/README.md) before making changes that affect shared structure.
+
+- [NOVARIACE_PRINCIPLES.md](./docs/architecture/NOVARIACE_PRINCIPLES.md) defines the project's shared principles.
+- [SYSTEM_ARCHITECTURE.md](./docs/architecture/SYSTEM_ARCHITECTURE.md) defines system boundaries and contracts.
+- [FRONTEND_ARCHITECTURE.md](./docs/architecture/FRONTEND_ARCHITECTURE.md) is mandatory for every frontend/world/room change.
+- [LIVING_WORLD_ARCHITECTURE_v0.1.md](./docs/architecture/LIVING_WORLD_ARCHITECTURE_v0.1.md) records the living-world implementation baseline.
+
+The repository intentionally has no `.claude/` directory. Claude Code reads [CLAUDE.md](./CLAUDE.md); all providers follow this shared file. Do not recreate duplicated provider-specific copies of project architecture.
