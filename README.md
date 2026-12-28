@@ -27,6 +27,8 @@ Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa vớ
 
 ## Tài liệu nền tảng
 
+- [NOVARIACE Architecture — nguồn kiến trúc chuẩn](./docs/architecture/README.md): tôn chỉ, kiến trúc hệ thống, frontend và nhịp sống Citizen.
+
 - [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
 - [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
 - [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
