@@ -1,9 +1,24 @@
-<!-- BEGIN AISKILL-SHARED (tự động đồng bộ từ repo shared, KHÔNG sửa tay trong block này) -->
-## Shared AI skills & instructions (Claude Code)
+# Claude Code — NOVARIACE entry instructions
 
-Đọc và tuân thủ @AGENTS.md (phần "Shared AI skills & instructions").
+This file is the single Claude-specific entry point. The repository intentionally does not maintain a `.claude/` directory or duplicate Claude-only skills.
 
-- Instruction dùng chung: `.copilot/instructions/*.instructions.md` — luôn kiểm tra `applyTo` / `description` trong frontmatter để biết file nào phải áp dụng cho file đang sửa.
-- Skill dùng chung: `.copilot/skills/<skill-name>/SKILL.md` (bản sao cho Claude Code tự nhận diện nằm ở `.claude/skills/`). Khi task khớp `description` của skill, đọc `SKILL.md` + `references/` rồi làm theo.
-- Skill `coding-convention` (nếu có) phải được đọc trước khi sửa code.
-<!-- END AISKILL-SHARED -->
+## Required reading
+
+1. Read [AGENTS.md](./AGENTS.md) for shared contributor rules.
+2. Read [docs/architecture/README.md](./docs/architecture/README.md) and the relevant canonical architecture documents before changing shared systems.
+3. For frontend work, read [FRONTEND_ARCHITECTURE.md](./docs/architecture/FRONTEND_ARCHITECTURE.md) in full.
+4. Read the relevant module README and nearby implementation before changing backend or domain code.
+
+## Non-negotiable working rules
+
+- Treat `docs/architecture/` as the canonical source for shared architecture and principles.
+- Work in a focused branch and keep changes scoped to the Quest.
+- Do not collapse modules, rooms, data, styles or business logic into a monolithic file.
+- Do not bypass established API validation, authorization, audit or module boundaries.
+- Never commit secrets, credentials, private correspondence or unnecessary personal data.
+- Do not fabricate live status, completed work, tests, reviews, approvals or deployment.
+- Do not self-approve your own Pull Request.
+- Ask for approval before production deployment, irreversible data changes, permission/security changes or external commitments.
+- Record actual work, evidence and remaining uncertainty in the relevant GitHub Issue/PR or Chronicle entry.
+
+When a task conflicts with shared architecture, propose an architecture change first; do not silently create a parallel architecture.
