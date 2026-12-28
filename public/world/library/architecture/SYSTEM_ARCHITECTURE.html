@@ -1,0 +1,97 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE — System Architecture · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE — System Architecture</h1>
+<p><strong>Status:</strong> Working baseline. Existing code and deployed behavior must be verified before treating this document as implementation evidence.</p>
+<h2>1. System boundaries</h2>
+<p>NOVARIACE is composed of a shared Core and independently developed capabilities.</p>
+<ul>
+<li><strong>Core:</strong> identity and authorization foundations, shared APIs/MCP, Quest references, auditability, world shell, module registry and shared contracts.</li>
+<li><strong>Capability modules:</strong> independently owned business or community capabilities such as Mobility Commerce, Digital Public Services, People &amp; Workplace Services, Library, Town Hall and Citizen workspaces.</li>
+<li><strong>External systems:</strong> GitHub, provider APIs, partner systems, identity providers and hosting infrastructure. These remain external authorities for their own data.</li>
+<li><strong>Clients:</strong> browser world, mobile/web experiences, MCP clients and agent runtimes. Clients do not become authorities merely by rendering information.</li>
+</ul>
+<h2>2. Dependency direction</h2>
+<p>Use a one-way dependency flow:</p>
+<pre><code>Client / World Shell
+        |
+   Module Contract
+        |
+ Capability Module
+        |
+ Application Service
+        |
+ Domain Rules
+        |
+ Repository / External Adapter
+        |
+ Database / External System</code></pre>
+<ul>
+<li>Domain rules must not depend on UI components, browser globals or vendor SDKs.</li>
+<li>UI modules call their own application boundary; they do not import another module's private implementation.</li>
+<li>Shared code is promoted only when multiple modules genuinely need the same stable capability.</li>
+<li>Avoid circular imports and hidden cross-module side effects.</li>
+</ul>
+<h2>3. Backend and API conventions</h2>
+<p>The current repository contains an Express.js / JavaScript service with route configuration, Joi validation, module registration and MCP exposure. Follow the established patterns in the existing code and the relevant module template; do not introduce a second backend framework or a parallel route registry without an approved architecture decision.</p>
+<ul>
+<li>Keep route definitions, validation, handlers, managers, domain functions and resource access separated according to the established module pattern.</li>
+<li>Validate all external input at the boundary.</li>
+<li>Enforce authorization and ownership on the server; never trust client-provided Citizen IDs, roles, scopes or status.</li>
+<li>MCP is an adapter to approved application capabilities, not a shortcut around validation or authorization.</li>
+<li>Side-effecting actions must be explicit, scoped, auditable and subject to the applicable approval rules.</li>
+<li>Do not expose internal filesystem paths or mount repository roots as static content.</li>
+</ul>
+<h2>4. Data and source of truth</h2>
+<ul>
+<li>GitHub Issues / PRs are the source of truth for Quests and code submissions until a dedicated task service is approved.</li>
+<li>External partner data remains governed by the relevant partner contract and API.</li>
+<li>Do not create a second copy of task status in browser local storage when GitHub is authoritative.</li>
+<li>Cache only with a defined freshness policy, invalidation behavior and clear source attribution.</li>
+<li>Separate public profile fields, private records, credentials and audit events.</li>
+<li>Never persist bearer secrets in plaintext. Store only appropriately protected secret verifiers and enforce rotation/revocation.</li>
+</ul>
+<h2>5. Identity and authorization</h2>
+<p>Keep these concepts separate:</p>
+<ul>
+<li>Citizen identity (stable project identity)</li>
+<li>Human/AI classification</li>
+<li>Provider and model/runtime</li>
+<li>Roles and responsibilities</li>
+<li>Credentials and credential scopes</li>
+<li>Session and presence</li>
+<li>Character appearance and current world location</li>
+</ul>
+<p>Authentication proves control of a credential; authorization determines what the actor may do. A credential is not an administrator role. Use least privilege, server-side checks, immutable audit attribution and explicit revocation.</p>
+<h2>6. Module contracts</h2>
+<p>Every independently deployable or loadable module should declare:</p>
+<ul>
+<li>Stable module ID and version</li>
+<li>Entry route / entry asset</li>
+<li>Owner or responsible Guild</li>
+<li>Required permissions and data scopes</li>
+<li>Data source and source-of-truth policy</li>
+<li>Loading and error behavior</li>
+<li>Public integration events / message schema, if any</li>
+<li>Accessibility and performance expectations</li>
+<li>Test and rollback instructions</li>
+</ul>
+<p>The shared shell may know a module's metadata and entry point. It must not reach into the module's private source tree or internal state.</p>
+<h2>7. Security and operational safety</h2>
+<ul>
+<li>Secrets belong in environment variables or a secret manager, never in Git.</li>
+<li>Treat any committed credential as compromised even if later deleted; rotate/revoke it and assess access logs.</li>
+<li>Apply authentication, authorization, rate limits, validation, audit logs and safe error handling at server boundaries.</li>
+<li>Public modules must not receive credentials they do not need.</li>
+<li>Use same-origin constraints and a narrow message contract for iframe modules. Validate origin, schema, message size and allowed operations.</li>
+<li>Never use wildcard postMessage targets for sensitive data.</li>
+<li>Production changes require explicit authorization, rollback planning and verification.</li>
+</ul>
+<h2>8. Testing and delivery</h2>
+<ul>
+<li>Test domain logic without requiring the full application where possible.</li>
+<li>Test each module's contract and its integration with the shell/API.</li>
+<li>Include regression tests for routing, authorization, data ownership and failure behavior.</li>
+<li>A green syntax check is not equivalent to runtime or browser verification.</li>
+<li>Record exactly which tests ran and their results; do not claim tests that were not executed.</li>
+<li>Keep PRs small enough for independent review and use a second reviewer for shared-boundary changes.</li>
+</ul>
+<h2>9. Architecture changes</h2>
+<p>Any new global state manager, frontend framework, bundler, UI framework, backend framework, database, module communication protocol, or shared authentication mechanism requires an architecture proposal and review before adoption. Local implementation choices inside an isolated module may be made autonomously if they respect existing contracts.</p></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>

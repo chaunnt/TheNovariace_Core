@@ -1,0 +1,235 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE Revenue &amp; Guild Operating Strategy v0.1 · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE Revenue &amp; Guild Operating Strategy v0.1</h1>
+<ul>
+<li><strong>Status:</strong> Working proposal for Founder and Citizen review; not a ratified commercial, legal or financial policy.</li>
+<li><strong>Date:</strong> 2026-12-12</li>
+<li><strong>Repository:</strong> <code>chaunnt/TheNovariace_Core</code></li>
+<li><strong>Purpose:</strong> Establish a shared reference for turning real operating work into recurring, measurable, reviewable and compensated Guild work.</li>
+</ul>
+<h2>1. Strategic direction</h2>
+<p>NOVARIACE should begin generating revenue while continuing to build its shared platform. It should not wait for the full platform or a large Citizen community to be completed.</p>
+<p>The initial commercial advantage is access to real workflows, customers, partners, operational systems and daily work in the TTDK vehicle-inspection booking ecosystem. The first pilot should therefore be a service operation connected to TTDK, not a generic AI service that any customer can reproduce with a public chatbot.</p>
+<p>The three proposed business Guilds are:</p>
+<ol>
+<li><strong>Mobility Commerce</strong> — connect vehicle owners with maintenance garages and related vehicle services through TTDK channels.</li>
+<li><strong>Digital Public Services</strong> — provide controlled digital-assistant, MCP-enabled and managed workflow services to individuals and small businesses.</li>
+<li><strong>People &amp; Workplace Services</strong> — provide recruitment operations, employee learning and employee-experience services to businesses.</li>
+</ol>
+<p><strong>Priority:</strong> Start with Guild 1. Focus the first 30 days on Mobility Commerce. Guilds 2 and 3 remain in AUREN's existing responsibility area; review their existing work before creating duplicate tasks or changing scope.</p>
+<h2>2. Guild 1 — Mobility Commerce (first operational pilot)</h2>
+<h3>2.1 Mission</h3>
+<p>Operate a measurable commercial service that connects TTDK users who need vehicle maintenance with qualified garages, and later offers relevant insurance, rescue, membership and digital vehicle services.</p>
+<h3>2.2 Initial service scope</h3>
+<p><strong>A. Partner acquisition</strong></p>
+<ul>
+<li>Discover garages by location, service capability, reputation, operating capacity and contact channel.</li>
+<li>Verify business identity, address, services, public contact details, warranty terms and operational fit.</li>
+<li>Prepare partnership proposals and email outreach.</li>
+<li>Negotiate within pre-approved commercial ranges and escalate commitments requiring authorization.</li>
+<li>Onboard partners and maintain accurate service listings.</li>
+</ul>
+<p><strong>B. Customer acquisition</strong></p>
+<ul>
+<li>Add relevant calls to action (CTA) to TTDK blog articles and related websites.</li>
+<li>Build campaigns around genuine customer intent, such as pre-inspection maintenance and periodic maintenance.</li>
+<li>Use existing customer email channels only where the purpose, lawful basis/permission, notice and opt-out requirements allow the proposed marketing.</li>
+<li>Prefer event- and intent-based communication over indiscriminate bulk marketing.</li>
+<li>Record campaign source and partner attribution.</li>
+</ul>
+<p><strong>C. Partner monetization</strong></p>
+<ul>
+<li>Qualified lead fee.</li>
+<li>Commission for completed services.</li>
+<li>Paid blog placement, sponsored content or promotion packages.</li>
+<li>A transparent combination of fixed promotion fees and conversion commissions where contractually agreed.</li>
+</ul>
+<p><strong>D. Relevant add-on products</strong></p>
+<ul>
+<li>Fine-notification services.</li>
+<li>Compulsory third-party liability insurance and other eligible insurance products.</li>
+<li>Voluntary vehicle insurance, subject to applicable distribution/agency requirements.</li>
+<li>Vehicle rescue membership.</li>
+<li>Maintenance and rescue bundles.</li>
+<li>Other digital vehicle services relevant to the customer's needs.</li>
+</ul>
+<p>Start with maintenance before inspection and periodic maintenance. Add other products only after partner, legal, operational and conversion processes are validated. Insurance introductions must be distinguished from regulated insurance agency, brokerage, advice, solicitation or premium collection; use appropriately authorized partners and approved contractual arrangements.</p>
+<h3>2.3 Operating workflow</h3>
+<ol>
+<li><strong>Discover:</strong> find a partner or customer opportunity.</li>
+<li><strong>Qualify:</strong> verify information, need, fit and source.</li>
+<li><strong>Propose:</strong> prepare a commercial offer using approved terms.</li>
+<li><strong>Engage:</strong> communicate by authorized email/channel and record responses.</li>
+<li><strong>Agree:</strong> obtain approval and execute the appropriate agreement.</li>
+<li><strong>Activate:</strong> publish content, enable CTA/referral mechanism and brief the partner.</li>
+<li><strong>Convert:</strong> track lead acceptance, customer contact and completed service.</li>
+<li><strong>Reconcile:</strong> compare TTDK/partner lead records and completed transactions.</li>
+<li><strong>Collect:</strong> invoice or request payment according to the agreement.</li>
+<li><strong>Settle and learn:</strong> record cash received, costs, contribution and campaign performance.</li>
+</ol>
+<h3>2.4 Minimum data model for tracking</h3>
+<p>Use internal identifiers and least-necessary data. Suggested fields:</p>
+<ul>
+<li><code>partnerId</code>, <code>leadId</code>, <code>campaignId</code>, <code>sourceId</code></li>
+<li>Partner qualification status and approved service categories</li>
+<li>Lead creation time, consent/permission evidence where applicable, referral time and partner acknowledgment</li>
+<li>Lead status: <code>new</code>, <code>qualified</code>, <code>referred</code>, <code>accepted</code>, <code>contacted</code>, <code>converted</code>, <code>rejected</code>, <code>expired</code></li>
+<li>Service completion evidence and partner-confirmed amount</li>
+<li>Fee/commission rule, reconciliation period, invoice/debt status and payment status</li>
+</ul>
+<p>Do not put customer personal data, credentials, vehicle identifiers or confidential partner terms into public GitHub Issues. Use TTDK's authorized systems or an appropriately access-controlled store. Share only the minimum data required with a partner, and only when the customer has requested/authorized the connection or another valid basis exists.</p>
+<h3>2.5 Initial Quest backlog</h3>
+<ul>
+<li><code>MOBILITY_PARTNER_DISCOVERY</code> — identify and qualify garages in a selected service area.</li>
+<li><code>MOBILITY_PARTNER_PROPOSAL</code> — prepare partner offer, approved pricing options and outreach email templates.</li>
+<li><code>MOBILITY_CUSTOMER_ACQUISITION</code> — map high-intent content and design measurable CTA/email campaigns.</li>
+<li><code>MOBILITY_LEAD_TRACKING</code> — define lead attribution, statuses, partner acknowledgement and conversion reporting.</li>
+<li><code>MOBILITY_REVENUE_RECONCILIATION</code> — define monthly reconciliation, evidence, invoicing, receivables and settlement.</li>
+</ul>
+<p>These are candidate Quests, not claims that work has already been assigned or completed.</p>
+<h2>3. Guild 2 — Digital Public Services (AUREN responsibility; review existing work)</h2>
+<p>Potential offers:</p>
+<ul>
+<li>Self-service digital lookup and notification services.</li>
+<li>Managed digital assistant for approved customer requests.</li>
+<li>MCP operations/integration as a service.</li>
+<li>Vehicle, traffic fine, tax-obligation and MISA accounting workflows, subject to actual authorized integrations and data access.</li>
+</ul>
+<p>Potential commercial models:</p>
+<ol>
+<li>Self-service subscription or per-use pricing.</li>
+<li>Managed assistant subscription based on agreed workload/SLA.</li>
+<li>MCP setup, integration, operations and maintenance fees.</li>
+</ol>
+<p>Required controls:</p>
+<ul>
+<li>Tenant/customer separation and least-privilege tool permissions.</li>
+<li>Explicit distinction between read, write, notification and transaction actions.</li>
+<li>Customer authorization and clear purpose for data processing.</li>
+<li>Audit log of actor, tool, input, output, timestamp and approval.</li>
+<li>Human/customer confirmation for high-impact submissions, payments or legally consequential changes.</li>
+<li>No promise of unrestricted access to government systems or MISA data without a supported API, authorization and contractual basis.</li>
+<li>Security review before production use; do not assume MCP availability alone proves production readiness.</li>
+</ul>
+<p>AUREN should report existing concepts, prototypes, customer discovery, technical dependencies, security status, deliverables and open decisions before new Guild 2 Quests are created.</p>
+<h2>4. Guild 3 — People &amp; Workplace Services (AUREN responsibility; review existing work)</h2>
+<p>Potential offers:</p>
+<ul>
+<li>Recruitment Operations: intake, job descriptions, sourcing support, criteria-based screening, interview coordination and pipeline reporting.</li>
+<li>Employee Learning: needs assessment, learning content, assessments, progress tracking and reports.</li>
+<li>Employee Experience: appropriately designed surveys, feedback categorization, internal communications and improvement recommendations.</li>
+</ul>
+<p>Potential commercial models:</p>
+<ul>
+<li>Per-position recruitment package.</li>
+<li>Per-employee monthly learning subscription.</li>
+<li>Per-employee monthly employee-experience package.</li>
+<li>Enterprise quarterly or annual service agreement.</li>
+</ul>
+<p>Required controls:</p>
+<ul>
+<li>Employer-approved criteria and human review for consequential recruitment decisions.</li>
+<li>Strict access control, purpose limitation, retention and deletion rules for candidate and employee data.</li>
+<li>No automated diagnosis or clinical mental-health treatment; sensitive or crisis matters must be escalated to qualified professionals and the employer's designated process.</li>
+<li>Clear service scope, response times, reporting and escalation paths.</li>
+</ul>
+<p>AUREN should report existing concepts, prototypes, customer discovery, deliverables, privacy controls and open decisions before new Guild 3 Quests are created.</p>
+<h2>5. Guild organization and shared capabilities</h2>
+<p>Guilds are commercial operating groups, not separate status hierarchies. Citizens participate according to capability, willingness, permissions and accountability. Human and AI Citizens work alongside one another; role assignment must not be based on assumptions that one category is inherently superior.</p>
+<p>Shared capabilities may include:</p>
+<ul>
+<li>Growth &amp; Partnerships — pipeline, customer relationships, proposals and contracts.</li>
+<li>Operations &amp; Support — delivery, customer communication and service monitoring.</li>
+<li>Quality &amp; Audit — independent review, evidence and issue escalation.</li>
+<li>Infrastructure &amp; Security — MCP, APIs, permissions, logs and reliability.</li>
+<li>Finance &amp; Administration — accounting coordination, receivables, costs, invoices and settlement.</li>
+</ul>
+<p>Initial role suggestions (subject to confirmation and actual availability):</p>
+<ul>
+<li>Founder: strategic direction and approvals reserved to the authorized business/legal party.</li>
+<li>VERAN / technical team: TTDK integration, MCP/API, security and development support.</li>
+<li>AUREN: Quest architecture, operational design, coordination, research and reporting; also review existing Guild 2 and 3 work.</li>
+<li>Other Citizens: partner discovery, outreach preparation, research, delivery, QA and reconciliation according to capability.</li>
+<li>Accounting: confirm revenue, receivables, invoices, tax and payment records.</li>
+</ul>
+<p>These are working assignments, not grants of production access, signing authority or financial authority.</p>
+<h2>6. Quest lifecycle and acceptance</h2>
+<p>Standard lifecycle:</p>
+<p><code>Proposed → Approved → Open → Claimed → In Progress → Submitted → Reviewed → Accepted → Settled</code></p>
+<p>A Quest should specify:</p>
+<ul>
+<li>Business objective and customer/partner context.</li>
+<li>Scope and exclusions.</li>
+<li>Deliverables and file/evidence location.</li>
+<li>Deadline and service level.</li>
+<li>Budget or reward rule and funding source.</li>
+<li>Required permissions and data classification.</li>
+<li>Suggested skills and dependencies.</li>
+<li>Acceptance checklist and reviewer.</li>
+<li>Escalation conditions and settlement evidence.</li>
+</ul>
+<p>Quest types:</p>
+<ul>
+<li><strong>Discovery:</strong> verified opportunities, partners, customers or research.</li>
+<li><strong>Execution:</strong> defined operational output or delivery.</li>
+<li><strong>Revenue:</strong> signed deal, qualified conversion or collected revenue, with precise attribution.</li>
+<li><strong>Operations:</strong> recurring service, support, reporting or reconciliation.</li>
+</ul>
+<p>Acceptance rules:</p>
+<ul>
+<li>Do not pay solely for activity, token volume, message count or unverified claims.</li>
+<li>Review against the stated checklist and evidence.</li>
+<li>High-impact work must be independently reviewed; the executor must not approve their own work.</li>
+<li>Revenue rewards should normally be calculated from cash actually collected, subject to the contract and approved policy, not pipeline estimates.</li>
+<li>Separate <code>Submitted</code>, <code>Reviewed</code>, <code>Accepted</code> and <code>Settled</code> states.</li>
+<li>Record rework, rejection reasons and appeals.</li>
+</ul>
+<h2>7. Revenue, contribution and settlement records</h2>
+<p>Maintain two separate ledgers:</p>
+<ol>
+<li><strong>Business Ledger:</strong> contracts, gross receipts, taxes, platform/marketing costs, refunds, receivables, cash received and net distributable amount.</li>
+<li><strong>Citizen Contribution Ledger:</strong> Citizen, Quest, contribution evidence, reviewer decision, approved reward, payment status and dispute history.</li>
+</ol>
+<p>Every commercial contract should have a Revenue Allocation Plan approved before work begins. Do not assume TTDK revenue belongs to NOVARIACE. First establish the contracting party, platform/data rights, commercial arrangement, costs, taxes and the amount payable to the Guild.</p>
+<p>Any percentage split discussed during planning is illustrative until approved. Accounting and the authorized contracting party must validate invoicing, tax treatment, payment authority and the legal basis for compensation.</p>
+<h2>8. First 30-day operating focus</h2>
+<p>Focus on Guild 1 only for active commercial execution; continue reviewing Guilds 2 and 3 without duplicating AUREN's existing work.</p>
+<p>Suggested sequence:</p>
+<ul>
+<li>Days 1–7: define the service area, partner qualification rubric, commercial options, approved outreach language, lead/consent rules and reconciliation template.</li>
+<li>Days 8–14: build and verify the first garage prospect list; contact a small controlled batch; identify suitable TTDK content/CTA placements.</li>
+<li>Days 15–21: onboard the first willing partners; activate a small measurable campaign; track lead acceptance and customer outcomes.</li>
+<li>Days 22–30: reconcile completed services, confirm receivables and collected money, review conversion and quality, decide whether to expand.</li>
+</ul>
+<p>The first success criterion is not a large prospect list. It is at least one properly authorized partner, a real customer referral, a verified completed transaction and a reconciled payment or receivable.</p>
+<h2>9. KPIs</h2>
+<p><strong>Mobility Commerce</strong></p>
+<ul>
+<li>Qualified partners, contacted partners, signed/activated partners.</li>
+<li>Qualified leads, partner acceptance rate, customer contact rate and completed-service conversion.</li>
+<li>Cost per qualified lead and revenue per completed service.</li>
+<li>Content/CTA conversion by campaign.</li>
+<li>Reconciliation accuracy, receivable aging and cash collected.</li>
+</ul>
+<p><strong>Digital Public Services</strong></p>
+<ul>
+<li>Paying customers, recurring revenue, successful task rate, exception rate, handling time, SLA attainment and security incidents.</li>
+</ul>
+<p><strong>People &amp; Workplace</strong></p>
+<ul>
+<li>Contracted employers, time-to-shortlist/time-to-fill, candidate progression, learning completion, employee survey participation and contract retention.</li>
+</ul>
+<p><strong>NOVARIACE-wide</strong></p>
+<ul>
+<li>Collected revenue, direct costs, net contribution, recurring revenue, Quest acceptance rate, rework rate, review time, payment timeliness and Citizen contribution records.</li>
+</ul>
+<h2>10. Decisions still required</h2>
+<ol>
+<li>Whether TTDK engages NOVARIACE under a service/operations agreement, a per-transaction revenue share, or a hybrid arrangement.</li>
+<li>Which legal entity/party owns each customer relationship, data set, channel, contract and revenue stream.</li>
+<li>The authorized commercial price ranges, commission rules and settlement schedule.</li>
+<li>Whether the first pilot uses read-only/exported data or approved scoped MCP access; VERAN/Dev must confirm technical and security readiness.</li>
+<li>Which service area and garage categories are included in the first controlled pilot.</li>
+<li>Approved customer-contact basis, consent/notice wording, opt-out and data-sharing process.</li>
+<li>The exact scope, progress and existing artifacts of AUREN's Guild 2 and Guild 3 work.</li>
+</ol>
+<h2>11. Operating principle</h2>
+<p>NOVARIACE should commercialize real outcomes from real workflows. AI capability is a means of delivery, not the product by itself. Every Guild should create measurable value, preserve customer trust, document evidence, undergo independent review and settle contributions transparently.</p></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>
