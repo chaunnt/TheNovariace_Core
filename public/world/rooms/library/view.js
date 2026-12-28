@@ -7,7 +7,7 @@ function make(tag, className, text) {
   return node;
 }
 
-function renderDocumentHTML(source) {
+function renderDocumentHTML(source, resolveLink) {
   const parsed = new DOMParser().parseFromString(source, "text/html");
   const article = parsed.querySelector("article");
   if (!article) throw new Error("Tài liệu HTML không có vùng nội dung article.");
@@ -20,7 +20,20 @@ function renderDocumentHTML(source) {
     });
     for (const attribute of ["href", "src"]) {
       const value = node.getAttribute(attribute);
-      if (value && /^\\s*javascript:/i.test(value)) node.removeAttribute(attribute);
+      if (value && value.trim().toLowerCase().startsWith("javascript:")) node.removeAttribute(attribute);
+    }
+  });
+  safe.querySelectorAll("a[href]").forEach(anchor => {
+    const target = anchor.getAttribute("href");
+    if (target.startsWith("#")) return;
+    const resolved = resolveLink(target);
+    if (!resolved) { anchor.removeAttribute("href"); return; }
+    anchor.href = resolved.href;
+    if (resolved.open) {
+      anchor.addEventListener("click", event => { event.preventDefault(); resolved.open(); });
+    } else {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
     }
   });
   return safe;
@@ -64,7 +77,7 @@ export function createView({ onCollection, onDocument, onBack }) {
       origin.href = REPOSITORY_URL + item.sourcePath; origin.target = "_blank"; origin.rel = "noopener noreferrer";
       bar.append(back, origin);
       const page = make("article", "page");
-      page.append(renderDocumentHTML(source));
+      page.append(renderDocumentHTML(source, resolveLink));
       body.replaceChildren(bar, page); scrollTop(); back.focus({ preventScroll: true });
     },
     focusDocument(id) {
