@@ -5,13 +5,13 @@ This file is the single Claude-specific entry point. The repository intentionall
 ## Required reading
 
 1. Read [AGENTS.md](./AGENTS.md) for shared contributor rules.
-2. Read [docs/architecture/README.md](./docs/architecture/README.md) and the relevant canonical architecture documents before changing shared systems.
-3. For frontend work, read [FRONTEND_ARCHITECTURE.md](./docs/architecture/FRONTEND_ARCHITECTURE.md) in full.
+2. Read [docs/architecture/README.md](/public/world/library/index.html) and the relevant canonical architecture documents before changing shared systems.
+3. For frontend work, read [FRONTEND_ARCHITECTURE.md](/public/world/library/architecture/FRONTEND_ARCHITECTURE.html) in full.
 4. Read the relevant module README and nearby implementation before changing backend or domain code.
 
 ## Non-negotiable working rules
 
-- Treat `docs/architecture/` as the canonical source for shared architecture and principles.
+- Treat `public/world/library/` and Town Hall as the canonical source for shared architecture and principles.
 - Work in a focused branch and keep changes scoped to the Quest.
 - Do not collapse modules, rooms, data, styles or business logic into a monolithic file.
 - Do not bypass established API validation, authorization, audit or module boundaries.
