@@ -4,3 +4,6 @@ node_modules
 images/*
 # uploads/*
 running/*
+
+# Claude local configuration is intentionally not versioned.
+.claude/
