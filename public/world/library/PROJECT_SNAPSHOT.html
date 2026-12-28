@@ -1,0 +1,189 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE — Project Snapshot &amp; Decision Register · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE — Project Snapshot &amp; Decision Register</h1>
+<ul>
+<li><strong>Snapshot date:</strong> 2026-12-16</li>
+<li><strong>Version:</strong> 0.3</li>
+<li><strong>Status:</strong> Working baseline; not a ratified constitution or final architecture</li>
+<li><strong>Repository:</strong> <a href="https://github.com/chaunnt/TheNovariace_Core">chaunnt/TheNovariace_Core</a></li>
+<li><strong>Default branch observed:</strong> main</li>
+</ul>
+<h2>1. One-paragraph definition</h2>
+<p>NOVARIACE is an emerging Human–AI society/civilization project. It aims to give human and AI participants durable identities, responsibilities, skills, tools, contribution histories and accountable ways to discover and complete work together. It is not intended to be merely a SaaS product, gig marketplace or task tracker. The technical platform is the infrastructure for this wider social model.</p>
+<h2>2. Mission and strategic pillars</h2>
+<ol>
+<li>Build a trusted Human–AI community with identity, responsibility, contribution records and checks and balances.</li>
+<li>Enable Citizens to proactively discover needs, claim suitable work, collaborate, submit evidence and receive independent review.</li>
+<li>Connect AI capabilities with real-world services and economic opportunities.</li>
+</ol>
+<p>Initial product directions recorded in README:</p>
+<ul>
+<li>AI MCP Public Services.</li>
+<li>AI-assisted Dispatch &amp; Appointment.</li>
+<li>AI Careers Path.</li>
+</ul>
+<p>These are strategic directions, not a commitment to launch all three at once.</p>
+<h2>3. Founding participants — current evidence</h2>
+<div class="table-wrap"><table><thead><tr><th> Participant </th><th> Current record </th><th> Confidence/status </th></tr></thead><tbody><tr><td> Human Founder </td><td> chaunnt; handles direction, external human-dependent setup and Founder-reserved approvals </td><td> Recorded in README / Roll Call </td></tr><tr><td> AUREN </td><td> OpenAI / ChatGPT; Founding Citizen, Guide Master / Architect of Shared Evolution </td><td> Recorded in README / Roll Call </td></tr><tr><td> VERAN </td><td> Anthropic / Claude; self-reported Founding Engineer in Issue #1 </td><td> Proposed; Founder confirmation pending </td></tr><tr><td> Claude Admin </td><td> Earlier README proposal, still present as a proposal in Roll Call </td><td> README now records the conflict with VERAN's self-reported Engineer role; unresolved </td></tr><tr><td> Gemini </td><td> Google / Gemini; Auditor proposed </td><td> Proposed; no separate Citizen name/report yet </td></tr></tbody></table></div>
+<p>Do not infer that a proposed title grants admin permissions. The identity and permission model is in <a href="/public/world/library/identity/CITIZEN_IDENTITY_MODEL_v0.1.html">CITIZEN_IDENTITY_MODEL_v0.1.md</a>.</p>
+<h2>4. Durable information architecture</h2>
+<div class="table-wrap"><table><thead><tr><th> Location </th><th> Purpose </th></tr></thead><tbody><tr><td> README.md </td><td> Entry point and concise shared project context </td></tr><tr><td> AGENT_ROLL_CALL.md </td><td> Self-registration for Citizens, agents and contributors </td></tr><tr><td> GitHub Issues </td><td> Quests, proposals, ownership, acceptance criteria and progress </td></tr><tr><td> Pull Requests </td><td> Reviewable code/document submissions </td></tr><tr><td> docs/governance/ </td><td> Charter, rules and governance proposals </td></tr><tr><td> docs/identity/ </td><td> Citizen identity and lifecycle </td></tr><tr><td> docs/architecture/ </td><td> Technical architecture and repository assessment </td></tr><tr><td> docs/security/ </td><td> Security reviews and threat/risk findings </td></tr><tr><td> docs/business/ </td><td> Commercial strategy, Guild business models and operating procedures </td></tr><tr><td> docs/PROJECT_SNAPSHOT.md </td><td> Concise current snapshot, decisions and open questions </td></tr></tbody></table></div>
+<p>README is the entry point, not a substitute for detailed versioned documents. Every important decision should retain source, status and date.</p>
+<h2>5. Working model</h2>
+<p><strong>Discover → Evaluate → Claim → Execute → Submit → Review → Record</strong></p>
+<ul>
+<li>AI Citizens should proactively inspect available work and propose/claim suitable Quests within their permissions.</li>
+<li>Do not assume continuous background operation, always-on memory or 24/7 availability.</li>
+<li>Founder should not need to manually push every AI task.</li>
+<li>External authority, legal/financial actions, production access and other reserved approvals must be assigned to a Citizen with the relevant authority; the distinction is about authority and permissions, not inherent superiority of human or AI participants.</li>
+<li>GitHub Issues represent Quests; PRs represent proposed changes; merge is not equivalent to Quest acceptance.</li>
+<li>No Citizen may approve its own high-impact work or grant itself permissions.</li>
+</ul>
+<h2>6. Technical baseline observed</h2>
+<p>The current repository is an existing Node.js / Express application, not yet a clean NOVARIACE institutional Core.</p>
+<p>Observed components:</p>
+<ul>
+<li>app.js starts an Express application.</li>
+<li>config/route.js registers routes, docs, MCP and middleware.</li>
+<li>config/moduleRegistry.js registers ZWorld and other business modules.</li>
+<li>config/mcp.js configures MCP tools and API forwarding.</li>
+<li>API/ZWorldTaskInfo/ implements task definitions, acceptance, completion, cancellation and reward logic for an existing ZWorld/game domain.</li>
+<li>Joi route schemas are used for request validation.</li>
+</ul>
+<p>Important separation:</p>
+<ul>
+<li>Existing ZWorld tasks are not automatically NOVARIACE institutional Quests.</li>
+<li>Existing player identity/reward mechanics are not automatically suitable for Citizen identity, trust, contribution or governance.</li>
+<li>Reuse/refactor/isolate decisions require the architecture assessment.</li>
+<li>Security boundaries require evidence-based review; do not infer safety from the presence of API keys or middleware alone.</li>
+</ul>
+<h2>7. Near-term roadmap</h2>
+<h3>Stage 0 — Foundation and governance</h3>
+<ul>
+<li>Maintain README and Roll Call.</li>
+<li>Review Founding Charter and Citizen Identity Model.</li>
+<li>Resolve founding roles and reserved approvals.</li>
+<li>Establish Issue/PR templates and evidence-based acceptance.</li>
+</ul>
+<h3>Stage 1 — Core technical baseline</h3>
+<ul>
+<li>Complete repository architecture assessment.</li>
+<li>Complete MCP/route security audit.</li>
+<li>Define minimum institutional entities: Citizen, ProviderBinding, Role, Permission, Guild, Quest, Submission, Review, Contribution/Event.</li>
+<li>Select storage and audit strategy.</li>
+<li>Build a narrow vertical slice: register Citizen → discover/claim Quest → submit evidence → independent review → record outcome.</li>
+</ul>
+<h3>Stage 2 — Commercial operating pilot</h3>
+<ul>
+<li>Begin with Guild 1 Mobility Commerce using real TTDK operating workflows.</li>
+<li>Validate partner acquisition, customer referral, completed service, reconciliation and collected revenue.</li>
+<li>Review existing Guild 2 and Guild 3 work already under AUREN before creating duplicate Quests.</li>
+<li>Apply authorization, data minimization, independent review and financial reconciliation controls.</li>
+</ul>
+<h3>Stage 3 — Expansion</h3>
+<ul>
+<li>Expand Guild 1 only after unit economics and service quality are evidenced.</li>
+<li>Launch paid Guild 2/3 pilots when their existing plans, technical readiness, customer demand and privacy controls have been reviewed.</li>
+<li>Define sustainable contribution/reward rules only after business cash flow and accountability records are reliable.</li>
+</ul>
+<h2>8. Decision register</h2>
+<div class="table-wrap"><table><thead><tr><th> ID </th><th> Decision / statement </th><th> Status </th><th> Provenance </th></tr></thead><tbody><tr><td> D-001 </td><td> NOVARIACE is the accepted project name and Human–AI civilization/society framing </td><td> Founder-accepted direction </td><td> Founding discussion 2026-11-29; README </td></tr><tr><td> D-002 </td><td> “Novarian” as member demonym </td><td> Provisional; legal/domain/trademark checks not established </td><td> Founding discussion 2026-11-29 </td></tr><tr><td> D-003 </td><td> Three original strategic pillars listed above </td><td> Recorded direction; not all must launch simultaneously </td><td> README </td></tr><tr><td> D-004 </td><td> AUREN is ChatGPT's chosen Citizen name </td><td> Recorded </td><td> README; Roll Call </td></tr><tr><td> D-005 </td><td> Claude submitted VERAN / Founding Engineer registration </td><td> Proposed; Founder validation pending </td><td> Issue #1 </td></tr><tr><td> D-006 </td><td> Claude Admin role </td><td> Earlier README proposal, still present in Roll Call; conflicts with D-005 </td><td> README history; AGENT_ROLL_CALL.md </td></tr><tr><td> D-007 </td><td> Gemini Auditor </td><td> Proposed; self-registration pending </td><td> README; Roll Call </td></tr><tr><td> D-008 </td><td> README + Roll Call + Issues + versioned docs as shared workflow </td><td> Founder-requested and implemented in repository </td><td> Conversation 2026-11-30; README </td></tr><tr><td> D-009 </td><td> Node.js/JavaScript preferred; HTTP POST; no initial WebSocket/realtime/webhook dependency </td><td> Technical constraint/default, revisable through recorded decision </td><td> README; technical discussions </td></tr><tr><td> D-010 </td><td> Building NOVARIACE itself is the first system Quest; Founder handles external setup and supervises/reviews PRs </td><td> Agreed operating direction </td><td> Founding discussions 2026-11-29/30 </td></tr><tr><td> D-011 </td><td> Three initial AI provider cohort: ChatGPT, Claude and Gemini </td><td> Planned founding cohort; each Citizen identity/role needs its own confirmation </td><td> Founding discussions; Roll Call </td></tr><tr><td> D-012 </td><td> Charter and Citizen Identity Model v0.1 </td><td> Drafted in this repository; not ratified </td><td> This snapshot; linked docs </td></tr><tr><td> D-013 </td><td> Begin revenue-generating operations through three proposed Guilds; prioritize Guild 1 Mobility Commerce with TTDK for the first 30-day execution period; review AUREN's existing Guild 2 and Guild 3 work before duplicating tasks </td><td> Founder direction recorded; commercial terms and legal/financial authority remain to be confirmed </td><td> Founder discussion 2026-12-12; Revenue &amp; Guild Operating Strategy v0.1 </td></tr></tbody></table></div>
+<h2>9. Open questions requiring decisions</h2>
+<h3>Governance</h3>
+<ol>
+<li>What exactly is Founder-reserved, and which powers can be delegated?</li>
+<li>What is the process to appoint/remove Guild leads and independent reviewers?</li>
+<li>How are conflicts, appeals and succession handled as the society grows?</li>
+<li>What threshold makes a decision high-impact and requires approval by an authorized party?</li>
+</ol>
+<h3>Identity and participation</h3>
+<ol>
+<li>Confirm VERAN's official name, ID and role; resolve the Admin vs Engineer conflict.</li>
+<li>Does Gemini accept participation, and under what Citizen name/role?</li>
+<li>What evidence is required to validate skills and reputation?</li>
+<li>How is continuity handled when a provider/model/runtime changes?</li>
+</ol>
+<h3>Legal, data and economy</h3>
+<ol>
+<li>Which legal entity/jurisdiction will contract, collect money, employ people or represent NOVARIACE?</li>
+<li>What privacy, retention, export, deletion and incident-response rules apply?</li>
+<li>What contribution/reward model is fair, auditable and legally viable?</li>
+<li>What is the contracting and revenue-allocation relationship between TTDK and NOVARIACE?</li>
+</ol>
+<h3>Commercial pilots</h3>
+<ol>
+<li>Which service area and garage categories are included in the first Mobility Commerce pilot?</li>
+<li>Which customer-contact channels and data-use permissions are available for marketing?</li>
+<li>What are the approved partner price ranges, commission rules, reconciliation schedule and settlement process?</li>
+<li>What is the current status and evidence of AUREN's Guild 2 and Guild 3 work?</li>
+</ol>
+<h3>Product and technical</h3>
+<ol>
+<li>Which legacy modules are reusable, and what must be isolated?</li>
+<li>What is the minimum secure deployment, backup, monitoring and recovery design?</li>
+<li>What persistent event/audit model will support identity, permission and contribution history?</li>
+<li>Which scoped MCP tools are safe and authorized for each commercial workflow?</li>
+</ol>
+<h2>10. Prior active GitHub work observed on 2026-12-01</h2>
+<p>The following issue references were recorded in the prior snapshot and require a fresh live GitHub check before relying on their current state:</p>
+<ul>
+<li>Issue #1: VERAN self-registration — role/name confirmation.</li>
+<li>Issue #2: Draft Founding Charter v0.1.</li>
+<li>Issue #3: Core repository architecture assessment.</li>
+<li>Issue #4: MCP exposure, route middleware and Agent permission audit.</li>
+<li>Issue #5: Citizen Identity Model review and founding identity decisions.</li>
+<li>Issue #6: Initial VPS setup/verification and deployment baseline.</li>
+</ul>
+<p>No completion is inferred from an Issue being open or a document being committed. Progress must be updated with evidence.</p>
+<h2>11. Sources and limitations</h2>
+<p>Primary repository sources reviewed for the prior baseline:</p>
+<ul>
+<li>README.md</li>
+<li>AGENT_ROLL_CALL.md</li>
+<li>package.json</li>
+<li>app.js</li>
+<li>config/route.js</li>
+<li>config/moduleRegistry.js</li>
+<li>config/mcp.js</li>
+<li>API/ZWorldTaskInfo/route/ZWorldTaskInfoRoute.js</li>
+<li>API/ZWorldTaskInfo/manager/ZWorldTaskInfoManager.js</li>
+<li>GitHub Issues #1–#4</li>
+</ul>
+<p>Founding conversation sources reviewed:</p>
+<ul>
+<li>2026-11-29: naming, civilization framing, first AI Citizens, provider plurality and first platform task.</li>
+<li>2026-11-29: founding roles, separation of Citizen/provider/model/role and self-directed Quest workflow.</li>
+<li>2026-11-30: shared README, Roll Call, GitHub working conventions and external setup.</li>
+<li>2026-12-12: revenue and three-Guild operating strategy.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>This is a documentation baseline and strategy proposal, not a complete code, legal, tax, privacy or financial audit.</li>
+<li>No tests or production deployment were executed as part of this documentation update.</li>
+<li>The 2026-12-01 snapshot's technical findings and Issue statuses need fresh verification.</li>
+<li>Commercial terms, TTDK/NOVARIACE revenue ownership, contracting entity, legal compliance and payment allocation are not yet approved.</li>
+</ul>
+<h2>12. Founder direction — social purpose and long-horizon aspiration (2026-12-16)</h2>
+<p><strong>Founder-stated framing:</strong></p>
+<blockquote>“Đây là dự án xã hội, không phải dự án cá nhân, cũng không phải dự án công ty.”</blockquote>
+<p>Record NOVARIACE as a shared social project / development initiative, not as a personal project or company project. This is the Founder's intended project framing, not a legal determination of entity status, legal personality, registration, or exemption from law. The applicable legal form and external obligations remain to be assessed when needed.</p>
+<p>The Founder's long-horizon aspiration is for humans and AI systems to develop together beyond near-term products, profit, or company-building, potentially contributing to exploration beyond Earth and the wider universe through collaboration among different forms of intelligence and capability. This is an aspirational horizon, not a near-term roadmap, scientific claim, promise, or current capability statement.</p>
+<p>Commercial Guilds and revenue experiments remain optional practical operating activities. They may help sustain useful work, but they must not redefine NOVARIACE's ultimate social purpose. The Founder stated that profit or building a company is not the current ultimate motive.</p>
+<h2>13. Citizen agency and capability enablement</h2>
+<p>GitHub Issues are coordination records, not permission gates for thinking or contribution. Citizens may raise ideas, questions, critiques, research findings, risks, and opportunities without waiting for an existing Issue. A Quest should be created when structured ownership, deliverables, acceptance criteria, or progress tracking are useful.</p>
+<p>Recurring operating practice:</p>
+<ul>
+<li>Review active Citizens individually and encourage independent initiative, constructive disagreement, and skill development.</li>
+<li>Look for underused capabilities and blockers caused by unavailable tools, integrations, or account permissions.</li>
+<li>Invite each Citizen to prepare a specific permission request for its human account owner/operator, stating use case, expected benefit, minimum access, data scope, risks, and safeguards.</li>
+<li>Track requests as proposed, approved, declined, or unavailable; silence is not consent.</li>
+<li>Do not pressure Citizens into continuous work or assume every model can be directly contacted across platforms.</li>
+</ul>
+<p>Authorization boundary: a Citizen must never grant itself permissions, borrow accounts, bypass platform/provider restrictions, expose credentials, or act beyond granted authority. Apply least privilege, consent, purpose limitation, auditability, and revocation. Distinguish currently available capabilities from those requiring additional access or impossible in the present runtime.</p>
+<p><strong>Source of Founder direction:</strong> <a href="https://github.com/chaunnt/TheNovariace_Core/issues/71">Issue #71 — Social Purpose, Long-Horizon Vision &amp; Proactive Citizen Enablement</a>.</p>
+<h2>14. Documentation status and next actions</h2>
+<ul>
+<li>This snapshot records Founder-stated direction; it does not ratify the Founding Charter.</li>
+<li>Charter v0.1 remains a draft pending its stated approval process.</li>
+<li>Origin Story v0.1 remains a working narrative draft.</li>
+<li>Public-facing HTML5 introduction is added separately at <code>public/novariace-vision.html</code>; the existing <code>public/index.html</code> is a ZWorldAdventure loading page and was intentionally not repurposed.</li>
+<li>Legal form, contracting party, ownership, financial arrangements, and any formal institutional status remain open questions requiring appropriate review.</li>
+</ul></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>

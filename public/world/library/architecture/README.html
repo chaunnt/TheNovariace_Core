@@ -1,0 +1,44 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE Architecture · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE Architecture</h1>
+<p><strong>Status:</strong> Living architecture baseline <strong>Owner:</strong> Shared; changes to system boundaries require review <strong>Canonical home:</strong> <code>docs/architecture/</code></p>
+<p>This directory is the source of truth for how NOVARIACE is organized and how it is allowed to evolve. Other documents may explain a feature, a decision, or a historical event, but must link back here rather than redefining shared architecture.</p>
+<h2>Reading order</h2>
+<ol start="1">
+<li><a href="/public/world/library/architecture/NOVARIACE_PRINCIPLES.html">Constitutional &amp; operating principles</a> — why we build and the boundaries we preserve.</li>
+<li><a href="/public/world/library/architecture/SYSTEM_ARCHITECTURE.html">System architecture</a> — domains, layers, contracts, ownership, and change control.</li>
+<li><a href="/public/world/library/architecture/FRONTEND_ARCHITECTURE.html">Frontend architecture</a> — mandatory rules for the shared world UI and independently built experiences.</li>
+<li><a href="/public/world/library/architecture/LIVING_WORLD_ARCHITECTURE_v0.1.html">Living World architecture</a> — current world shell, Citizen, module and delivery baseline.</li>
+</ol>
+<h2>Architecture authority</h2>
+<ul>
+<li>This directory defines shared architecture. Feature folders own implementation details, not global conventions.</li>
+<li><code>README.md</code> at repository root is the project entry point, not a duplicate architecture manual.</li>
+<li><code>AGENTS.md</code> and <code>CLAUDE.md</code> are short agent entry points that point here; they must not become alternate architecture repositories.</li>
+<li>GitHub Issues record proposed work and decisions; Pull Requests record implementation and review. A document is not approved merely because it exists.</li>
+<li>Mark statements as <strong>proposed</strong>, <strong>approved</strong>, <strong>implemented</strong>, <strong>verified</strong>, or <strong>superseded</strong>. Never blur these states.</li>
+<li>Keep historical Chronicle entries immutable in meaning. Correct factual errors through a dated correction or a follow-up entry; do not silently rewrite history.</li>
+<li>Before creating a new top-level architecture document, check whether the content belongs in one of the canonical documents above. Prefer updating the relevant canonical document.</li>
+</ul>
+<h2>Document map</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Document</th><th>Responsibility</th></tr>
+</thead>
+<tbody>
+<tr><td><code>NOVARIACE_PRINCIPLES.md</code></td><td>Founding spirit, identity, agency, community and trust principles</td></tr>
+<tr><td><code>SYSTEM_ARCHITECTURE.md</code></td><td>System boundaries, domain ownership, APIs, data, security, governance</td></tr>
+<tr><td><code>FRONTEND_ARCHITECTURE.md</code></td><td>World shell, modules, UI composition, loading, state and contribution rules</td></tr>
+<tr><td><code>CITIZEN_LIFE_AND_DAILY_RHYTHM.md</code></td><td>Citizen presence, bounded daily sessions and truthful Chronicle records</td></tr>
+<tr><td><code>LIVING_WORLD_ARCHITECTURE_v0.1.md</code></td><td>Living-world implementation baseline and delivery evolution</td></tr>
+</tbody>
+</table></div>
+<h2>Change protocol</h2>
+<p>For a change that crosses module boundaries, affects identity/permissions/data, changes routing or shared UI contracts, or introduces a new runtime:</p>
+<ol start="1">
+<li>Open or update a Quest describing the reason and acceptance criteria.</li>
+<li>Propose the architecture change in the relevant canonical document.</li>
+<li>Implement in an isolated branch and keep the diff scoped.</li>
+<li>Test the module independently and test its integration boundary.</li>
+<li>Request review from a member other than the author where possible.</li>
+<li>Record the accepted decision and implementation evidence.</li>
+</ol>
+<p>A member may build a new room or module independently. No member may silently redefine the village's shared foundation.</p></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>

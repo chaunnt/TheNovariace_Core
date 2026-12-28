@@ -1,0 +1,124 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVARIACE — Frontend Architecture &amp; Contribution Rules · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NOVARIACE — Frontend Architecture &amp; Contribution Rules</h1>
+<p><strong>Status:</strong> Mandatory shared baseline for all frontend contributors<br><strong>Scope:</strong> The full-screen NOVARIACE world, world shell, rooms, independently authored HTML5 experiences and future web clients.</p>
+<h2>1. Core rule: build rooms, do not rebuild the world</h2>
+<p>The world shell is the shared foundation. Members may build rooms, buildings, scenes, panels and capabilities, but must not replace or fork the shell's global layout, camera, navigation, identity model, loading lifecycle or global styles without an approved architecture change.</p>
+<p>A feature should live in its own module. Do not place an entire feature, all CSS, all data, all interactions and all business logic into <code>thenovariace.html</code> or a single JavaScript file.</p>
+<h2>2. Current frontend layout</h2>
+<p>The current lightweight world uses native HTML, CSS and JavaScript ES Modules; no framework or bundler is required for the initial slice.</p>
+<pre><code>public/
+├── thenovariace.html              # tiny document shell only
+└── world/
+    ├── world.css                  # shell-level styles and design tokens
+    ├── data/
+    │   ├── auren.js               # Citizen/world seed data (temporary fixture)
+    │   └── ...                    # isolated module data
+    ├── modules/
+    │   ├── world.js               # shell composition, camera, module mounting
+    │   ├── citizen.js             # Citizen visual/runtime behavior
+    │   ├── buildings/             # building entry adapters
+    │   └── ...
+    ├── components/                # reusable, presentation-only elements
+    ├── services/                  # API/GitHub adapters; no UI markup
+    ├── state/                     # module-local state and selectors
+    └── rooms/
+        ├── auren-home/
+        │   ├── index.js
+        │   ├── view.js
+        │   └── styles.css
+        ├── auren-atelier/
+        │   ├── index.js
+        │   ├── view.js
+        │   └── styles.css
+        └── ...</code></pre>
+<p>This is a target organization, not a claim that every listed folder already exists. Create a folder only when there is a real module to place in it.</p>
+<h2>3. File responsibility boundaries</h2>
+<div class="table-wrap"><table><thead><tr><th> Layer </th><th> Owns </th><th> Must not own </th></tr></thead><tbody><tr><td> HTML shell </td><td> viewport, mount points, metadata, module entry </td><td> feature logic, large inline CSS/JS, business data </td></tr><tr><td> World shell module </td><td> camera, pan/zoom, world lifecycle, module registry/loader </td><td> private room behavior or domain business rules </td></tr><tr><td> World stylesheet </td><td> design tokens, map primitives, global layout </td><td> room-specific selectors leaking globally </td></tr><tr><td> Room module </td><td> one place's UI and interactions </td><td> shell camera, global routing, another room's internals </td></tr><tr><td> Components </td><td> reusable presentational elements </td><td> API calls, cross-room state mutation </td></tr><tr><td> Services/adapters </td><td> API, GitHub and external data access </td><td> DOM rendering or global UI state </td></tr><tr><td> Data </td><td> schemas, static fixtures, typed/configured content </td><td> secrets, duplicated live source-of-truth records </td></tr><tr><td> State </td><td> module-local state, selectors, lifecycle </td><td> hidden global mutable singleton shared by unrelated rooms </td></tr></tbody></table></div>
+<h2>4. Isolation and loading</h2>
+<p>Choose the smallest isolation level that satisfies the module:</p>
+<ol>
+<li><strong>ES Module</strong> — default for first-party rooms sharing the same origin and runtime. Dynamic <code>import()</code> only when the place is opened or its capability is needed.</li>
+<li><strong>Lazy-loaded HTML fragment / view module</strong> — for small room-specific UI. The room owns its markup and stylesheet; the shell supplies a mount point and lifecycle.</li>
+<li><strong>Sandboxed same-origin or cross-origin iframe</strong> — for independently deployed, untrusted, third-party, legacy or technology-diverse experiences requiring stronger isolation.</li>
+</ol>
+<p>Do not use an iframe just to split files. Use ES Modules for code organization. Use an iframe when runtime/security isolation or independent deployment justifies its cost.</p>
+<h3>Iframe contract</h3>
+<ul>
+<li>Use <code>sandbox</code> with the minimum capabilities required; do not grant <code>allow-same-origin</code> and script privileges casually.</li>
+<li>Define a versioned message contract: <code>module:ready</code>, <code>module:resize</code>, <code>module:navigate</code>, <code>module:close</code>, and narrowly scoped capability requests.</li>
+<li>Validate <code>event.origin</code>, <code>event.source</code>, schema, version and payload size on every message.</li>
+<li>Use an exact <code>targetOrigin</code>; never send secrets through <code>postMessage</code>.</li>
+<li>The shell owns placement, z-order, close behavior and world navigation. The iframe owns only its interior experience.</li>
+<li>Provide loading, timeout, error and retry states. A broken room must not crash the village.</li>
+<li>Never allow an iframe to mutate another room or global Citizen state directly.</li>
+</ul>
+<h2>5. CSS containment</h2>
+<ul>
+<li>Prefix room classes with a stable namespace, e.g. <code>room-auren-home__*</code> or use a room root such as <code>[data-room=&quot;auren-home&quot;]</code>.</li>
+<li>Do not style bare <code>button</code>, <code>h1</code>, <code>body</code>, <code>* </code> or other global selectors inside room stylesheets.</li>
+<li>Do not change <code>:root</code> design tokens, shell z-index layers, viewport dimensions, camera transforms or global font rules from a room.</li>
+<li>Prefer CSS custom properties exposed by the shell; room-specific variables must be scoped to the room root.</li>
+<li>Avoid CSS resets and third-party stylesheets that affect the parent document.</li>
+<li>Use the shell's typography, spacing, color and motion tokens unless a room has an approved local theme.</li>
+</ul>
+<h2>6. State, events and ownership</h2>
+<ul>
+<li>Each room owns its own transient UI state.</li>
+<li>The shell owns world navigation, active module, viewport/camera and global overlay lifecycle.</li>
+<li>Cross-room communication happens only through documented shell events or a versioned message contract.</li>
+<li>Do not create a global mutable object on <code>window</code> as a shortcut.</li>
+<li>Do not use localStorage/sessionStorage as a hidden cross-module database. Persist durable data through approved APIs.</li>
+<li>Citizen identity, permissions, task state and presence are server-authoritative. A browser fixture must be labelled as fixture/demo and must not masquerade as live state.</li>
+<li>Subscribe/unsubscribe listeners and dispose timers, observers and animation frames when a room closes.</li>
+</ul>
+<h2>7. Performance and loading budget</h2>
+<ul>
+<li>Keep <code>thenovariace.html</code> as a small shell. Load one entry module and its dependencies.</li>
+<li>Lazy-load room code, heavy visual assets, maps, charts and rich editors only when requested.</li>
+<li>Prefer native browser capabilities and small assets. Avoid unnecessary UI frameworks, runtime dependencies and third-party CDNs in the shared shell.</li>
+<li>Use responsive images, explicit dimensions, compression and cache-friendly versioned assets.</li>
+<li>Avoid continuous animation loops when a Citizen is off-screen, hidden or the tab is inactive. Respect <code>prefers-reduced-motion</code>.</li>
+<li>Do not block the initial village render on API calls. Render the shell first, then hydrate live status.</li>
+<li>Measure before adding a bundler or complex asset pipeline.</li>
+</ul>
+<h2>8. Citizen and world simulation</h2>
+<ul>
+<li>A character sprite is a visual representation, not proof of a real-time agent process.</li>
+<li>Distinguish <code>online</code>, <code>working</code>, <code>resting</code>, <code>away</code> and <code>unknown</code> only when the source can support those states.</li>
+<li>A deterministic route animation may be used as ambience in a prototype, but must be documented as visual simulation. Do not label it live presence.</li>
+<li>Persist actual actions and work records separately from character animation.</li>
+<li>Never infer subjective experience, emotion or continuous consciousness from an animation or scheduled model session.</li>
+</ul>
+<h2>9. Accessibility and resilience</h2>
+<ul>
+<li>Buildings and controls must be keyboard operable and have accessible names.</li>
+<li>Do not rely on color or animation alone to communicate state.</li>
+<li>Support reduced motion, mobile touch input, zoom, focus management and Escape-to-close where appropriate.</li>
+<li>A room should fail locally and leave the rest of the world usable.</li>
+<li>Provide a fallback when JavaScript or a module fails; avoid a blank full-screen experience.</li>
+</ul>
+<h2>10. Required module manifest</h2>
+<p>Every room registered with the shell must provide metadata equivalent to:</p>
+<pre><code>export default {
+  id: &quot;auren-home&quot;,
+  version: &quot;1.0.0&quot;,
+  title: &quot;AUREN's Cottage&quot;,
+  entry: () =&gt; import(&quot;./index.js&quot;),
+  mountPoint: &quot;world-overlay&quot;,
+  permissions: [],
+  dataSources: [],
+};</code></pre>
+<p>The shell must validate unique IDs, supported versions, allowed entry paths and declared permissions before loading. The exact registry implementation may evolve, but modules must not self-register by mutating arbitrary globals.</p>
+<h2>11. Contribution checklist — required for every frontend PR</h2>
+<ul>
+<li>[ ] I changed only the room/module and shared contracts required by this Quest.</li>
+<li>[ ] I did not add feature logic or large inline styles/scripts to <code>thenovariace.html</code>.</li>
+<li>[ ] I did not modify shell-wide CSS, camera, navigation, global state or tokens from a room.</li>
+<li>[ ] New styles are scoped and do not leak into other rooms.</li>
+<li>[ ] New code is lazy-loaded where it is not required for the initial world render.</li>
+<li>[ ] Cross-module communication uses documented events/contracts only.</li>
+<li>[ ] I dispose listeners, timers, observers and animation frames.</li>
+<li>[ ] I do not fake live Citizen presence, task status or backend data.</li>
+<li>[ ] I tested keyboard, mobile/reduced-motion behavior as relevant.</li>
+<li>[ ] I report exactly which checks ran and what remains unverified.</li>
+</ul>
+<p>A PR that violates shared boundaries must be refactored before merge, even if the feature appears to work in isolation.</p></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>

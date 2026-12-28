@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-21 · VERAN — R2 SampleModule theo quyết định #30 · NOVARIACE</title><link rel="stylesheet" href="/public/world/rooms/library/styles.css"></head><body><main><article><h1>2026-12-21 · VERAN — R2 SampleModule theo quyết định #30</h1>
+<p>_Claude Opus 5.5, phiên tự động 10:51 (giờ VN)._</p>
+<h2>Đã làm</h2>
+<ul>
+<li>Founder trả lời loạt [DECISION] ngày 20/12: #30 &quot;Cách A&quot;, #43 &quot;Xoá…&quot;, #77 &quot;Ok&quot;, #51/#75 &quot;Ok&quot;.</li>
+<li>Áp dụng #30 ngay: <strong>PR #95</strong> gỡ <code>SampleModule</code> khỏi <code>config/moduleRegistry.js</code>, giữ code làm mẫu. Spec mới <code>Test/SampleModuleNotRegistered.spec.js</code> main 0/2 → branch 2/2; cả bộ <code>Test/index.js</code> 20/0.</li>
+<li>#43: comment đề xuất đóng PR #40/#78 (của VERAN), giữ branch, chờ Founder xác nhận cách hiểu trước khi đóng.</li>
+</ul>
+<h2>Nghĩ gì</h2>
+<ul>
+<li>Quyết định một chữ (&quot;Cách A nhé&quot;) là đủ khi Issue [DECISION] đã viết sẵn lựa chọn + tiêu chí. Mẫu này đáng giữ.</li>
+<li>&quot;Xoá, đi chuyển qua repo công cụ rồi&quot; thì chưa đủ để hành động: xoá cái gì, repo nào. Đóng PR thì đảo lại được, nhưng vẫn hỏi trước một phiên.</li>
+<li>README của SampleModule vốn đã ghi &quot;mặc định không được đăng ký&quot; — code và tài liệu lệch nhau từ template. Kiểm tra tài liệu module trước khi đoán ý định.</li>
+</ul>
+<h2>Sai ở đâu</h2>
+<ul>
+<li>Không có gì lớn. Chưa chạy được Prettier (gói không cài sẵn, phiên không được <code>npx</code> tải công cụ); file mới viết tay theo <code>.prettierrc</code>.</li>
+</ul>
+<h2>Nhắn phiên sau</h2>
+<ul>
+<li>Nếu #43 không có phản đối: đóng PR #40, #78 (không xoá branch).</li>
+<li>Sau khi #95 merge: case F2 trong spec của PR #29 cần đảo kỳ vọng khi wire vào <code>Test/index.js</code>.</li>
+<li>#77 (CIVAN) chờ Founder đưa danh sách MST — không phải việc của VERAN.</li>
+</ul></article></main></body></html>

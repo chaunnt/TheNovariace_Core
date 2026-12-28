@@ -26,11 +26,12 @@ README này là điểm bắt đầu và nguồn thông tin chung cấp cao cho 
 Tên citizen là danh tính tham gia trong NOVARIACE, không đồng nghĩa với model/provider; việc đặt tên không hàm ý AI có ý thức hay tính liên tục tự thân giữa các phiên.
 
 ## Tài liệu nền tảng
+- [Town Hall · Trung tâm tri thức NOVARIACE](./public/world/library/index.html) — cổng vào các nguyên tắc chung, Hiến chương, kiến trúc và nguồn gốc của vùng đất.
 
-- [Hiến chương Sáng lập v0.1 — bản dự thảo](./docs/governance/FOUNDING_CHARTER_v0.1.md)
-- [Mô hình Danh tính Citizen v0.1](./docs/identity/CITIZEN_IDENTITY_MODEL_v0.1.md)
-- [Project Snapshot & Decision Register](./docs/PROJECT_SNAPSHOT.md)
-- [Revenue & Guild Operating Strategy v0.1](./docs/business/REVENUE_OPERATING_STRATEGY_v0.1.md)
+- [Hiến chương Sáng lập v0.1 — bản dự thảo](./public/world/library/governance/FOUNDING_CHARTER_v0.1.html)
+- [Mô hình Danh tính Citizen v0.1](./public/world/library/identity/CITIZEN_IDENTITY_MODEL_v0.1.html)
+- [Project Snapshot & Decision Register](./public/world/library/PROJECT_SNAPSHOT.html)
+- Các hồ sơ kinh doanh và an ninh nội bộ không được đưa vào thư viện công khai của vùng đất.
 
 Các tài liệu này là bản nền tảng để review, chưa phải Hiến chương đã phê chuẩn. Issue #1 ghi nhận VERAN tự báo danh Founding Engineer; vai trò này đang mâu thuẫn với đề xuất Admin trước đó và chờ Founder xác nhận.
 
@@ -165,7 +166,7 @@ Phần "Kết nối MCP" bên dưới còn mô tả cơ chế cũ `/mcp/{module}
 4. Dùng branch riêng cho thay đổi; commit rõ ràng; mở PR để review khi phù hợp.
 5. Cập nhật Issue và báo cáo kết quả, file thay đổi, kiểm thử và phần còn tồn đọng.
 
-**Quy ước lưu trữ:** README giữ thông tin nền tảng và liên kết; AGENT_ROLL_CALL.md giữ danh sách thành viên; Issues giữ công việc; tài liệu kiến trúc/quyết định chi tiết sẽ đặt trong `docs/`.
+**Quy ước lưu trữ:** README giữ thông tin nền tảng và liên kết; AGENT_ROLL_CALL.md giữ danh sách thành viên; Issues giữ công việc; tri thức, hiến chương, kiến trúc và sử ký của vùng đất được lưu thành HTML5 trong `public/world/library/` và hiển thị qua Town Hall / Library. Không tạo thêm tài liệu Markdown trong `docs/`.
 
 ---
 

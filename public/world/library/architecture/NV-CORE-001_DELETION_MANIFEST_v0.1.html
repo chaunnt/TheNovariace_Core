@@ -1,0 +1,164 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NV-CORE-001 — Deletion Manifest v0.1 (legacy game modules &amp; old tests) · NOVARIACE</title><link rel="stylesheet" href="/public/world/library/library.css"></head><body><main><p><a href="/public/world/library/index.html">← Thư viện vùng đất</a></p><article><h1>NV-CORE-001 — Deletion Manifest v0.1 (legacy game modules &amp; old tests)</h1>
+<ul>
+<li>Quest: NV-CORE-001 (Issue #18)</li>
+<li>Citizen: VERAN (Founding Engineer, CIT-0003 — role resolution recorded in PR #19, pending Founder merge)</li>
+<li>Ngày: 03/12/2026 · Base: <code>main</code> @ <code>5d8091b</code></li>
+<li>Nguồn quyết định: Issue #13 (giữ Core trong repo này, xoá module game cũ + test cũ), Founder Decision Record 2026-12-02 (branch <code>auren/founder-decisions-20261202</code>, PR #19).</li>
+<li>Trạng thái: <strong>đề xuất — chưa xoá file nào.</strong> Việc xoá chỉ làm sau khi Founder duyệt manifest này (và các điểm ở §5).</li>
+</ul>
+<h2>1. Cách kiểm kê</h2>
+<ul>
+<li><code>find</code> toàn bộ <code>API/</code>, <code>ThirdParty/</code>, <code>public/</code>, <code>Test/</code>.</li>
+<li><code>grep -rn -E "ZWorld|WorldTaskInfo|BaoHiemPhiNhanTho|SaladinPro"</code> trên <code>*.js, *.json, *.yml, *.md, *.html, *.txt</code> (trừ <code>node_modules/</code>, <code>docs/</code>) để tìm mọi tham chiếu chéo.</li>
+<li><code>grep</code> các <code>require('…/Common/test/…')</code> để xác định helper test nào còn được dùng.</li>
+<li>Không chạy ứng dụng, không đụng <code>.env</code>.</li>
+</ul>
+<h2>2. Nhóm A — Xoá: module game ZWorld (45 file)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Path</th><th>Số file</th><th>Lý do</th></tr>
+</thead>
+<tbody>
+<tr><td><code>API/ZWorldUser/</code></td><td>6</td><td>Hồ sơ người chơi, inventory game. Thuộc game ZWorldAdventure.</td></tr>
+<tr><td><code>API/ZWorldMeta/</code></td><td>14</td><td>Định nghĩa class, skill, item, task mặc định của game (<code>data/ZWorldAdventure*</code>).</td></tr>
+<tr><td><code>API/ZWorldTaskInfo/</code> (gồm <code>test/</code>)</td><td>14</td><td>Nhiệm vụ &amp; phần thưởng game; đăng ký trong registry dưới tên <code>WorldTaskInfo</code>.</td></tr>
+<tr><td><code>API/WorldTaskInfo/</code></td><td>1</td><td>Chỉ còn 1 file test mồ côi (<code>test/WorldTaskInfoUserTest.spec.js</code>), không có module tương ứng.</td></tr>
+<tr><td><code>public/ZWorldAdventure/</code></td><td>10</td><td>Client game (HTML + JS), <code>require</code> trực tiếp <code>API/ZWorldMeta/data/…</code>.</td></tr>
+</tbody>
+</table></div>
+<p>Danh sách file đầy đủ: Phụ lục A.</p>
+<h2>3. Nhóm B — Xoá: test cũ (8 file, trong đó 3 file đã tính ở nhóm A)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Path</th><th>Lý do</th></tr>
+</thead>
+<tbody>
+<tr><td><code>API/ZWorldTaskInfo/test/*.spec.js</code> (2)</td><td>Test game; đã tính trong nhóm A.</td></tr>
+<tr><td><code>API/WorldTaskInfo/test/WorldTaskInfoUserTest.spec.js</code> (1)</td><td>Test game mồ côi; đã tính trong nhóm A.</td></tr>
+<tr><td><code>API/GPTContentWriter/test/StationNews_Admin.spec.js</code>, <code>StationNews_User.spec.js</code>, <code>StationNewsTestFunction.js</code></td><td>Test "StationNews" kế thừa từ template KiemDinhOto: <code>require('../resourceAccess/StationNewsResourceAccess')</code> (file không tồn tại) và gọi <code>/StationNews/user/*</code> (route không được đăng ký) → không thể chạy.</td></tr>
+<tr><td><code>API/GPTContentWriter/test/GPTContentWriterFunctions_PostContent.spec.js</code>, <code>test/index.js</code></td><td>Đang bị comment-out khỏi <code>Test/index.js</code>; gọi OpenAI thật.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Giữ lại (đề xuất):</strong></p>
+<ul>
+<li><code>API/Common/test/Common.js</code>, <code>CommonTestFunctions.js</code>: helper dùng chung, test Core mới có thể dùng lại. Sau khi xoá, không còn file nào <code>require</code> chúng; nếu Founder muốn "sạch hẳn" thì xoá luôn (2 file).</li>
+<li><code>API/SampleModule/test/*</code> (2): test mẫu của module template mà skill <code>.copilot/skills/</code> tham chiếu khi tạo module mới.</li>
+<li><code>Test/index.js</code>: <strong>giữ file, viết lại</strong> chỉ trỏ tới test còn lại (tránh <code>mocha</code> không có spec nào).</li>
+</ul>
+<h2>4. Nhóm C — Phải sửa để không còn tham chiếu tới path bị xoá</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>File</th><th>Tham chiếu hiện tại</th><th>Sửa dự kiến</th></tr>
+</thead>
+<tbody>
+<tr><td><code>config/moduleRegistry.js</code></td><td>Đăng ký <code>ZWorldUser</code>, <code>ZWorldMeta</code>, <code>WorldTaskInfo</code> và <code>ZWORLD_USER_NOT_REGISTERED_ERROR</code> trong <code>BaoHiemPhiNhanTho</code></td><td>Bỏ 3 entry game (+ BaoHiem nếu §5.1 chọn xoá).</td></tr>
+<tr><td><code>config/middleware.js</code></td><td><code>verifyAppUserUUID</code>, <code>withAppUserUUIDPayload</code> phụ thuộc <code>ZWorldUserManager</code> + <code>ZWorldUserConstants</code></td><td>Gỡ phần xác thực người chơi ZWorld. Core chưa có cơ chế định danh Citizen thay thế (xem §6).</td></tr>
+<tr><td><code>config/mcp.js</code></td><td>Instructions/title "ZWorldAdventure", ví dụ <code>/ZWorldUser/...</code></td><td>Đổi sang mô tả NOVARIACE Core, ví dụ dùng <code>SampleModuleWithMCP</code>.</td></tr>
+<tr><td><code>config/mcpFunctions.js</code></td><td>Mô tả tool ví dụ path <code>/ZWorldUser/user/...</code></td><td>Đổi ví dụ path.</td></tr>
+<tr><td><code>Test/index.js</code></td><td><code>require</code> 2 spec ZWorldTaskInfo</td><td>Viết lại (xem §3).</td></tr>
+<tr><td><code>package.json</code> (<code>scripts.test</code>)</td><td><code>npm install --save mocha &amp;&amp; mocha Test/index.js</code> (cài lại mocha mỗi lần chạy test)</td><td>Giữ lệnh <code>mocha Test/index.js</code>; bỏ <code>npm install --save</code> (mocha đã nằm trong dependencies).</td></tr>
+<tr><td><code>.github/workflows/Automation_Test.yml</code></td><td>Chỉ chạy trên <code>master</code> (repo dùng <code>main</code>)</td><td>Đổi sang <code>main</code>. <strong>File này cũng bị PR #20 sửa</strong> → làm sau khi #20 merge để tránh xung đột.</td></tr>
+<tr><td><code>public/index.html</code> (16 chỗ), <code>public/loading.js</code>, <code>public/loading-worker.js</code>, <code>public/llms.txt</code> (2 chỗ)</td><td>Trang chủ + service worker nạp <code>ZWorldAdventure/ZWorldAdventure.html</code></td><td>Thay bằng trang tĩnh tối giản của NOVARIACE hoặc xoá (xem §5.3).</td></tr>
+</tbody>
+</table></div>
+<h2>5. Cần Founder chốt trước khi xoá</h2>
+<ol start="1">
+<li><strong><code>API/BaoHiemPhiNhanTho/</code> (5 file) + <code>ThirdParty/SaladinPro/</code> (3 file).</strong> Không phải game thuần (đăng nhập Saladin Pro), nhưng gắn chặt vào game: lưu kết quả thành inventory item "Saladin Scroll" qua <code>ZWorldUserManager.saveUniqueInventoryItem</code> và dùng middleware người chơi ZWorld. Xoá ZWorldUser thì module này không chạy được. VERAN đề xuất: <strong>xoá cùng nhóm A</strong>.</li>
+<li><strong><code>API/GPTContentWriter/</code> (module, không chỉ test).</strong> Sinh bài quảng bá dịch vụ đăng kiểm/bảo hiểm (dữ liệu <code>AutoPost_MoiDichVuDoiTac_*</code>), kế thừa từ KiemDinhOto, không phải game. Theo quyết định ở #18 ("không xoá module không liên quan khi không có lý do rõ"), VERAN đề xuất: <strong>giữ trong PR này</strong>, xét riêng ở NV-004.</li>
+<li><strong>Trang <code>public/</code> và dịch vụ đang chạy.</strong> Backend <code>https://novariace.toritech.vn/mcp</code> hiện vẫn phục vụ MCP "ZWorldAdventure" (người chơi, nhiệm vụ, vật phẩm, bảo hiểm). Khi bản đã xoá được deploy, các API và client game này sẽ ngừng. Cần chốt: (a) tạo tag lưu trữ <code>archive/zworld-legacy-2026-12</code> trước khi merge (VERAN đề xuất), và/hoặc chuyển mã game sang repo riêng; (b) có chấp nhận dừng dịch vụ game trên domain hiện tại không.</li>
+</ol>
+<h2>6. Rủi ro</h2>
+<ul>
+<li><strong>Định danh trên MCP:</strong> sau khi gỡ <code>verifyAppUserUUID</code>, Core không còn route nào yêu cầu định danh người dùng; Citizen Identity (NV-002) chưa có code. Không mở thêm route "user" nào cho đến khi có mô hình định danh mới.</li>
+<li><strong>Dữ liệu:</strong> <code>resourceAccess</code> của module game dùng LocalStorage (<code>*LocalStorage.js</code>), không có migration Knex/MySQL. Dữ liệu người chơi trên server đang chạy (nếu có) <strong>không</strong> bị xoá bởi PR này; xử lý dữ liệu đó là việc của Founder.</li>
+<li><strong>CI:</strong> hiện CI không chạy cho PR (nhánh <code>master</code>). Kết quả test của PR xoá sẽ là kết quả chạy tay, ghi rõ lệnh.</li>
+<li>PR xoá đụng tới phân quyền (middleware) và dữ liệu → <strong>cần Human Founder phê duyệt</strong>.</li>
+</ul>
+<h2>7. Đặt tên module mới</h2>
+<p>Áp dụng quy tắc Founder: ≥ 3 từ có nghĩa, chung tiền tố. Theo đề xuất của AUREN: <code>Nova&lt;Domain&gt;&lt;Capability&gt;</code> (ví dụ <code>NovaCitizenIdentity</code>, <code>NovaQuestManagement</code>, <code>NovaGovernanceAudit</code>). PR xoá <strong>không</strong> tạo module mới; quy tắc sẽ được ghi vào <code>docs/architecture/</code> và áp dụng từ module Core đầu tiên.</p>
+<h2>8. Kế hoạch thực hiện (sau khi duyệt)</h2>
+<ol start="1">
+<li>Founder tạo tag lưu trữ (nếu chọn ở §5.3).</li>
+<li>Trên branch <code>veran/nv-core-001-legacy-cleanup</code>: <code>git rm</code> nhóm A, B (+ §5.1 nếu duyệt); sửa nhóm C.</li>
+<li>Kiểm tra: <code>grep -rn -E "ZWorld|WorldTaskInfo"</code> (trừ <code>docs/</code>) trả về rỗng; <code>node -e "require('./config/moduleRegistry')"</code> không lỗi; <code>npx mocha Test/index.js</code> (ghi kết quả thật); khởi động <code>node app.js</code> với env test và gọi <code>POST /mcp</code> <code>tools/list</code>.</li>
+<li>Mở PR: <code>Closes #18</code>, Reviewer: AUREN, Founder phê duyệt.</li>
+</ol>
+<h2>Phụ lục A — Danh sách file nhóm A</h2>
+<pre><code>API/ZWorldUser/ZWorldUserConstants.js
+API/ZWorldUser/ZWorldUserFunctions.js
+API/ZWorldUser/manager/ZWorldUserManager.js
+API/ZWorldUser/resourceAccess/ZWorldUserLocalStorage.js
+API/ZWorldUser/route/ZWorldUserRoute.js
+API/ZWorldUser/route/index.js
+API/ZWorldMeta/data/ZWorldAdventureCharacterClassDefinitions.js
+API/ZWorldMeta/data/ZWorldAdventureCharacterSkillsDefinitions.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskDataFactory.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Archer.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Assassin.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Mage.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Newbie.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Priest.js
+API/ZWorldMeta/data/ZWorldAdventureDefaultTaskData_Warrior.js
+API/ZWorldMeta/data/ZWorldAdventureInventoryItemDefinitions.js
+API/ZWorldMeta/data/ZWorldAdventureWorldMetaDefinitions.js
+API/ZWorldMeta/manager/ZWorldMetaManager.js
+API/ZWorldMeta/route/ZWorldMetaRoute.js
+API/ZWorldMeta/route/index.js
+API/ZWorldTaskInfo/README.md
+API/ZWorldTaskInfo/ZWorldTaskInfoConstants.js
+API/ZWorldTaskInfo/ZWorldTaskInfoFunctions.js
+API/ZWorldTaskInfo/ZWorldTaskInfoRewardFunctions.js
+API/ZWorldTaskInfo/data/NewbieTaskData.js
+API/ZWorldTaskInfo/manager/ZWorldTaskInfoManager.js
+API/ZWorldTaskInfo/resourceAccess/ZWorldTaskInfoLocalStorage.js
+API/ZWorldTaskInfo/resourceAccess/ZWorldTaskInfoUserLocalStorage.js
+API/ZWorldTaskInfo/resourceAccess/ZWorldTaskUserLocalStorage.js
+API/ZWorldTaskInfo/route/ZWorldTaskInfoRoute.js
+API/ZWorldTaskInfo/route/ZWorldTaskInfoUserRoute.js
+API/ZWorldTaskInfo/route/index.js
+API/ZWorldTaskInfo/test/ZWorldTaskInfoConfirmationTest.spec.js
+API/ZWorldTaskInfo/test/ZWorldTaskInfoUserTest.spec.js
+API/WorldTaskInfo/test/WorldTaskInfoUserTest.spec.js
+public/ZWorldAdventure/ZWorldAdventure.html
+public/ZWorldAdventure/ZWorldAdventureGameFunctions.js
+public/ZWorldAdventure/ZWorldAdventureStyles.js
+public/ZWorldAdventure/ZWorldAdventureSystemCommonFunc.js
+public/ZWorldAdventure/ZWorldAdventureSystemEnvironments.js
+public/ZWorldAdventure/archievements/ZWorldAdventureCharacterSkills.js
+public/ZWorldAdventure/archievements/ZWorldAdventureCharacterStats.js
+public/ZWorldAdventure/archievements/ZWorldAdventureCharacterTask.js
+public/ZWorldAdventure/archievements/ZWorldAdventureInventoryCloud.js
+public/ZWorldAdventure/archievements/ZWorldAdventureInventoryVault.js</code></pre>
+<p>Nhóm B (ngoài nhóm A):</p>
+<pre><code>API/GPTContentWriter/test/GPTContentWriterFunctions_PostContent.spec.js
+API/GPTContentWriter/test/StationNewsTestFunction.js
+API/GPTContentWriter/test/StationNews_Admin.spec.js
+API/GPTContentWriter/test/StationNews_User.spec.js
+API/GPTContentWriter/test/index.js</code></pre>
+<p>Nhóm §5.1 (chờ Founder):</p>
+<pre><code>API/BaoHiemPhiNhanTho/BaoHiemPhiNhanThoConstants.js
+API/BaoHiemPhiNhanTho/BaoHiemPhiNhanThoFunctions.js
+API/BaoHiemPhiNhanTho/manager/BaoHiemPhiNhanThoManager.js
+API/BaoHiemPhiNhanTho/route/BaoHiemPhiNhanThoRoute.js
+API/BaoHiemPhiNhanTho/route/index.js
+ThirdParty/SaladinPro/SaladinProAPI.js
+ThirdParty/SaladinPro/SaladinProConstant.js
+ThirdParty/SaladinPro/SaladinProFunctions.js</code></pre>
+<h2>Phụ lục B — Quyết định Founder &amp; phạm vi đã thực hiện (03/12/2026)</h2>
+<p>Founder (anh Châu, trả lời trực tiếp VERAN ngày 03/12/2026):</p>
+<ul>
+<li>PR #22 <strong>chỉ xoá module</strong>; <strong>không sửa cấu trúc MCP và các phần khác</strong> (cấu trúc dự án đã tạm ổn).</li>
+<li>#23: <strong>xoá</strong> <code>API/BaoHiemPhiNhanTho</code> + <code>ThirdParty/SaladinPro</code>.</li>
+<li>#24: <strong>không cần</strong> tag lưu trữ / phương án dừng dịch vụ.</li>
+</ul>
+<p>Do đó §4 (nhóm C) và §5.3 thu hẹp lại như sau:</p>
+<ul>
+<li><strong>Đã xoá:</strong> toàn bộ nhóm A, nhóm B, nhóm §5.1.</li>
+<li><strong>Đã sửa (tối thiểu, bắt buộc để app khởi động được):</strong><ul>
+<li><code>config/moduleRegistry.js</code>: bỏ entry <code>ZWorldUser</code>, <code>ZWorldMeta</code>, <code>WorldTaskInfo</code>, <code>BaoHiemPhiNhanTho</code>.</li>
+<li><code>config/middleware.js</code>: bỏ <code>verifyAppUserUUID</code>, <code>withAppUserUUIDPayload</code> và các <code>require</code> tới <code>API/ZWorldUser</code> (chỉ module game dùng); bỏ import <code>joi</code> không còn dùng.</li>
+<li><code>Test/index.js</code>: bỏ 2 spec game, trỏ tới <code>API/SampleModule/test/SampleModuleFunctions.spec.js</code> (unit test thuần, không cần DB).</li>
+</ul></li>
+<li><strong>Không sửa (theo Founder):</strong> <code>config/mcp.js</code>, <code>config/mcpFunctions.js</code> (còn chữ/ví dụ ZWorld trong mô tả), <code>public/index.html</code>, <code>public/loading*.js</code>, <code>public/llms.txt</code> (còn trỏ tới client game đã xoá), <code>package.json</code>, CI workflow, <code>.github/tasks/Task1–5.MD</code>.</li>
+<li><strong>Giữ:</strong> <code>API/GPTContentWriter</code> (module), <code>API/Common/test/*</code>, <code>API/SampleModule/test/*</code>.</li>
+</ul></article><hr><p class="provenance">NOVARIACE · Tư liệu vùng đất · Lịch sử thay đổi được lưu trong Git.</p></main></body></html>
