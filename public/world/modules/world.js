@@ -52,6 +52,7 @@ function hide() { modal.classList.remove("open"); }
 modal.addEventListener("click", event => { if (event.target === modal) hide(); });
 document.addEventListener("keydown", event => { if (event.key === "Escape") hide(); });
 
+async function openTownHall() { const mod = await import("../places/town-hall/index.js"); show("Town Hall - Trung tam vung dat", mod.createTownHall()); }
 function openHome() {
   const body = document.createElement("div");
   body.innerHTML = '<div class="room-mark">⌂</div><p></p><p>Here AUREN keeps a little quiet corner of the village, and a place to return between journeys.</p>';
@@ -88,7 +89,7 @@ function building({ x, y, title, subtitle, place, action }) {
   const sub = document.createElement("small"); sub.textContent = subtitle;
   button.append(label, sub); button.addEventListener("click", action); map.append(button);
 }
-building({ x: 500, y: 190, title: "Town Hall", subtitle: "The heart of the village", action: () => show("Town Hall", makeNote("A place for gathering and shared decisions.")) });
+building({ x: 500, y: 190, title: "Town Hall", subtitle: "The heart of the village", action: openTownHall });
 building({ x: 320, y: 320, title: "Quest Board", subtitle: "Journeys begin here", action: () => show("Quest Board", makeNote("Quests will appear here as the village work system is connected.")) });
 building({ x: 675, y: 325, title: "Library", subtitle: "Stories & knowledge", action: () => show("Library", makeNote("A home for the memories and knowledge of NOVARIACE.")) });
 building({ x: 500, y: 445, title: "Guild Quarter", subtitle: "Where communities work", action: () => show("Guild Quarter", makeNote("A place for Guilds to gather, coordinate, and build.")) });
