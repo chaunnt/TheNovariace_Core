@@ -9,9 +9,10 @@ button{font:inherit}
 .terrain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#58845a 0,#3d704d 48%,#2a523e 72%,transparent 73%);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%);filter:drop-shadow(0 22px 0 #132d24)}
 .path{position:absolute;left:50%;top:48%;width:700px;height:220px;transform:translate(-50%,-50%) rotate(-28deg);border:28px solid #b69a68;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:.85}
 .river{position:absolute;left:90px;top:290px;width:800px;height:100px;transform:rotate(-17deg);background:#4d9b9a;border:8px solid #80b9a6;border-radius:50%;opacity:.78;box-shadow:0 8px 0 #245d56}
-.building{position:absolute;transform:translate(-50%,-50%);width:148px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;filter:drop-shadow(0 8px 0 #14271e);transition:transform .18s,filter .18s;z-index:2}
-.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.08);filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c);outline:none}
-.house-art{position:relative;width:100px;height:76px;margin:0 auto 8px}
+.building{position:absolute;transform:translate(-50%,-50%);width:148px;text-align:center;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:0;transition:transform .18s;z-index:2}
+.building:hover,.building:focus-visible{transform:translate(-50%,-56%) scale(1.08);outline:none}
+.house-art{position:relative;width:100px;height:76px;margin:0 auto 8px;filter:drop-shadow(0 8px 0 #14271e);transition:filter .18s}
+.building:hover .house-art,.building:focus-visible .house-art{filter:drop-shadow(0 12px 0 #14271e) drop-shadow(0 0 12px #f4d58c)}
 .roof{position:absolute;left:8px;top:0;width:84px;height:48px;background:#b95f43;clip-path:polygon(50% 0,100% 40%,50% 78%,0 40%);filter:drop-shadow(0 4px #7d3e32)}
 .walls{position:absolute;left:18px;top:28px;width:64px;height:44px;background:#d9bd83;clip-path:polygon(0 0,50% 22%,100% 0,100% 70%,50% 100%,0 70%)}
 .door{position:absolute;left:44px;top:48px;width:15px;height:24px;background:#65452f;border-radius:7px 7px 0 0}
