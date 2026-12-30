@@ -2,6 +2,7 @@ import { auren } from "../data/auren.js";
 import { civan } from "../data/civan.js";
 import { veran } from "../data/veran.js";
 import { createCitizen } from "./citizen.js";
+import { mountDaylight } from "./daylight.js";
 
 const map = document.getElementById("map");
 const viewport = document.getElementById("viewport");
@@ -128,4 +129,5 @@ createCitizen({ map, profile: auren, onOpen: openAuren });
 createCitizen({ map, profile: veran, onOpen: openVeran });
 createCitizen({ map, profile: civan, onOpen: openCivan });
 window.addEventListener("resize", fit);
+mountDaylight(viewport);
 fit();

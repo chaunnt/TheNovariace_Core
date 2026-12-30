@@ -5,3 +5,4 @@ require('../API/TaskBoard/test/TaskBoardUtility.spec.js');
 require('./verifyPartnerApiKey.spec.js');
 require('./SampleModuleNotRegistered.spec.js');
 require('./WorldLibraryRouter.spec.js');
+require('./VillageDaylight.spec.js');

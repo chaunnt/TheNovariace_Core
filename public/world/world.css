@@ -53,5 +53,14 @@ button{font:inherit}
 .status{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#365a49;color:#d4ebd8;font-size:11px}
 .status.planned{background:#544b34;color:#f0dca8}
 .room-mark{font-size:28px;margin:14px 0 4px}
+/* Day and night: --night-amount (0 day, 1 night) is set by modules/daylight.js */
+#viewport{--night-amount:0;--dim:calc(1 - .5*var(--night-amount))}
+#viewport:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--night-amount);background:radial-gradient(circle at 22px 38px,#f6efd8 0 1px,transparent 1.6px) 0 0/173px 149px,radial-gradient(circle at 90px 70px,#cfe0ea 0 1px,transparent 1.6px) 0 0/241px 211px,linear-gradient(#0a1522cc,#0a1522b3)}
+.terrain{filter:brightness(var(--dim)) drop-shadow(0 22px 0 #132d24)}
+.path,.river{filter:brightness(var(--dim))}
+.tree{filter:brightness(var(--dim)) drop-shadow(0 6px #183326)}
+.walls,.door{filter:brightness(calc(1 - .4*var(--night-amount)))}
+.roof{filter:brightness(calc(1 - .4*var(--night-amount))) drop-shadow(0 4px #7d3e32)}
+.house-art:after{content:"";position:absolute;left:25px;top:46px;width:50px;height:10px;opacity:var(--night-amount);background:linear-gradient(90deg,#ffd978 0 10px,transparent 10px 40px,#ffd978 40px);filter:drop-shadow(0 0 6px #ffc65c)}
 @media(max-width:700px){.building{width:130px}.building strong{font-size:12px}.building small{font-size:10px}.floating-tools{opacity:.55}.tool{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
