@@ -62,5 +62,14 @@ button{font:inherit}
 .walls,.door{filter:brightness(calc(1 - .4*var(--night-amount)))}
 .roof{filter:brightness(calc(1 - .4*var(--night-amount))) drop-shadow(0 4px #7d3e32)}
 .house-art:after{content:"";position:absolute;left:25px;top:46px;width:50px;height:10px;opacity:var(--night-amount);background:linear-gradient(90deg,#ffd978 0 10px,transparent 10px 40px,#ffd978 40px);filter:drop-shadow(0 0 6px #ffc65c)}
+/* New Year's Eve: bursts are created by modules/fireworks.js; :after is the glow on the lake */
+.firework{position:absolute;z-index:3;width:0;height:0;pointer-events:none;animation:firework-life 2.4s linear forwards}
+.firework:before{content:"";position:absolute;left:-1px;top:0;width:3px;height:14px;border-radius:2px;background:currentColor;opacity:0;animation:firework-rise .7s ease-out}
+.firework:after{content:"";position:absolute;left:-60px;top:calc(var(--rise) - 14px);width:120px;height:28px;border-radius:50%;background:radial-gradient(ellipse,currentColor,transparent 70%);opacity:0;animation:firework-glow 1.6s .7s ease-out}
+.firework i{position:absolute;left:-2px;top:-7px;width:4px;height:14px;border-radius:3px;background:linear-gradient(#fff,currentColor 45%);box-shadow:0 0 10px 1px currentColor;opacity:0;animation:firework-spark 1.6s .7s cubic-bezier(.1,.7,.3,1)}
+@keyframes firework-life{to{visibility:hidden}}
+@keyframes firework-rise{from{transform:translateY(var(--rise));opacity:.9}to{transform:none;opacity:.2}}
+@keyframes firework-glow{0%{opacity:0}15%{opacity:.7}to{opacity:0}}
+@keyframes firework-spark{0%{transform:rotate(var(--angle)) scaleY(.4);opacity:1}55%{opacity:1}to{transform:translateY(16px) rotate(var(--angle)) translateY(calc(-1*var(--reach))) scale(.7);opacity:0}}
 @media(max-width:700px){.building{width:130px}.building strong{font-size:12px}.building small{font-size:10px}.floating-tools{opacity:.55}.tool{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
