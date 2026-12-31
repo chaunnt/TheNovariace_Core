@@ -1,10 +1,12 @@
-// Village music, synthesised in the browser: no audio files. Silent until someone presses the music button.
+// Village music, synthesised in the browser: no audio files. It plays by itself unless this visitor turned it off.
 import { getFireworksPhase } from "./fireworks.js";
 
 const BEATS_PER_BAR = 4;
 const SONG_GAP_SECONDS = 4;
 const SCHEDULE_CHECK_MS = 500;
 const MASTER_VOLUME = .8;
+const PREFERENCE_KEY = "novariace-music";
+const GESTURES = ["pointerup", "keydown"];
 
 // Notes are [midi pitch, beats]; chords hold one or two bass-first voicings per bar.
 const D = [50, 57, 62, 66], BM = [47, 54, 59, 62], G = [43, 50, 59, 62], A = [45, 52, 57, 61];
@@ -94,9 +96,24 @@ export function scheduleSong(context, output, song, startAt) {
   return Math.max(at, firstBar + song.chords.length * BEATS_PER_BAR * beat);
 }
 
-export function mountMusic(button) {
-  let context = null, output = null, timer = 0, playing = false, playedCount = 0, nextStart = 0;
+// Storage can be blocked; the music then simply starts on again next time.
+function isTurnedOff() {
+  try { return localStorage.getItem(PREFERENCE_KEY) === "off"; } catch (error) { return false; }
+}
+function rememberChoice(on) {
+  try { localStorage.setItem(PREFERENCE_KEY, on ? "on" : "off"); } catch (error) { /* preference only */ }
+}
 
+export function mountMusic(button) {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) { button.hidden = true; return () => {}; }
+  let context = null, output = null, timer = 0, wanted = !isTurnedOff(), playedCount = 0, nextStart = 0;
+
+  function isPlaying() { return wanted && context !== null && context.state === "running"; }
+  function showState() {
+    button.setAttribute("aria-pressed", String(isPlaying()));
+    button.title = isPlaying() ? "Pause the music" : "Play music";
+  }
   function fill() {
     if (context.state !== "running" || context.currentTime < nextStart - 1) return;
     const startAt = Math.max(nextStart, context.currentTime + .1);
@@ -106,30 +123,40 @@ export function mountMusic(button) {
   // Suspending keeps the place in the song, so the tune continues where it paused.
   function apply() {
     clearInterval(timer);
-    if (!context) return;
-    if (playing && !document.hidden) {
+    if (wanted && !document.hidden) {
+      if (!context) {
+        context = new AudioContextClass();
+        output = createOutput(context);
+        context.addEventListener("statechange", showState);
+      }
       context.resume().then(fill, () => {});
       timer = setInterval(fill, SCHEDULE_CHECK_MS);
-    } else {
+    } else if (context) {
       context.suspend();
     }
   }
+  // Browsers may hold sound back until the first tap or key press, so try again then.
+  function handleGesture(event) {
+    if (button.contains(event.target)) return;
+    if (wanted && !isPlaying()) apply();
+    if (!wanted || isPlaying()) stopWaiting();
+  }
+  function stopWaiting() {
+    for (const name of GESTURES) document.removeEventListener(name, handleGesture);
+  }
   function handleClick() {
-    if (!context) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      context = new AudioContextClass();
-      output = createOutput(context);
-    }
-    playing = !playing;
-    button.setAttribute("aria-pressed", String(playing));
-    button.title = playing ? "Pause the music" : "Play music";
+    wanted = !isPlaying();
+    rememberChoice(wanted);
+    stopWaiting();
     apply();
   }
   button.addEventListener("click", handleClick);
   document.addEventListener("visibilitychange", apply);
+  for (const name of GESTURES) document.addEventListener(name, handleGesture);
+  apply();
   return () => {
     clearInterval(timer);
+    stopWaiting();
     button.removeEventListener("click", handleClick);
     document.removeEventListener("visibilitychange", apply);
     if (context) context.close();
