@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const { createWorldLibraryRouter } = require('./worldLibraryRouter');
+const { WORLD_ASSET_VERSION, sendWorldPage } = require('./worldPage');
 
 const PUBLIC_FILES_ROOT_DIRECTORY = path.resolve(__dirname, '../public');
 const PUBLIC_FILE_NAME_PATTERN = /^[^.\/\\\\\0][^\/\\\\\0]*$/;
@@ -44,6 +45,21 @@ async function sendPublicFile(req, res) {
 function createPublicRouter() {
   const router = express.Router();
 
+  // An open page or a rolling deploy can still ask for another version; answer it, but never let that answer be cached.
+  router.use('/world/:assetVersion(v-[0-9a-f]{12})', function (req, res, next) {
+    const isCurrentVersion = req.params.assetVersion === WORLD_ASSET_VERSION;
+    return express.static(path.join(PUBLIC_FILES_ROOT_DIRECTORY, 'world'), {
+      dotfiles: 'deny',
+      index: false,
+      fallthrough: false,
+      cacheControl: false,
+      setHeaders: function (response) {
+        response.setHeader('X-Content-Type-Options', 'nosniff');
+        response.setHeader('Cache-Control', isCurrentVersion ? 'public, max-age=31536000, immutable' : 'no-store');
+      },
+    })(req, res, next);
+  });
+
   // World assets are served from a dedicated, confined directory. express.static
   // handles URL decoding and traversal protection; no public root is exposed.
   router.use('/world', express.static(path.join(PUBLIC_FILES_ROOT_DIRECTORY, 'world'), {
@@ -57,6 +73,7 @@ function createPublicRouter() {
 
   router.use('/library', createWorldLibraryRouter());
 
+  router.get('/thenovariace.html', sendWorldPage);
   router.get('/:fileName', sendPublicFile);
   router.use(function (req, res) {
     return res.sendStatus(404);
