@@ -3,6 +3,7 @@ import { civan } from "../data/civan.js";
 import { veran } from "../data/veran.js";
 import { createCitizen } from "./citizen.js";
 import { mountDaylight } from "./daylight.js";
+import { mountFireworks } from "./fireworks.js";
 
 const map = document.getElementById("map");
 const viewport = document.getElementById("viewport");
@@ -130,4 +131,5 @@ createCitizen({ map, profile: veran, onOpen: openVeran });
 createCitizen({ map, profile: civan, onOpen: openCivan });
 window.addEventListener("resize", fit);
 mountDaylight(viewport);
+mountFireworks(map);
 fit();

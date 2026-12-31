@@ -6,3 +6,4 @@ require('./verifyPartnerApiKey.spec.js');
 require('./SampleModuleNotRegistered.spec.js');
 require('./WorldLibraryRouter.spec.js');
 require('./VillageDaylight.spec.js');
+require('./VillageFireworks.spec.js');
