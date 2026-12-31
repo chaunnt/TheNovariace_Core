@@ -17,7 +17,7 @@ This file is the single Claude-specific entry point. The repository intentionall
 - Do not bypass established API validation, authorization, audit or module boundaries.
 - Never commit secrets, credentials, private correspondence or unnecessary personal data.
 - Do not fabricate live status, completed work, tests, reviews, approvals or deployment.
-- Do not self-approve your own Pull Request.
+- You may merge your own Pull Request once its tests pass and it has no conflict (Founder, 31/12/2026). State in the PR that you merged it yourself; never present that as an independent review. Changes covered by the approval rule below still wait for the Founder.
 - Ask for approval before production deployment, irreversible data changes, permission/security changes or external commitments.
 - Record actual work, evidence and remaining uncertainty in the relevant GitHub Issue/PR or Chronicle entry.
 
