@@ -1,7 +1,7 @@
 import { fetchLibraryDocument, fetchLibraryIndex } from "../../services/library.js";
 import { createView, repositoryLink } from "./view.js";
 
-const STYLES = "/public/world/rooms/library/styles.css";
+const STYLES = new URL("./styles.css", import.meta.url).href;
 
 export const manifest = {
   id: "library",
