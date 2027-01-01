@@ -8,4 +8,5 @@ require('./WorldLibraryRouter.spec.js');
 require('./VillageDaylight.spec.js');
 require('./VillageFireworks.spec.js');
 require('./VillageMusic.spec.js');
+require('./VillageNewYearTree.spec.js');
 require('./WorldAssetVersion.spec.js');
