@@ -54,6 +54,17 @@ button{font:inherit}
 .status{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#365a49;color:#d4ebd8;font-size:11px}
 .status.planned{background:#544b34;color:#f0dca8}
 .room-mark{font-size:28px;margin:14px 0 4px}
+/* New Year tree: --growth (0 planted, 1 grown) and data-stage are set by modules/new-year-tree.js */
+.new-year-tree{position:absolute;z-index:2;width:64px;height:84px;padding:0;border:0;background:transparent;transform:translate(-50%,-100%);cursor:pointer}
+.new-year-tree:before{content:"";position:absolute;left:14px;bottom:1px;width:36px;height:12px;border-radius:50%;background:#6b4c33;box-shadow:0 3px 0 #33261b;filter:brightness(var(--dim))}
+.new-year-tree-plant{position:absolute;left:12px;bottom:6px;width:40px;height:58px;transform-origin:50% 100%;transform:scale(calc(.45 + .85*var(--growth)));filter:brightness(var(--dim));transition:filter .18s}
+.new-year-tree-plant:before{content:"";position:absolute;left:15px;top:30px;width:10px;height:28px;background:#76543a}
+.new-year-tree-plant:after{content:"";position:absolute;left:0;top:0;width:40px;height:42px;background:#8fbf6a;clip-path:polygon(50% 0,100% 55%,78% 55%,100% 100%,0 100%,22% 55%,0 55%)}
+.new-year-tree[data-stage="sprout"] .new-year-tree-plant{transform:none}
+.new-year-tree[data-stage="sprout"] .new-year-tree-plant:before{left:18.5px;top:40px;width:3px;height:18px;border-radius:2px;background:#b9dc86}
+.new-year-tree[data-stage="sprout"] .new-year-tree-plant:after{left:6px;top:30px;width:28px;height:14px;background:radial-gradient(ellipse 7px 4px at 7px 6px,#b9dc86 96%,transparent),radial-gradient(ellipse 7px 4px at 21px 6px,#b9dc86 96%,transparent);clip-path:none}
+.new-year-tree:hover .new-year-tree-plant,.new-year-tree:focus-visible .new-year-tree-plant{filter:drop-shadow(0 0 8px #f4d58c)}
+.new-year-tree:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
 /* Day and night: --night-amount (0 day, 1 night) is set by modules/daylight.js */
 #viewport{--night-amount:0;--dim:calc(1 - .5*var(--night-amount))}
 #viewport:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--night-amount);background:radial-gradient(circle at 22px 38px,#f6efd8 0 1px,transparent 1.6px) 0 0/173px 149px,radial-gradient(circle at 90px 70px,#cfe0ea 0 1px,transparent 1.6px) 0 0/241px 211px,linear-gradient(#0a1522cc,#0a1522b3)}

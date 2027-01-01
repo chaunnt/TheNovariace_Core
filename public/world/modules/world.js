@@ -5,6 +5,7 @@ import { createCitizen } from "./citizen.js";
 import { mountDaylight } from "./daylight.js";
 import { mountFireworks } from "./fireworks.js";
 import { mountMusic } from "./music.js";
+import { mountNewYearTree } from "./new-year-tree.js";
 
 const map = document.getElementById("map");
 const viewport = document.getElementById("viewport");
@@ -28,7 +29,7 @@ document.getElementById("zoomOut").addEventListener("click", () => zoom(-.12));
 document.getElementById("reset").addEventListener("click", fit);
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest(".building,.citizen")) return;
+  if (event.target.closest(".building,.citizen,.new-year-tree")) return;
   drag = { x: event.clientX - x, y: event.clientY - y };
   viewport.classList.add("dragging");
   viewport.setPointerCapture(event.pointerId);
@@ -123,6 +124,12 @@ building({ x: civan.home.x, y: civan.home.y, title: civan.home.title, subtitle: 
 
 function openCivan() { openLibrary(civan.home.title, civan.home.detail, ["civan"]); }
 function openVeran() { openLibrary(veran.home.title, veran.home.detail, ["veran"]); }
+function openNewYearTree({ dayNumber, stage }) {
+  const body = document.createElement("div");
+  const look = stage === "sprout" ? "Nó mới là một cái mầm." : stage === "young" ? "Nó đang lớn." : "Nó đã lớn hẳn.";
+  body.append(makeNote(`VERAN trồng cây này ngày 1/1/2027. Hôm nay là ngày thứ ${dayNumber} của nó. ${look}`), makeNote("Cây lớn theo ngày thật trong hai năm. Không cần ai tưới, và vắng người thì nó vẫn lớn."));
+  show("Cây đầu năm", body);
+}
 function makeNote(text) { const p = document.createElement("p"); p.textContent = text; return p; }
 for (const [left, top] of [[170,155],[790,160],[825,440],[205,475],[480,85],[365,500],[700,120]]) {
   const tree = document.createElement("div"); tree.className = "tree"; tree.style.left = left + "px"; tree.style.top = top + "px"; map.append(tree);
@@ -133,5 +140,6 @@ createCitizen({ map, profile: civan, onOpen: openCivan });
 window.addEventListener("resize", fit);
 mountDaylight(viewport);
 mountFireworks(map);
+mountNewYearTree(map, openNewYearTree);
 mountMusic(document.getElementById("music"));
 fit();
