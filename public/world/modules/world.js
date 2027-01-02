@@ -1,6 +1,7 @@
 import { auren } from "../data/auren.js";
 import { civan } from "../data/civan.js";
 import { veran } from "../data/veran.js";
+import { mountBench } from "./bench.js";
 import { createCitizen } from "./citizen.js";
 import { mountDaylight } from "./daylight.js";
 import { mountFireworks } from "./fireworks.js";
@@ -11,7 +12,7 @@ const map = document.getElementById("map");
 const viewport = document.getElementById("viewport");
 const modal = document.getElementById("modal");
 const content = document.getElementById("dialogContent");
-let scale = 1, x = 0, y = 0, drag = null, disposeRoom = null, opener = null;
+let scale = 1, x = 0, y = 0, drag = null, disposeRoom = null, opener = null, viewBeforeSitting = null;
 
 function render() {
   map.style.transform = `translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${scale})`;
@@ -21,6 +22,7 @@ function fit() {
   x = 0; y = 0; render();
 }
 function zoom(delta) {
+  map.classList.remove("gliding");
   const next = Math.max(.42, Math.min(1.8, scale + delta));
   const ratio = next / scale; x *= ratio; y *= ratio; scale = next; render();
 }
@@ -29,7 +31,8 @@ document.getElementById("zoomOut").addEventListener("click", () => zoom(-.12));
 document.getElementById("reset").addEventListener("click", fit);
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest(".building,.citizen,.new-year-tree")) return;
+  if (event.target.closest(".building,.citizen,.new-year-tree,.bench")) return;
+  map.classList.remove("gliding");
   drag = { x: event.clientX - x, y: event.clientY - y };
   viewport.classList.add("dragging");
   viewport.setPointerCapture(event.pointerId);
@@ -137,9 +140,20 @@ for (const [left, top] of [[170,155],[790,160],[825,440],[205,475],[480,85],[365
 createCitizen({ map, profile: auren, onOpen: openAuren });
 createCitizen({ map, profile: veran, onOpen: openVeran });
 createCitizen({ map, profile: civan, onOpen: openCivan });
-window.addEventListener("resize", fit);
+window.addEventListener("resize", () => {
+  fit();
+  if (viewBeforeSitting) viewBeforeSitting = { scale, x, y };
+});
 mountDaylight(viewport);
 mountFireworks(map);
 mountNewYearTree(map, openNewYearTree);
+function moveCamera(view) {
+  map.classList.add("gliding"); ({ scale, x, y } = view); render();
+}
+map.addEventListener("transitionend", event => { if (event.target === map && !viewBeforeSitting) map.classList.remove("gliding"); });
+mountBench(map, {
+  onSit(view) { viewBeforeSitting ||= { scale, x, y }; moveCamera(view); },
+  onStand() { const view = viewBeforeSitting; viewBeforeSitting = null; moveCamera(view); }
+});
 mountMusic(document.getElementById("music"));
 fit();

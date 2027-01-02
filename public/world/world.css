@@ -65,6 +65,23 @@ button{font:inherit}
 .new-year-tree[data-stage="sprout"] .new-year-tree-plant:after{left:6px;top:30px;width:28px;height:14px;background:radial-gradient(ellipse 7px 4px at 7px 6px,#b9dc86 96%,transparent),radial-gradient(ellipse 7px 4px at 21px 6px,#b9dc86 96%,transparent);clip-path:none}
 .new-year-tree:hover .new-year-tree-plant,.new-year-tree:focus-visible .new-year-tree-plant{filter:drop-shadow(0 0 8px #f4d58c)}
 .new-year-tree:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+/* Bench by the lake: body.sitting and .seat are set by modules/bench.js */
+.bench{position:absolute;z-index:2;width:56px;height:44px;padding:0;border:0;background:transparent;transform:translate(-50%,-100%);cursor:pointer}
+.bench-art{position:absolute;left:8px;top:14px;width:40px;height:26px;filter:brightness(var(--dim)) drop-shadow(0 3px #183326);background:linear-gradient(#b98a55 0 5px,transparent 5px 7px,#b98a55 7px 12px,transparent 12px 14px,#8d6238 14px 18px,transparent 18px),linear-gradient(90deg,transparent 3px,#65452f 3px 7px,transparent 7px 33px,#65452f 33px 37px,transparent 37px);transition:filter .18s}
+.bench:hover .bench-art,.bench:focus-visible .bench-art{filter:drop-shadow(0 0 8px #f4d58c)}
+.bench:focus-visible{outline:2px solid var(--gold);outline-offset:0;border-radius:10px}
+#map.gliding{transition:transform 2.2s cubic-bezier(.4,0,.2,1)}
+.building strong,.building small,.citizen span{transition:opacity 1.2s}
+.sitting .building strong,.sitting .building small,.sitting .citizen span,.sitting .floating-tools{opacity:0}
+.river:before,.river:after{content:"";position:absolute;width:90px;height:26px;border:1.5px solid #d5efe2;border-radius:50%;opacity:0}
+.river:before{left:46%;top:38%}
+.river:after{left:60%;top:20%}
+.sitting .river:before{animation:ripple 7s 2s ease-out infinite}
+.sitting .river:after{animation:ripple 9s 5s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.1);opacity:0}12%{opacity:.6}70%,to{transform:scale(1.5);opacity:0}}
+.seat{position:fixed;inset:0;z-index:7;padding:0;border:0;outline:0;background:transparent;color:var(--cream);cursor:default}
+.seat span{position:absolute;left:24px;right:24px;bottom:max(32px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 2px 6px #102018;animation:seat-hint 7s forwards}
+@keyframes seat-hint{0%{opacity:0}20%,70%{opacity:.9}to{opacity:0}}
 /* Day and night: --night-amount (0 day, 1 night) is set by modules/daylight.js */
 #viewport{--night-amount:0;--dim:calc(1 - .5*var(--night-amount))}
 #viewport:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--night-amount);background:radial-gradient(circle at 22px 38px,#f6efd8 0 1px,transparent 1.6px) 0 0/173px 149px,radial-gradient(circle at 90px 70px,#cfe0ea 0 1px,transparent 1.6px) 0 0/241px 211px,linear-gradient(#0a1522cc,#0a1522b3)}
